@@ -82,7 +82,12 @@ dependencies {
         modDependency("modMenu", { "com.terraformersmc:modmenu:$it" })
     }
 
-    modstitchModApi("dev.isxander:yet-another-config-lib:${property("deps.yacl")}") {
+    val yaclCoordinate = if (mcVersion == "26.4") {
+        "maven.modrinth:yet_another_config_lib_v3:${property("deps.yacl")}"
+    } else {
+        "dev.isxander:yet-another-config-lib:${property("deps.yacl")}"
+    }
+    modstitchModApi(yaclCoordinate) {
         exclude(group = "thedarkcolour")
     }.productionMod().jij()
 

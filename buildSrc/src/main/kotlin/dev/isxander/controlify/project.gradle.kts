@@ -33,6 +33,7 @@ modstitch.apply {
         prop("githubProject") { replacementProperties.put("github", it) }
         prop("meta.mcDep") { replacementProperties.put("mc", it) }
         prop("meta.loaderDep") { replacementProperties.put("loaderVersion", it) }
+        replacementProperties.put("java", prop("meta.java") ?: "21")
         prop("deps.fabricApi") { replacementProperties.put("fapi", it) }
     }
 
@@ -65,6 +66,7 @@ repositories {
         includeGroupAndSubgroups("org.quiltmc")
     }
     maven("https://maven.isxander.dev/releases")
+    maven("https://api.modrinth.com/maven")
 }
 
 /*
