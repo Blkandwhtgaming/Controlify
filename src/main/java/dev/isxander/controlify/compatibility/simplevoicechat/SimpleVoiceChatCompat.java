@@ -98,7 +98,11 @@ public class SimpleVoiceChatCompat {
     }
 
     private static void checkConnected() {
-        if (Minecraft.getInstance().getOverlay() == null && Minecraft.getInstance().screen == null) {
+        //? if >=26 {
+        if (Minecraft.getInstance().gui.overlay() == null && Minecraft.getInstance().gui.screen() == null) {
+        //?} else {
+        /*if (Minecraft.getInstance().getOverlay() == null && Minecraft.getInstance().screen == null) {
+        *///?}
             ((KeyEventsAccessor) ClientManager.instance().getKeyEvents()).invokeCheckConnected();
         }
     }

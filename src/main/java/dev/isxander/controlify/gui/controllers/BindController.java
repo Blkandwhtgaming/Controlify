@@ -17,10 +17,18 @@ import dev.isxander.yacl3.gui.YACLScreen;
 import dev.isxander.yacl3.gui.controllers.ControllerWidget;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+//? if >=26 {
+import org.lwjgl.sdl.SDLKeycode;
+//?} else {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 import java.util.Optional;
 
@@ -66,7 +74,11 @@ public class BindController implements Controller<Input> {
         }
 
         @Override
-        protected void drawValueText(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        //? if >=26 {
+        protected void extractValueText(GuiGraphics graphics) {
+        //?} else {
+        /*protected void drawValueText(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        *///?}
             if (awaitingControllerInput) {
                 graphics.drawString(textRenderer, awaitingText, getDimension().xLimit() - textRenderer.width(awaitingText) - getXPadding(), (int)(getDimension().centerY() - textRenderer.lineHeight / 2f), 0xFFFFFFFF, true);
             } else {

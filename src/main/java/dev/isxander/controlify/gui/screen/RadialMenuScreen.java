@@ -20,7 +20,11 @@ import dev.isxander.controlify.utils.render.Blit;
 import dev.isxander.controlify.utils.render.CGuiPose;
 import dev.isxander.controlify.virtualmouse.VirtualMouseBehaviour;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
@@ -160,7 +164,11 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
                 int newSelected = Mth.floor((angle + each / 2f) / each) % buttons.length;
                 if (newSelected != selectedButton) {
                     selectedButton = newSelected;
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get(), 1f));
+                    //? if >=26 {
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get()), 1f, 0.25f));
+                    //?} else {
+                    /*minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get(), 1f));
+                    *///?}
                     controller.hdHaptics().ifPresent(haptics -> haptics.playHaptic(HapticEffects.NAVIGATE));
                 }
 
@@ -186,9 +194,15 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
         }
     }
 
+    //? if >=26 {
     @Override
+    public void extractRenderState(GuiGraphics graphics) {
+        super.extractRenderState(graphics);
+    //?} else {
+    /*@Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         super.render(graphics, mouseX, mouseY, delta);
+    *///?}
 
         if (editMode == null) {
             graphics.drawCenteredString(
@@ -204,12 +218,20 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
     @Override
     public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         if (editMode != null) {
-            super.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+            //? if >=26 {
+            super.extractBackground(guiGraphics);
+            //?} else {
+            /*super.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+            *///?}
         }
     }
 
     private void playClickSound() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+        //? if >=26 {
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvents.UI_BUTTON_CLICK), 1f, 0.25f));
+        //?} else {
+        /*minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+        *///?}
     }
 
     private void finishEditing() {
@@ -265,8 +287,13 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
             this.setAction(item);
         }
 
+        //? if >=26 {
         @Override
+        public void extractRenderState(GuiGraphics graphics) {
+        //?} else {
+        /*@Override
         public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        *///?}
             var pose = CGuiPose.ofPush(graphics);
             pose.translate(x + translateX, y + translateY);
 
@@ -284,6 +311,9 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
 
             pose.pop();
 
+            //? if >=26 {
+            float delta = minecraft.getDeltaTracker().getGameTimeDeltaTicks();
+            //?}
             if (editMode == null || !focused) {
                 pose.push();
                 pose.translate(4, 4);
@@ -372,9 +402,15 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
+        //? if >=26 {
+        public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
             return isFocused() ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
         }
+        //?} else {
+        /*public NarrationPriority narrationPriority() {
+            return isFocused() ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
+        }
+        *///?}
 
         @Override
         public void updateNarration(NarrationElementOutput builder) {
@@ -418,8 +454,18 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
                     .ifPresent(this::setFocused);
         }
 
+        //? if >=26 {
         @Override
+        public void extractRenderState(GuiGraphics graphics) {
+        //?} else {
+        /*@Override
         public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        *///?}
+            //? if >=26 {
+            int mouseX = (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+            int mouseY = (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
+            float delta = minecraft.getDeltaTracker().getGameTimeDeltaTicks();
+            //?}
             graphics.fill(x, y, x + width, y + height, 0x80000000);
 
             graphics.enableScissor(x, y, x + width, y + height);
@@ -430,7 +476,11 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
             }
             graphics.disableScissor();
 
-            graphics./*? if >=1.21.9 && <1.21.11 {*//*submitOutline*//*?} else {*/renderOutline/*?}*/(x - 1, this.y - 1, width + 2, height + 2, 0x80ffffff);
+            //? if >=26 {
+            graphics.outline(x - 1, this.y - 1, width + 2, height + 2, 0x80ffffff);
+            //?} else {
+            /*graphics.renderOutline(x - 1, this.y - 1, width + 2, height + 2, 0x80ffffff);
+            *///?}
         }
 
         @Override
@@ -494,9 +544,15 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
+        //? if >=26 {
+        public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
             return focused ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
         }
+        //?} else {
+        /*public NarrationPriority narrationPriority() {
+            return focused ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
+        }
+        *///?}
 
         @Override
         public void updateNarration(NarrationElementOutput builder) {

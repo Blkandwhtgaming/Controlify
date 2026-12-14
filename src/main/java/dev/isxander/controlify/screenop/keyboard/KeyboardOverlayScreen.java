@@ -4,7 +4,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.isxander.controlify.Controlify;
 import dev.isxander.controlify.utils.render.CGuiPose;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
@@ -142,7 +146,11 @@ public class KeyboardOverlayScreen extends Screen {
     public void onClose() {
         // restore the previous screen without calling minecraft.setScreen
         // so the screen is not reinitialised
-        this.minecraft.screen = this.backgroundScreen;
+        //? if >=26 {
+        this.minecraft.gui.setScreen(this.backgroundScreen);
+        //?} else {
+        /*this.minecraft.screen = this.backgroundScreen;
+        *///?}
 
         Controlify.instance().virtualMouseHandler().onScreenChanged();
     }

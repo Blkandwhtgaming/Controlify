@@ -6,16 +6,23 @@ import net.minecraft.network.chat.Component;
 
 public class ToastUtils {
     public static void sendToast(Component title, Component message, boolean longer) {
+        //? if >=26 {
+        SystemToast.add(
+                Minecraft.getInstance().gui.toastManager(),
+                longer ? SystemToast.SystemToastId.UNSECURE_SERVER_WARNING : SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+                title,
+                message
+        );
+        //?} else {
+        /*
         SystemToast toast = SystemToast.multiline(
                 Minecraft.getInstance(),
                 longer ? SystemToast.SystemToastId.UNSECURE_SERVER_WARNING : SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
                 title,
                 message
         );
-        //? if >=1.21.2 {
         Minecraft.getInstance().getToastManager().addToast(toast);
-        //?} else {
-        /*Minecraft.getInstance().getToasts().addToast(toast);
-        *///?}
+        */
+        //?}
     }
 }

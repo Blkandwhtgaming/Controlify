@@ -153,7 +153,11 @@ public final class RadialItems {
                 ),
                 new RadialItemRecord(
                         Component.translatable("controlify.radial.debug.reload_packs"),
-                        RadialIcons.getIcons().get(RadialIcons.getItem(Items.PINK_DYE)),
+                        //? if >=26 {
+                        RadialIcons.getIcons().get(RadialIcons.getItem(Items.PINK_PETALS)),
+                        //?} else {
+                        /*RadialIcons.getIcons().get(RadialIcons.getItem(Items.PINK_DYE)),
+                        *///?}
                         () -> {
                             DebugOverlayHelper.reloadResourcePacks();
                             return true;

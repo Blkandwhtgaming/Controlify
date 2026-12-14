@@ -1,5 +1,25 @@
 package dev.isxander.controlify.mixins.core;
 
+//? if >=26 {
+import dev.isxander.controlify.Controlify;
+import dev.isxander.controlify.InputMode;
+import net.minecraft.client.MouseHandler;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(MouseHandler.class)
+public class MouseHandlerMixin {
+    @Inject(method = "onMove", at = @At("HEAD"))
+    private void controlify$onMouseMove(long window, double xpos, double ypos, double dx, double dy, CallbackInfo ci) {
+        if (Controlify.instance().currentInputMode() != InputMode.MIXED) {
+            Controlify.instance().setInputMode(InputMode.KEYBOARD_MOUSE);
+        }
+    }
+}
+//?} else {
+/*
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -82,6 +102,7 @@ public class MouseHandlerMixin implements MouseMinecraftCallNotifier {
             });
         }
     }
+    *///?}
 
     /**
      * Without this, mouse is left in the center of the screen that conflicts with controller focus.

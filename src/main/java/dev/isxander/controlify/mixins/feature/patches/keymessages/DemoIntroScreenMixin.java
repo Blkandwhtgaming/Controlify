@@ -1,3 +1,4 @@
+//? if <26 {
 package dev.isxander.controlify.mixins.feature.patches.keymessages;
 
 import com.llamalad7.mixinextras.expression.Definition;
@@ -60,3 +61,8 @@ public class DemoIntroScreenMixin {
         return BindingFontHelper.bindingWithActiveFallback(ControlifyBindings.INVENTORY.bindId(), original);
     }
 }
+//?} else {
+/*package dev.isxander.controlify.mixins.feature.patches.keymessages;
+
+public class DemoIntroScreenMixin {}
+*///?}

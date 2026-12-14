@@ -1,8 +1,10 @@
 package dev.isxander.controlify.utils;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
+//? if <26 {
+/*import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
+*///?}
 import com.mojang.serialization.*;
 import dev.isxander.controlify.utils.log.ControlifyLogger;
 import net.minecraft.util.Util;
@@ -31,9 +33,11 @@ public class CUtil {
         return Identifier.fromNamespaceAndPath("controlify", path);
     }
 
-    public static BufferBuilder beginBuffer(VertexFormat.Mode mode, VertexFormat format) {
+    //? if <26 {
+    /*public static BufferBuilder beginBuffer(VertexFormat.Mode mode, VertexFormat format) {
         return Tesselator.getInstance().begin(mode, format);
     }
+    *///?}
 
     public static final boolean IS_POJAV_LAUNCHER = System.getenv("POJAV_NATIVEDIR") != null;
 
@@ -44,6 +48,14 @@ public class CUtil {
      * @param uri the URI to open
      */
     public static void openUri(String uri) {
+        //? if >=26 {
+        try {
+            java.awt.Desktop.getDesktop().browse(URI.create(uri));
+        } catch (Exception e) {
+            LOGGER.error("Failed to open URI: {}", uri, e);
+        }
+        //?} else {
+        /*
         try {
             String[] command = URIOpener.get().openArguments(URI.create(uri));
 
@@ -53,6 +65,18 @@ public class CUtil {
             process.getErrorStream().close();
         } catch (IOException | SecurityException e) {
             LOGGER.error("Failed to open URI: {}", uri, e);
+        }
+        */
+        //?}
+    }
+
+    public static void openFile(java.io.File file) {
+        try {
+            Process process = Runtime.getRuntime().exec(new String[]{"explorer.exe", file.getAbsolutePath()});
+            process.getInputStream().close();
+            process.getErrorStream().close();
+        } catch (IOException | SecurityException e) {
+            LOGGER.error("Failed to open file: {}", file, e);
         }
     }
 

@@ -28,7 +28,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.*;
-import org.lwjgl.glfw.GLFW;
+//? if >=26 {
+import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.sdl.SDLMouse;
+//?} else {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 import java.lang.Math;
 import java.util.*;
@@ -138,8 +143,13 @@ public class VirtualMouseHandler {
             targetY += impulse.y * 10f * sensitivity * windowSizeModifier;
 
         }
-        targetX = Mth.clamp(targetX, 0, minecraft.getWindow().getWidth());
+        //? if >=26 {
+        targetX = Math.clamp(targetX, 0.0, (double) minecraft.getWindow().getWidth());
+        targetY = Math.clamp(targetY, 0.0, (double) minecraft.getWindow().getHeight());
+        //?} else {
+        /*targetX = Mth.clamp(targetX, 0, minecraft.getWindow().getWidth());
         targetY = Mth.clamp(targetY, 0, minecraft.getWindow().getHeight());
+        *///?}
 
         scrollY += ControlifyBindings.VMOUSE_SCROLL_UP.on(controller).analogueNow()
                 - ControlifyBindings.VMOUSE_SCROLL_DOWN.on(controller).analogueNow();
@@ -196,8 +206,13 @@ public class VirtualMouseHandler {
         }
 
         if (ControlifyBindings.VMOUSE_SHIFT_CLICK.on(controller).justPressed()) {
-            this.simulateMousePress(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.PRESS, GLFW.GLFW_MOD_SHIFT);
+            //? if >=26 {
+            this.simulateMousePress(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.PRESS, org.lwjgl.sdl.SDLKeycode.SDL_KMOD_SHIFT);
+            this.simulateMousePress(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.RELEASE, org.lwjgl.sdl.SDLKeycode.SDL_KMOD_SHIFT);
+            //?} else {
+            /*this.simulateMousePress(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.PRESS, GLFW.GLFW_MOD_SHIFT);
             this.simulateMousePress(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.RELEASE, GLFW.GLFW_MOD_SHIFT);
+            *///?}
         }
     }
 
@@ -357,8 +372,13 @@ public class VirtualMouseHandler {
             } else {
                 disableVirtualMouse();
             }
+            //? if >=26 {
             if (Controlify.instance().currentInputMode().isController())
+                InputConstants.releaseMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+            //?} else {
+            /*if (Controlify.instance().currentInputMode().isController())
                 GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+            *///?}
         } else if (virtualMouseEnabled) {
             disableVirtualMouse();
 
@@ -408,15 +428,28 @@ public class VirtualMouseHandler {
         /*var windowHandle = minecraft.getWindow().getWindow();
          *///?}
 
-        GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
+        //? if >=26 {
+        InputConstants.grabMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+        //?} else {
+        /*GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
+        *///?}
         virtualMouseEnabled = true;
 
-        if (minecraft.mouseHandler.xpos() == -50 && minecraft.mouseHandler.ypos() == -50) {
+        //? if >=26 {
+        if (minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()) == -50 && minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()) == -50) {
+        //?} else {
+        /*if (minecraft.mouseHandler.xpos() == -50 && minecraft.mouseHandler.ypos() == -50) {
+        *///?}
             targetX = currentX = minecraft.getWindow().getScreenWidth() / 2f;
             targetY = currentY = minecraft.getWindow().getScreenHeight() / 2f;
         } else {
-            targetX = currentX = minecraft.mouseHandler.xpos();
+            //? if >=26 {
+            targetX = currentX = minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+            targetY = currentY = minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
+            //?} else {
+            /*targetX = currentX = minecraft.mouseHandler.xpos();
             targetY = currentY = minecraft.mouseHandler.ypos();
+            *///?}
         }
         setMousePosition();
 
@@ -439,11 +472,20 @@ public class VirtualMouseHandler {
         ((MouseHandlerAccessor) minecraft.mouseHandler).setMouseGrabbed(false);
 
         Controlify.instance().hideMouse(true, true);
-        GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
+        //? if >=26 {
+        InputConstants.releaseMouse(minecraft.getWindow(), targetX, targetY);
+        //?} else {
+        /*GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
+        *///?}
         setMousePosition();
         virtualMouseEnabled = false;
-        targetX = currentX = minecraft.mouseHandler.xpos();
+        //? if >=26 {
+        targetX = currentX = minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+        targetY = currentY = minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
+        //?} else {
+        /*targetX = currentX = minecraft.mouseHandler.xpos();
         targetY = currentY = minecraft.mouseHandler.ypos();
+        *///?}
 
         ControlifyEvents.VIRTUAL_MOUSE_TOGGLED.invoke(new ControlifyEvents.VirtualMouseToggled(false));
         if (minecraft.screen != null) {
@@ -452,15 +494,19 @@ public class VirtualMouseHandler {
     }
 
     private void setMousePosition() {
-        GLFW.glfwSetCursorPos(
+        //? if >=26 {
+        SDLMouse.SDL_WarpMouseInWindow(minecraft.getWindow().handle(), (float) targetX, (float) targetY);
+        //?} else {
+        /*GLFW.glfwSetCursorPos(
                 //? if >=1.21.9 {
                 minecraft.getWindow().handle(),
                 //?} else {
-                /*minecraft.getWindow().getWindow(),
-                *///?}
+                /^minecraft.getWindow().getWindow(),
+                ^///?}
                 targetX,
                 targetY
         );
+        *///?}
     }
 
     public boolean requiresVirtualMouse() {

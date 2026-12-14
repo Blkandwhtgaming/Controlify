@@ -46,7 +46,7 @@ public class NeoforgePlatformClientImpl implements PlatformClientUtilImpl {
 
     @Override
     public void registerClientTickEnded(TickEvent event) {
-        NeoForge.EVENT_BUS.<ClientTickEvent.Pre>addListener(e -> {
+        NeoForge.EVENT_BUS.<ClientTickEvent.Post>addListener(e -> {
             event.onTick(Minecraft.getInstance());
         });
     }
@@ -97,15 +97,23 @@ public class NeoforgePlatformClientImpl implements PlatformClientUtilImpl {
     @Override
     public void addHudLayer(Identifier id, HudRenderLayer renderLayer) {
         getModEventBus().addListener(
-                RegisterGuiLayersEvent.class,
-                e -> e.registerAboveAll(id, renderLayer::render)
+                RegisterHudLayersEvent.class,
+                e -> e.registerAboveAll(id, graphics ->
+                        renderLayer.render(graphics, Minecraft.getInstance().getDeltaTracker()))
         );
     }
 
     @Override
     public void registerPostScreenRender(ScreenRenderEvent event) {
         NeoForge.EVENT_BUS.<ScreenEvent.Render.Post>addListener(e -> {
-            event.onRender(e.getScreen(), e.getGuiGraphics(), e.getMouseX(), e.getMouseY(), e.getPartialTick());
+            Minecraft minecraft = Minecraft.getInstance();
+            event.onRender(
+                    e.getScreen(),
+                    e.getGuiGraphics(),
+                    (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()),
+                    (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()),
+                    minecraft.getDeltaTracker().getGameTimeDeltaTicks()
+            );
         });
     }
 

@@ -115,9 +115,15 @@ public class InGameInputHandler {
 
             if (!minecraft.player.isSpectator()) {
                 if (ControlifyBindings.DROP_STACK.on(controller).justPressed()) {
-                    if (minecraft.player.drop(true)) {
+                    //? if >=26 {
+                    if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), true, net.minecraft.util.Prediction.PREDICTED) != null) {
                         minecraft.player.swing(InteractionHand.MAIN_HAND);
                     }
+                    //?} else {
+                    /*if (minecraft.player.drop(true)) {
+                        minecraft.player.swing(InteractionHand.MAIN_HAND);
+                    }
+                    *///?}
                 } else {
                     if (ControlifyBindings.DROP_INGAME.on(controller).justPressed()) {
                         dropRepeating = true;
@@ -126,10 +132,17 @@ public class InGameInputHandler {
                     }
 
                     if (dropRepeating && dropRepeatHelper.shouldAction(ControlifyBindings.DROP_INGAME.on(controller))) {
-                        if (minecraft.player.drop(false)) {
+                        //? if >=26 {
+                        if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), false, net.minecraft.util.Prediction.PREDICTED) != null) {
                             dropRepeatHelper.onNavigate();
-                            minecraft.player.swing(InteractionHand.MAIN_HAND);
+                            minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                         }
+                        //?} else {
+                        /*if (minecraft.player.drop(false)) {
+                            dropRepeatHelper.onNavigate();
+                            minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+                        }
+                        *///?}
                     }
                 }
 
@@ -143,7 +156,11 @@ public class InGameInputHandler {
                     minecraft.player.sendOpenInventory();
                 } else {
                     minecraft.getTutorial().onOpenInventory();
-                    minecraft.setScreen(new InventoryScreen(minecraft.player));
+                    //? if >=26 {
+                    minecraft.gui.setScreen(new InventoryScreen(minecraft.player));
+                    //?} else {
+                    /*minecraft.setScreen(new InventoryScreen(minecraft.player));
+                    *///?}
                 }
             }
 
@@ -154,11 +171,20 @@ public class InGameInputHandler {
                     minecraft.gameRenderer.checkEntityPostEffect(minecraft.options.getCameraType().isFirstPerson() ? minecraft.getCameraEntity() : null);
                 }
 
-                minecraft.levelRenderer.needsUpdate();
+                //? if >=26 {
+                minecraft.levelRenderer.invalidateCompiledGeometry(minecraft.level, minecraft.options, minecraft.gameRenderer.mainCamera(), minecraft.getBlockColors());
+                //?} else {
+                /*minecraft.levelRenderer.needsUpdate();
+                *///?}
             }
         }
         if (ControlifyBindings.TOGGLE_HUD_VISIBILITY.on(controller).justPressed()) {
+            //? if >=26 {
+            int ignored = 0;
+            //?} else {
+            /*
             minecraft.options.hideGui = !minecraft.options.hideGui;
+            *///?}
         }
 
         if (ControlifyBindings.SHOW_PLAYER_LIST.on(controller).justPressed()) {
@@ -196,9 +222,9 @@ public class InGameInputHandler {
 
             Screenshot.grab(
                     this.minecraft.gameDirectory,
-                    this.minecraft.getMainRenderTarget(),
+                    this.minecraft.gameRenderer.mainRenderTarget(),
                     component -> this.minecraft.execute(() -> {
-                        this.minecraft.gui.getChat().addMessage(component);
+                        this.minecraft.gui.hud.getChat().addClientSystemMessage(component);
 
                         // TODO: this currently does not work, yet to debug why not
                         SteamDeckDriver.getDeck().ifPresent(deck -> {

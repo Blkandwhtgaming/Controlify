@@ -114,12 +114,19 @@ public class KeyboardWidget extends AbstractWidget implements ContainerEventHand
         }
     }
 
+    //? if >=26 {
     @Override
+    protected void extractWidgetRenderState(GuiGraphics guiGraphics) {
+    //?} else {
+    /*@Override
     protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         for (KeyWidget key : keys) {
             // vanilla widget render does other stuff like mouse hover update etc
             // render method of keys are empty - this doesn't actually do any rendering
-            key.render(guiGraphics, mouseX, mouseY, partialTick);
+            //? if <26 {
+            /*key.render(guiGraphics, mouseX, mouseY, partialTick);
+            *///?}
         }
 
         // draw in a managed context so we can batch render calls

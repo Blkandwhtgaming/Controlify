@@ -15,7 +15,11 @@ import dev.isxander.controlify.virtualmouse.VirtualMouseBehaviour;
 import dev.isxander.controlify.virtualmouse.VirtualMouseHandler;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.ClickType;
+//? if >=26 {
+import net.minecraft.world.inventory.ClickAction;
+//?} else {
+/*import net.minecraft.world.inventory.ClickType;
+*///?}
 import net.minecraft.world.inventory.Slot;
 
 import java.util.List;
@@ -138,6 +142,10 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
 
     @FunctionalInterface
     public interface ClickSlotFunction {
-        void clickSlot(Slot slot, int slotId, int button, ClickType clickType);
+        //? if >=26 {
+        void clickSlot(Slot slot, int slotId, int button, ClickAction clickType);
+        //?} else {
+        /*void clickSlot(Slot slot, int slotId, int button, ClickType clickType);
+        *///?}
     }
 }

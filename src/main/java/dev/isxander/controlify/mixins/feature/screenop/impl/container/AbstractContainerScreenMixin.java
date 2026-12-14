@@ -10,7 +10,11 @@ import dev.isxander.controlify.screenop.ScreenProcessorProvider;
 import dev.isxander.controlify.screenop.compat.vanilla.AbstractContainerScreenProcessor;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.ClickType;
+//? if >=26 {
+import net.minecraft.world.inventory.ClickAction;
+//?} else {
+/*import net.minecraft.world.inventory.ClickType;
+*///?}
 import net.minecraft.world.inventory.Slot;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -32,7 +36,11 @@ import dev.isxander.controlify.screenop.compat.vanilla.ItemSlotControllerAction;
 public abstract class AbstractContainerScreenMixin implements ScreenProcessorProvider {
     @Shadow @Nullable protected Slot hoveredSlot;
 
-    @Shadow protected abstract void slotClicked(Slot slot, int slotId, int button, ClickType actionType);
+    //? if >=26 {
+    @Shadow protected abstract void slotClicked(Slot slot, int slotId, int button, ClickAction actionType);
+    //?} else {
+    /*@Shadow protected abstract void slotClicked(Slot slot, int slotId, int button, ClickType actionType);
+    *///?}
 
     //? if >=1.21.2
     @Shadow @Final private List<ItemSlotMouseAction> itemSlotMouseActions;

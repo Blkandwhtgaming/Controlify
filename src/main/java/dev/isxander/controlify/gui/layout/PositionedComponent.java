@@ -1,6 +1,10 @@
 package dev.isxander.controlify.gui.layout;
 
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -34,10 +38,17 @@ public class PositionedComponent<T extends RenderComponent> implements Renderabl
         this.y = windowPosition.y() + offsetY - anchoredPosition.y();
     }
 
+    //? if >=26 {
     @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        this.renderComponent(graphics, 0);
+    }
+    //?} else {
+    /*@Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         this.renderComponent(graphics, delta);
     }
+    *///?}
 
     public void renderComponent(GuiGraphics graphics, float deltaTime) {
         component.render(graphics, x, y, deltaTime);
@@ -65,10 +76,17 @@ public class PositionedComponent<T extends RenderComponent> implements Renderabl
         return false;
     }
 
+    //? if >=26 {
     @Override
+    public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
+        return NarrationPriority.NONE;
+    }
+    //?} else {
+    /*@Override
     public NarrationPriority narrationPriority() {
         return NarrationPriority.NONE;
     }
+    *///?}
 
     @Override
     public void updateNarration(NarrationElementOutput builder) {

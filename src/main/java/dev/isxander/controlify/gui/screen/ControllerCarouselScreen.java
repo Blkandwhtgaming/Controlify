@@ -24,7 +24,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.Tooltip;
@@ -87,14 +91,14 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
         Component donateText = Component.translatable("controlify.gui.carousel.donate")
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
         FakePositionPlainTextButton donateBtn = this.addRenderableWidget(new FakePositionPlainTextButton(donateText, font, 3, 3, btn -> {
-            Util.getPlatform().openUri("https://patreon.com/isxander");
+            CUtil.openUri("https://patreon.com/isxander");
         }));
         donateBtn.setFakePosition(new ScreenRectangle(0, height, width, 1));
 
         Component artCreditText = Component.translatable("controlify.gui.carousel.art_credit", Component.literal("Andrew Grant"))
                 .withStyle(ChatFormatting.DARK_GRAY);
         FakePositionPlainTextButton artCreditBtn = this.addRenderableWidget(new FakePositionPlainTextButton(artCreditText, font, width - font.width(artCreditText) - 3, 3, btn -> {
-            Util.getPlatform().openUri("https://github.com/Andrew6rant");
+            CUtil.openUri("https://github.com/Andrew6rant");
         }));
         artCreditBtn.setFakePosition(new ScreenRectangle(0, height + 1, width, 1));
 
@@ -112,13 +116,17 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
         controllerNotDetectedButton = this.addRenderableWidget(
                 Button.builder(
                         Component.translatable("controlify.gui.carousel.controller_not_detected_btn"),
-                        btn -> Util.getPlatform().openUri("https://docs.isxander.dev/controlify/users/controller-issues#my-controller-is-not-detected")
+                        btn -> CUtil.openUri("https://docs.isxander.dev/controlify/users/controller-issues#my-controller-is-not-detected")
                 )
                         .pos(width / 2 - 75, (this.height - 36) / 2 + 10)
                         .tooltip(Tooltip.create(Component.translatable("controlify.gui.carousel.controller_not_detected_btn.tooltip")))
                         .build()
         );
-        controllerNotDetectedButton.visible = carouselEntries.isEmpty();
+        //? if >=26 {
+        controllerNotDetectedButton.setVisible(carouselEntries.isEmpty());
+        //?} else {
+        /*controllerNotDetectedButton.visible = carouselEntries.isEmpty();
+        *///?}
 
         ButtonGuideApi.addGuideToButton(globalSettingsButton, ControlifyBindings.GUI_ABSTRACT_ACTION_1, ButtonGuidePredicate.always());
         ButtonGuideApi.addGuideToButton(doneButton, ControlifyBindings.GUI_BACK, ButtonGuidePredicate.always());
@@ -173,12 +181,23 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
         }
 
         if (controllerNotDetectedButton != null)
-            controllerNotDetectedButton.visible = carouselEntries.isEmpty();
+            controllerNotDetectedButton.setVisible(carouselEntries.isEmpty());
     }
 
+    //? if >=26 {
     @Override
+    public void extractRenderState(@NotNull GuiGraphics graphics) {
+    //?} else {
+    /*@Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
+    *///?}
+        //? if >=26 {
+        super.extractRenderState(graphics);
+        //?} else {
+        /*
+        super.render(graphics, 0, 0, 0);
+        */
+        //?}
 
         Blit.tex(
                 graphics,
@@ -194,9 +213,15 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
         }
     }
 
+    //? if >=26 {
     @Override
+    public void extractBackground(GuiGraphics graphics) {
+        super.extractBackground(graphics);
+    //?} else {
+    /*@Override
     public void renderBackground(GuiGraphics graphics, int i, int j, float f) {
         super.renderBackground(graphics, i, j, f);
+    *///?}
 
         Blit.tex(
                 graphics,
@@ -285,8 +310,18 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
         protected void doExtraRendering(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         }
 
+        //? if >=26 {
         @Override
+        public void extractRenderState(GuiGraphics graphics) {
+        //?} else {
+        /*@Override
         public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        *///?}
+            //? if >=26 {
+            int mouseX = (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
+            int mouseY = (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
+            float delta = minecraft.getDeltaTracker().getGameTimeDeltaTicks();
+            //?}
             hovered = isMouseOver(mouseX, mouseY);
 
             boolean hasNickname = getNickname().isPresent();
@@ -298,15 +333,35 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
 
             //graphics.blit(CreateWorldScreen.LIGHT_DIRT_BACKGROUND, x, y, 0, 0f, 0f, width, height, 32, 32);
 
-            graphics./*? if >=1.21.9 && <1.21.11 {*//*submitOutline*//*?} else {*/renderOutline/*?}*/(x, y, width, height, 0x5AFFFFFF);
-            useButton.render(graphics, mouseX, mouseY, delta);
+            //? if >=26 {
+            graphics.outline(x, y, width, height, 0x5AFFFFFF);
+            //?} else {
+            /*graphics.renderOutline(x, y, width, height, 0x5AFFFFFF);
+            *///?}
+            //? if >=26 {
+            useButton.extractRenderState(graphics);
+            //?} else {
+            /*useButton.render(graphics, mouseX, mouseY, delta);
+            *///?}
             if (this.hasSettingsButton()) {
-                settingsButton.render(graphics, mouseX, mouseY, delta);
+                //? if >=26 {
+                settingsButton.extractRenderState(graphics);
+                //?} else {
+                /*settingsButton.render(graphics, mouseX, mouseY, delta);
+                *///?}
             }
 
-            graphics.drawCenteredString(font, this.getName(), x + width / 2, y + height - 26 - font.lineHeight - (hasNickname ? font.lineHeight + 1 : 0), 0xFFFFFFFF);
+            //? if >=26 {
+            graphics.centeredText(font, this.getName(), x + width / 2, y + height - 26 - font.lineHeight - (hasNickname ? font.lineHeight + 1 : 0), 0xFFFFFFFF);
+            //?} else {
+            /*graphics.drawCenteredString(font, this.getName(), x + width / 2, y + height - 26 - font.lineHeight - (hasNickname ? font.lineHeight + 1 : 0), 0xFFFFFFFF);
+            *///?}
             this.getNickname().ifPresent(nickname -> {
-                graphics.drawCenteredString(font, nickname, x + width / 2, y + height - 26 - font.lineHeight, 0xFFAAAAAA);
+                //? if >=26 {
+                graphics.centeredText(font, nickname, x + width / 2, y + height - 26 - font.lineHeight, 0xFFAAAAAA);
+                //?} else {
+                /*graphics.drawCenteredString(font, nickname, x + width / 2, y + height - 26 - font.lineHeight, 0xFFAAAAAA);
+                *///?}
             });
 
             Component currentlyInUseText = Component.translatable("controlify.gui.carousel.entry.in_use").withStyle(ChatFormatting.GREEN);
@@ -451,9 +506,15 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
+        //? if >=26 {
+        public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
             return isFocused() ? NarrationPriority.FOCUSED : hovered ? NarrationPriority.HOVERED : NarrationPriority.NONE;
         }
+        //?} else {
+        /*public NarrationPriority narrationPriority() {
+            return isFocused() ? NarrationPriority.FOCUSED : hovered ? NarrationPriority.HOVERED : NarrationPriority.NONE;
+        }
+        *///?}
 
         @Override
         public void updateNarration(NarrationElementOutput builder) {

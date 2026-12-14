@@ -1,7 +1,5 @@
 package dev.isxander.controlify
 
-import net.fabricmc.loom.task.prod.ClientProductionRunTask
-
 plugins {
     `java-library`
     id("dev.isxander.modstitch.base")
@@ -33,20 +31,7 @@ modstitch.apply {
         prop("githubProject") { replacementProperties.put("github", it) }
         prop("meta.mcDep") { replacementProperties.put("mc", it) }
         prop("meta.loaderDep") { replacementProperties.put("loaderVersion", it) }
-        prop("deps.fabricApi") { replacementProperties.put("fapi", it) }
-    }
-
-    loom {
-        propMap("deps.fabricLoader", required = true) { fabricLoaderVersion = it }
-
-        configureLoom {
-            runConfigs.all {
-                ideConfigGenerated(true)
-                vmArg("-Dsodium.checks.issue2561=false")
-            }
-
-            mixin.useLegacyMixinAp = false
-        }
+        replacementProperties.put("java", prop("meta.java") ?: "21")
     }
 
     moddevgradle {
@@ -65,36 +50,36 @@ repositories {
         includeGroupAndSubgroups("org.quiltmc")
     }
     maven("https://maven.isxander.dev/releases")
+    maven("https://api.modrinth.com/maven")
 }
 
-/*
-Prod run environment from loom!
-MDG targets don't need this, they run with named namespace.
- */
+val runProdClient by tasks.registering {
+    group = "controlify/versioned"
+    dependsOn("runClient")
+}
+
 val productionMods: Configuration by configurations.creating {
     isTransitive = false
-}
-if (modstitch.isLoom) {
-    @Suppress("UnstableApiUsage")
-    val runProdClient by tasks.registering(ClientProductionRunTask::class) {
-        group = "fabric"
-
-        mods.from(productionMods)
-
-        jvmArgs = listOf("-Dsodium.checks.issue2561=false")
-
-        outputs.upToDateWhen { false }
-    }
-} else {
-    val runProdClient by tasks.registering {
-        group = "controlify/versioned"
-        dependsOn("runClient") // neoforge is prod always
-    }
 }
 
 java {
     withSourcesJar()
     withJavadocJar()
+}
+
+sourceSets {
+    named("main") {
+        java.setSrcDirs(listOf(layout.buildDirectory.dir("generated/stonecutter/main/java")))
+        if (mcVersion == "26.4") {
+            java.exclude(
+                "**/controllermanager/GLFWControllerManager.java",
+                "**/driver/glfw/**",
+                "**/mixins/core/GLXMixin.java",
+                "**/mixins/core/KeyboardHandlerMixin.java",
+                "**/mixins/core/MouseHandlerMixin.java"
+            )
+        }
+    }
 }
 tasks.javadoc {
     isFailOnError = false
@@ -105,25 +90,253 @@ Setup stonecutter for the project.
  */
 stonecutter.apply {
     constants {
-        put("fabric", modstitch.isLoom)
+        put("fabric", false)
         put("neoforge", modstitch.isModDevGradleRegular)
+        put("mod_menu", false)
+        put("intermediary_lambdas", false)
         put("immediately_fast", isPropDefined("deps.immediatelyFast"))
         put("iris", isPropDefined("deps.iris"))
-        put("mod_menu", isPropDefined("deps.modMenu"))
         put("sodium", isPropDefined("deps.sodium"))
         put("simple_voice_chat", isPropDefined("deps.simpleVoiceChat"))
         put("reeses_sodium_options", isPropDefined("deps.reesesSodiumOptions"))
         put("fancy_menu", isPropDefined("deps.fancyMenu"))
 
         put("unobf", eval(current.version, ">=26"))
-        put("intermediary_lambdas", !eval(current.version, ">=26") && !modstitch.isModDevGradle)
-    }
-
-    dependencies {
-        put("fapi", prop("deps.fabricApi") ?: "0.0.0")
     }
 
     replacements {
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphics", "GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import net.minecraft.client.gui.GuiGraphics;", "import net.minecraft.client.gui.GuiGraphicsExtractor;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphics graphics", "GuiGraphicsExtractor graphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphics guiGraphics", "GuiGraphicsExtractor guiGraphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import net.minecraft.client.gui.GuiGraphicsExtractor;", "import net.minecraft.client.gui.GuiGraphicsExtractor;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphicsExtractorMixin", "GuiGraphicsMixin")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.render.state.", "net.minecraft.client.renderer.state.gui.")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("renderItem(", "item(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RenderPipelines.GUI", "GuiPipeline.DEFAULT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RenderPipeline pipeline,", "GuiPipeline pipeline,")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("com.mojang.blaze3d.pipeline.RenderPipeline", "net.minecraft.client.gui.GuiPipeline")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Gui.getMobEffectSprite", "Hud.getMobEffectSprite")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import net.minecraft.client.gui.Gui;", "import net.minecraft.client.gui.Hud;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("getGuiGraphicsExtractor", "getGuiGraphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void render(GuiGraphics ", "public void extractRenderState(GuiGraphics ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void render(@NotNull GuiGraphics ", "public void extractRenderState(@NotNull GuiGraphics ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void renderBackground(GuiGraphics ", "public void extractBackground(GuiGraphics ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("drawCenteredString(", "centeredText(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("drawString(", "text(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("renderOutline(", "outline(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public NarrationPriority narrationPriority() {", "public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("mc.screen", "mc.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.screen", "minecraft.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void render(GuiGraphicsExtractor", "public void extractRenderState(GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void renderBackground(GuiGraphicsExtractor", "public void extractBackground(GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("graphics.drawString(", "graphics.text(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("graphics.drawCenteredString(", "graphics.centeredText(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Mth.clamp(", "Math.clamp(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("protected void drawValueText(GuiGraphicsExtractor", "protected void extractValueText(GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.setScreen(", "minecraft.gui.setScreen(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().setScreen(", "Minecraft.getInstance().gui.setScreen(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.getOverlay()", "minecraft.gui.overlay()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.isSingleplayer()", "minecraft.hasSingleplayerServer()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("mc.screen", "mc.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.Gui;", "net.minecraft.client.gui.Hud;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("@Mixin(Gui.class)", "@Mixin(Hud.class)")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.world.inventory.ClickType", "net.minecraft.world.inventory.ClickAction")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("ClickType ", "ClickAction ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.commands.SharedSuggestionProvider", "net.minecraft.commands.suggestions.SharedSuggestionProvider")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.commands.synchronization.SuggestionProviders", "net.minecraft.commands.suggestions.SuggestionProviders")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("commands.suggestions.SharedSuggestionProvider", "commands.SharedSuggestionProvider")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton", "net.minecraft.client.gui.components.ItemTabButton")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RecipeBookTabButton", "ItemTabButton")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.font.TextFieldHelper", "net.minecraft.client.gui.components.MultilineTextField")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import org.lwjgl.glfw.GLFW;", "// GLFW removed in Minecraft 26.4")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import static org.lwjgl.glfw.GLFW.*;", "// GLFW removed in Minecraft 26.4")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER", "org.lwjgl.sdl.SDLKeycode.SDLK_RETURN")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_ENTER", "SDLKeycode.SDLK_RETURN")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_LEFT_SHIFT", "SDLKeycode.SDLK_LSHIFT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_RIGHT", "SDLKeycode.SDLK_RIGHT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_LEFT", "SDLKeycode.SDLK_LEFT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_RIGHT_SHIFT", "SDLKeycode.SDLK_RSHIFT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.screen", "minecraft.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
+        }
         string {
             direction = eval(current.version, ">=1.21.11")
             replace("ResourceLocation", "Identifier")

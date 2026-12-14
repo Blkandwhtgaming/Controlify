@@ -1,9 +1,17 @@
 package dev.isxander.controlify.gui.layout;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import org.joml.Vector2ic;
 
 public interface RenderComponent {
-    void render(GuiGraphics graphics, int x, int y, float deltaTime);
+    //? if >=26 {
+    void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float deltaTime);
+    //?} else {
+    /*void render(GuiGraphics graphics, int x, int y, float deltaTime);
+    *///?}
 
     Vector2ic size();
 

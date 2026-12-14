@@ -26,7 +26,15 @@ import java.util.function.Function;
 
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
-    @Shadow public abstract void setScreen(@Nullable Screen screen);
+    //? if >=26 {
+    @Shadow @Final public net.minecraft.client.gui.Gui gui;
+    public void setScreen(@Nullable Screen screen) {
+        this.gui.setScreen(screen);
+    }
+    //?} else {
+    /*@Shadow public abstract void setScreen(@Nullable Screen screen);
+    @Shadow @Nullable public Screen screen;
+    *///?}
 
     //? if >=1.21.2 {
     @Shadow public abstract net.minecraft.client.DeltaTracker getDeltaTracker();
@@ -42,8 +50,6 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
     *///?}
 
     @Shadow @Final public MouseHandler mouseHandler;
-    @Shadow @Nullable public Screen screen;
-
     @Shadow
     public abstract void emergencySaveAndCrash(CrashReport crashReport);
 
@@ -137,7 +143,11 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
     @Override
     public void controlify$registerInitialScreen(Function<Runnable, Screen> screenFactory) {
         if (initialScreensHappened) {
-            Screen lastScreen = this.screen;
+            //? if >=26 {
+            Screen lastScreen = this.gui.screen();
+            //?} else {
+            /*Screen lastScreen = this.screen;
+            *///?}
             setScreen(screenFactory.apply(() -> setScreen(lastScreen)));
         } else {
             initialScreenCallbacks.add(screenFactory);

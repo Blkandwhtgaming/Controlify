@@ -19,7 +19,11 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+//? if >=26 {
+import org.lwjgl.sdl.SDLKeycode;
+//?} else {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 /**
  * Represents a single key widget within a {@link KeyboardWidget}.
@@ -96,8 +100,13 @@ public class KeyWidget extends AbstractWidget implements ComponentProcessor, Scr
         });
     }
 
+    //? if >=26 {
     @Override
+    protected void extractWidgetRenderState(GuiGraphics guiGraphics) {
+    //?} else {
+    /*@Override
     protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         // custom rendered above
     }
 
@@ -325,7 +334,11 @@ public class KeyWidget extends AbstractWidget implements ComponentProcessor, Scr
         // Code points are used to represent characters that *may* be represented by surrogate pairs.
         text.codePoints().forEach((codePoint) -> {
             // guess the modifier based on the nature of the character
-            int modCapital = Character.isUpperCase(codePoint) ? GLFW.GLFW_MOD_SHIFT : 0;
+            //? if >=26 {
+            int modCapital = Character.isUpperCase(codePoint) ? SDLKeycode.SDL_KMOD_SHIFT : 0;
+            //?} else {
+            /*int modCapital = Character.isUpperCase(codePoint) ? GLFW.GLFW_MOD_SHIFT : 0;
+            *///?}
             int modifiers = modCapital;
 
             if (Character.isBmpCodePoint(codePoint)) {

@@ -40,8 +40,13 @@ public class Deadzone2DImageRenderer implements ImageRenderer {
         float currentY = down - up;
 
         // axis lines
-        graphics.hLine(x, (int)(x + radius*2), (int) (y + radius), 0xFFAAAAAA);
+        //? if >=26 {
+        graphics.fill(x, (int) (y + radius), (int) (x + radius * 2), (int) (y + radius + 1), 0xFFAAAAAA);
+        graphics.fill((int) (x + radius), y, (int) (x + radius + 1), (int) (y + radius * 2), 0xFFAAAAAA);
+        //?} else {
+        /*graphics.hLine(x, (int)(x + radius*2), (int) (y + radius), 0xFFAAAAAA);
         graphics.vLine((int) (x + radius), y, (int)(y + radius*2), 0xFFAAAAAA);
+        *///?}
 
         // 100% outline
         CircleElementRenderState.outline(

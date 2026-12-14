@@ -166,10 +166,14 @@ public final class Blit {
         *///?}
     }
 
-    //? if >=1.21.6 {
-    public static com.mojang.blaze3d.pipeline.RenderPipeline guiTextured() {
-        return RenderPipelines.GUI_TEXTURED;
+    //? if >=26 {
+    public static net.minecraft.client.gui.GuiPipeline guiTextured() {
+        return net.minecraft.client.gui.GuiPipeline.TEXTURED;
     }
+    //?} elif >=1.21.6 {
+    /*public static com.mojang.blaze3d.pipeline.RenderPipeline guiTextured() {
+        return RenderPipelines.GUI_TEXTURED;
+    }*/
     //?} elif >=1.21.2 {
     /*public static Function<Identifier, RenderType> guiTextured() {
         return RenderType::guiTextured;

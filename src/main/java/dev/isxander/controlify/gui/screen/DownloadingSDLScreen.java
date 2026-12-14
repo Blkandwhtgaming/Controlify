@@ -1,10 +1,15 @@
 package dev.isxander.controlify.gui.screen;
 
 import dev.isxander.controlify.utils.ClientUtils;
+import dev.isxander.controlify.utils.CUtil;
 import dev.isxander.controlify.utils.render.CGuiPose;
 import net.minecraft.ChatFormatting;
 import net.minecraft.util.Util;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.PlainTextButton;
 import net.minecraft.client.gui.screens.Screen;
@@ -38,7 +43,7 @@ public class DownloadingSDLScreen extends Screen implements DontInteruptScreen {
                 font.width(filePathText),
                 font.lineHeight,
                 filePathText,
-                btn -> Util.getPlatform().openFile(nativePath.toFile()),
+                btn -> CUtil.openFile(nativePath.toFile()),
                 font
         ));
 
@@ -52,10 +57,22 @@ public class DownloadingSDLScreen extends Screen implements DontInteruptScreen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        renderBackground(graphics, mouseX, mouseY, delta);
+    //? if >=26 {
+    public void extractRenderState(GuiGraphics graphics) {
+    //?} else {
+    /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    *///?}
+        //? if >=26 {
+        extractBackground(graphics);
+        //?} else {
+        /*renderBackground(graphics, mouseX, mouseY, delta);
+        *///?}
 
-        super.render(graphics, mouseX, mouseY, delta);
+        //? if >=26 {
+        super.extractRenderState(graphics);
+        //?} else {
+        /*super.render(graphics, mouseX, mouseY, delta);
+        *///?}
 
         var pose = CGuiPose.ofPush(graphics);
         pose.translate(width / 2f - font.width(this.getTitle()) / 2f * 2.5f, 30);

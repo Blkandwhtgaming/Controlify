@@ -67,7 +67,7 @@ public record BaseRenderState(
         if (textureId != null) {
             var texture = Minecraft.getInstance().getTextureManager().getTexture(textureId);
             //? if >=1.21.11 {
-            return TextureSetup.singleTexture(texture.getTextureView(), texture.getSampler());
+            return TextureSetup.singleTexture(texture.textureView(), texture.sampler());
             //?} else {
             /*return TextureSetup.singleTexture(texture.getTextureView());
             *///?}

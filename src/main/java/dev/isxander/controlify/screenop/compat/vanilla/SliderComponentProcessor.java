@@ -5,7 +5,11 @@ import dev.isxander.controlify.controller.ControllerEntity;
 import dev.isxander.controlify.screenop.ScreenProcessor;
 import dev.isxander.controlify.screenop.ComponentProcessor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
-import org.lwjgl.glfw.GLFW;
+//? if >=26 {
+import org.lwjgl.sdl.SDLKeycode;
+//?} else {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
