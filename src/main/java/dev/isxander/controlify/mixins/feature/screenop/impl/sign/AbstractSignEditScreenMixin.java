@@ -18,7 +18,9 @@ import dev.isxander.controlify.screenop.keyboard.MixinInputTarget;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+//? if <26 {
 import net.minecraft.client.gui.font.TextFieldHelper;
+//?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.network.chat.Component;
@@ -37,7 +39,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractSignEditScreen.class)
 public abstract class AbstractSignEditScreenMixin extends Screen implements ScreenProcessorProvider, MixinInputTarget {
 
-    @Shadow private @Nullable TextFieldHelper signField;
+    //? if <26 {
+    /*@Shadow private @Nullable TextFieldHelper signField;
+    *///?}
     @Shadow @Final private String[] messages;
     @Shadow private int line;
     @Shadow protected abstract void onDone();
@@ -50,7 +54,9 @@ public abstract class AbstractSignEditScreenMixin extends Screen implements Scre
             (AbstractSignEditScreen) (Object) this,
             direction -> {
                 this.line = this.line + direction & 3;
-                this.signField.setCursorToEnd();
+                //? if <26 {
+                /*this.signField.setCursorToEnd();
+                *///?}
             },
             () -> this.sign,
             () -> keyboard
@@ -117,12 +123,12 @@ public abstract class AbstractSignEditScreenMixin extends Screen implements Scre
 
     @Override
     public boolean controlify$acceptChar(char ch, int modifiers) {
-        if (this.signField == null) return false;
-        //? if >=1.21.9 {
-        return this.signField.charTyped(new net.minecraft.client.input.CharacterEvent(ch, modifiers));
-        //?} else {
-        /*return this.signField.charTyped(ch);
-        *///?}
+        //? if <26 {
+        /*if (this.signField == null) return false;
+        return this.signField.charTyped(new net.minecraft.client.input.CharacterEvent(ch, modifiers)); 
+        *///?} else {
+        return false;
+        //?}
     }
 
     @Override
@@ -136,12 +142,12 @@ public abstract class AbstractSignEditScreenMixin extends Screen implements Scre
             this.onDone();
             return true;
         }
-        if (this.signField == null) return false;
-
-        //? if >=1.21.9 {
-        return this.signField.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers));
+        //? if >=26 {
+        return false;
         //?} else {
-        /*return this.signField.keyPressed(keycode);
+        /*
+        if (this.signField == null) return false;
+        return this.signField.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers));
         *///?}
     }
 
@@ -152,10 +158,16 @@ public abstract class AbstractSignEditScreenMixin extends Screen implements Scre
 
     @Override
     public boolean controlify$copy() {
+        //? if >=26 {
+        minecraft.keyboardHandler.setClipboard(this.messages[this.line]);
+        return true;
+        //?} else {
+        /* 
         if (this.signField == null) return false;
 
         minecraft.keyboardHandler.setClipboard(this.messages[this.line]);
         return true;
+        *///?}
     }
 
     @Override
@@ -165,10 +177,15 @@ public abstract class AbstractSignEditScreenMixin extends Screen implements Scre
 
     @Override
     public boolean controlify$moveCursor(int amount) {
+        //? if >=26 {
+        return false;
+        //?} else {
+        /* 
         if (this.signField == null) return false;
 
         this.signField.moveByChars(amount);
         return true;
+        *///?}
     }
 
     @Override

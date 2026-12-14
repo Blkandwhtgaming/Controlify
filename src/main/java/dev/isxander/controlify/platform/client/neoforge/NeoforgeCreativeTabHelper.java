@@ -5,7 +5,6 @@ import dev.isxander.controlify.platform.client.CreativeTabHelper;
 import dev.isxander.controlify.platform.neoforge.mixins.CreativeModeInventoryScreenAccessor;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.item.CreativeModeTab;
-import net.neoforged.neoforge.client.gui.CreativeTabsScreenPage;
 
 import java.util.List;
 
@@ -18,22 +17,21 @@ public class NeoforgeCreativeTabHelper implements CreativeTabHelper {
 
     @Override
     public void setCurrentPage(int page) {
-        screen.setCurrentPage(getPages().get(page));
     }
 
     @Override
     public int getCurrentPage() {
-        return getPages().indexOf(screen.getCurrentPage());
+        return 0;
     }
 
     @Override
     public int getPageCount() {
-        return getPages().size();
+        return 1;
     }
 
     @Override
     public List<CreativeModeTab> getTabsForPage(int page) {
-        return screen.getCurrentPage().getVisibleTabs();
+        return CreativeModeTab.TABS;
     }
 
     @Override
@@ -46,8 +44,5 @@ public class NeoforgeCreativeTabHelper implements CreativeTabHelper {
         ((CreativeModeInventoryScreenAccessor) screen).invokeSelectTab(tab);
     }
 
-    private List<CreativeTabsScreenPage> getPages() {
-        return ((CreativeModeInventoryScreenAccessor) screen).getPages();
-    }
 }
 *///?}

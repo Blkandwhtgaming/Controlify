@@ -13,10 +13,18 @@ import dev.isxander.controlify.server.packets.VibrationPacket;
 import dev.isxander.controlify.utils.CUtil;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+//? if >=26 {
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
+//?} else {
+/*import net.minecraft.commands.SharedSuggestionProvider;
+*///?}
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
-import net.minecraft.commands.synchronization.SuggestionProviders;
+//? if >=26 {
+import net.minecraft.commands.suggestions.SuggestionProviders;
+//?} else {
+/*import net.minecraft.commands.synchronization.SuggestionProviders;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -29,12 +37,24 @@ import java.util.Locale;
 public class VibrateCommand {
     private static final SuggestionProvider<CommandSourceStack> SOURCES_SUGGESTION = SuggestionProviders.register(
             CUtil.rl("vibration_sources"),
+            //? if >=26 {
+            (context, builder) -> {
+                RumbleSource.values();
+                for (RumbleSource source : RumbleSource.values()) {
+                    builder.suggest(source.id());
+                }
+                return builder.buildFuture();
+            }
+            //?} else {
+            /*
             (context, builder) -> SharedSuggestionProvider.suggestResource(
                     RumbleSource.values().stream()
                             .map(RumbleSource::id)
                             .toList(),
                     builder
             )
+            */
+            //?}
     );
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {

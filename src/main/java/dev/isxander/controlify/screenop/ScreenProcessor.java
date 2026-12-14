@@ -197,7 +197,7 @@ public class ScreenProcessor<T extends Screen> {
         if (ControlifyBindings.GUI_PRESS.on(controller).guiPressed().get() || (vmouseEnabled && touchpadPressed && !prevTouchpadPressed)) {
             if (!this.tryOpenKeyboard(controller, screen.getFocused())) {
                 //? if >=1.21.9 {
-                screen.keyPressed(new net.minecraft.client.input.KeyEvent(/*? if >=26 {*/ SDLKeycode.SDLK_RETURN /*?} else {*//*GLFW.GLFW_KEY_ENTER*//*?}*/, 0, 0));
+                screen.keyPressed(new net.minecraft.client.input.KeyEvent(/*? if >=26 {*/ SDLKeycode.SDLK_RETURN /*?} else {*//*GLFW.GLFW_KEY_ENTER*//*?}*/, 0, 0, false));
                 //?} else {
                 /*screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
                 *///?}
@@ -308,7 +308,11 @@ public class ScreenProcessor<T extends Screen> {
                     KeyboardOverlayScreen.KeyboardPositioner positioner
             ) -> {
                 if (controller.genericConfig().config().showOnScreenKeyboard) {
-                    minecraft.setScreen(new KeyboardOverlayScreen(screen, layout, inputTarget, positioner));
+                    //? if >=26 {
+                    minecraft.gui.setScreen(new KeyboardOverlayScreen(screen, layout, inputTarget, positioner));
+                    //?} else {
+                    /*minecraft.setScreen(new KeyboardOverlayScreen(screen, layout, inputTarget, positioner));
+                    *///?}
                 }
                 return true;
             }
@@ -354,10 +358,18 @@ public class ScreenProcessor<T extends Screen> {
     }
 
     public static void playClackSound() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        //? if >=26 {
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
+        //?} else {
+        /*minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        *///?}
     }
 
     public static void playFocusChangeSound() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get(), 1.0F));
+        //? if >=26 {
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get()), 1.0F, 0.25F));
+        //?} else {
+        /*minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ControlifyClientSounds.SCREEN_FOCUS_CHANGE.get(), 1.0F));
+        *///?}
     }
 }

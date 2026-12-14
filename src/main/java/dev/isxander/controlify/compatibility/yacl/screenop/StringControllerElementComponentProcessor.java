@@ -40,7 +40,11 @@ public class StringControllerElementComponentProcessor implements ComponentProce
         @Override
         public boolean acceptChar(char ch, int modifiers) {
             //? if >=1.21.9 {
-            return element.charTyped(new net.minecraft.client.input.CharacterEvent(ch, modifiers));
+            //? if >=26 {
+            return element.charTyped(new net.minecraft.client.input.CharacterEvent((int) ch));
+            //?} else {
+            /*return element.charTyped(new net.minecraft.client.input.CharacterEvent(ch, modifiers));
+            *///?}
             //?} else {
             /*return element.charTyped(ch, modifiers);
             *///?}
@@ -54,7 +58,11 @@ public class StringControllerElementComponentProcessor implements ComponentProce
         @Override
         public boolean acceptKeyCode(int keycode, int scancode, int modifiers) {
             //? if >=1.21.9 {
-            return element.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers));
+            //? if >=26 {
+            return element.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers, false));
+            //?} else {
+            /*return element.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers));
+            *///?}
             //?} else {
             /*return element.keyPressed(keycode, scancode, modifiers);
             *///?}
@@ -70,7 +78,11 @@ public class StringControllerElementComponentProcessor implements ComponentProce
             int keycode = amount > 0 ? InputConstants.KEY_RIGHT : InputConstants.KEY_LEFT;
             for (int i = 0; i < amount; i++) {
                 //? if >=1.21.9 {
-                element.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, 0, 0));
+                //? if >=26 {
+                element.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, 0, 0, false));
+                //?} else {
+                /*element.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, 0, 0));
+                *///?}
                 //?} else {
                 /*element.keyPressed(keycode, 0, 0);
                 *///?}

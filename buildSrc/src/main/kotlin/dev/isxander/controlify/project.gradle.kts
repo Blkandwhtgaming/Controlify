@@ -155,6 +155,74 @@ stonecutter.apply {
         }
         string {
             direction = eval(current.version, ">=26")
+            replace("minecraft.setScreen(", "minecraft.gui.setScreen(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().setScreen(", "Minecraft.getInstance().gui.setScreen(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.getOverlay()", "minecraft.gui.overlay()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.isSingleplayer()", "minecraft.hasSingleplayerServer()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("mc.screen", "mc.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.screen", "minecraft.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.Gui;", "net.minecraft.client.gui.Hud;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("@Mixin(Gui.class)", "@Mixin(Hud.class)")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.world.inventory.ClickType", "net.minecraft.world.inventory.ClickAction")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("ClickType ", "ClickAction ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.commands.SharedSuggestionProvider", "net.minecraft.commands.suggestions.SharedSuggestionProvider")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.commands.synchronization.SuggestionProviders", "net.minecraft.commands.suggestions.SuggestionProviders")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("commands.suggestions.SharedSuggestionProvider", "commands.SharedSuggestionProvider")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton", "net.minecraft.client.gui.components.ItemTabButton")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RecipeBookTabButton", "ItemTabButton")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.font.TextFieldHelper", "net.minecraft.client.gui.components.MultilineTextField")
+        }
+        string {
+            direction = eval(current.version, ">=26")
             replace("import org.lwjgl.glfw.GLFW;", "// GLFW removed in Minecraft 26.4")
         }
         string {
