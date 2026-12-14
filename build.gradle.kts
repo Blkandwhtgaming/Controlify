@@ -11,11 +11,7 @@ plugins {
     id("dev.kikugie.postprocess.j52j") version "2.1-beta.3"
 }
 
-val loader = when {
-    modstitch.isLoom -> "fabric"
-    modstitch.isModDevGradle -> "neoforge"
-    else -> error("Unknown loader")
-}
+val loader = "neoforge"
 
 modstitch {
     metadata {
@@ -32,7 +28,6 @@ modstitch {
         if (isPropDefined("deps.reesesSodiumOptions")) configs.register("controlify-compat.reeses-sodium-options")
         configs.register("controlify-compat.yacl")
         if (isPropDefined("deps.simpleVoiceChat")) configs.register("controlify-compat.simple-voice-chat")
-        if (modstitch.isLoom) configs.register("controlify-platform.fabric")
         if (modstitch.isModDevGradleRegular) configs.register("controlify-platform.neoforge")
     }
 }
@@ -43,7 +38,6 @@ dependencies {
 
     propMap("deps.mixinExtras") {
         when {
-            modstitch.isLoom -> modstitchImplementation(annotationProcessor("io.github.llamalad7:mixinextras-fabric:$it")!!).jij()
             modstitch.isModDevGradleRegular -> implementation("io.github.llamalad7:mixinextras-neoforge:$it").jij()
             else -> error("Unknown loader")
         }
@@ -75,15 +69,8 @@ dependencies {
         }
     }
 
-    if (modstitch.isLoom) {
-        modDependency("fabricApi", { "net.fabricmc.fabric-api:fabric-api:$it" }, api = true)
-
-        // mod menu compat
-        modDependency("modMenu", { "com.terraformersmc:modmenu:$it" })
-    }
-
     val yaclCoordinate = if (mcVersion == "26.4") {
-        "maven.modrinth:yet_another_config_lib_v3:${property("deps.yacl")}"
+        "maven.modrinth:yacl:${property("deps.yacl")}"
     } else {
         "dev.isxander:yet-another-config-lib:${property("deps.yacl")}"
     }
@@ -255,10 +242,6 @@ publishMods {
 
         requires { slug.set("yacl") }
 
-        if (modstitch.isLoom) {
-            requires { slug.set("fabric-api") }
-            optional { slug.set("modmenu") }
-        }
     }
 
     curseforge {
@@ -274,10 +257,6 @@ publishMods {
 
         requires { slug.set("yacl") }
 
-        if (modstitch.isLoom) {
-            requires { slug.set("fabric-api") }
-            optional { slug.set("modmenu") }
-        }
     }
 }
 publishing {

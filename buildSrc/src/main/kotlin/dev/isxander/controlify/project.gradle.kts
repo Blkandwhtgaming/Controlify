@@ -1,7 +1,5 @@
 package dev.isxander.controlify
 
-import net.fabricmc.loom.task.prod.ClientProductionRunTask
-
 plugins {
     `java-library`
     id("dev.isxander.modstitch.base")
@@ -34,20 +32,6 @@ modstitch.apply {
         prop("meta.mcDep") { replacementProperties.put("mc", it) }
         prop("meta.loaderDep") { replacementProperties.put("loaderVersion", it) }
         replacementProperties.put("java", prop("meta.java") ?: "21")
-        prop("deps.fabricApi") { replacementProperties.put("fapi", it) }
-    }
-
-    loom {
-        propMap("deps.fabricLoader", required = true) { fabricLoaderVersion = it }
-
-        configureLoom {
-            runConfigs.all {
-                ideConfigGenerated(true)
-                vmArg("-Dsodium.checks.issue2561=false")
-            }
-
-            mixin.useLegacyMixinAp = false
-        }
     }
 
     moddevgradle {
@@ -69,29 +53,13 @@ repositories {
     maven("https://api.modrinth.com/maven")
 }
 
-/*
-Prod run environment from loom!
-MDG targets don't need this, they run with named namespace.
- */
+val runProdClient by tasks.registering {
+    group = "controlify/versioned"
+    dependsOn("runClient")
+}
+
 val productionMods: Configuration by configurations.creating {
     isTransitive = false
-}
-if (modstitch.isLoom) {
-    @Suppress("UnstableApiUsage")
-    val runProdClient by tasks.registering(ClientProductionRunTask::class) {
-        group = "fabric"
-
-        mods.from(productionMods)
-
-        jvmArgs = listOf("-Dsodium.checks.issue2561=false")
-
-        outputs.upToDateWhen { false }
-    }
-} else {
-    val runProdClient by tasks.registering {
-        group = "controlify/versioned"
-        dependsOn("runClient") // neoforge is prod always
-    }
 }
 
 java {
@@ -107,22 +75,18 @@ Setup stonecutter for the project.
  */
 stonecutter.apply {
     constants {
-        put("fabric", modstitch.isLoom)
+        put("fabric", false)
         put("neoforge", modstitch.isModDevGradleRegular)
+        put("mod_menu", false)
+        put("intermediary_lambdas", false)
         put("immediately_fast", isPropDefined("deps.immediatelyFast"))
         put("iris", isPropDefined("deps.iris"))
-        put("mod_menu", isPropDefined("deps.modMenu"))
         put("sodium", isPropDefined("deps.sodium"))
         put("simple_voice_chat", isPropDefined("deps.simpleVoiceChat"))
         put("reeses_sodium_options", isPropDefined("deps.reesesSodiumOptions"))
         put("fancy_menu", isPropDefined("deps.fancyMenu"))
 
         put("unobf", eval(current.version, ">=26"))
-        put("intermediary_lambdas", !eval(current.version, ">=26") && !modstitch.isModDevGradle)
-    }
-
-    dependencies {
-        put("fapi", prop("deps.fabricApi") ?: "0.0.0")
     }
 
     replacements {
