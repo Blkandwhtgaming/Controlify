@@ -37,7 +37,27 @@ public interface CGuiElementRenderState /*? if >=1.21.6 {*/extends GuiElementRen
     void buildVertices(VertexConsumer vertexConsumer, float z);
     //?}
 
-    //? if >=1.21.6 {
+    //? if >=26 {
+    @Override
+    default @NotNull net.minecraft.client.gui.GuiPipeline pipeline() {
+        return baseState().pipeline();
+    }
+
+    @Override
+    default @NotNull TextureSetup textureSetup() {
+        return baseState().textureSetup();
+    }
+
+    @Override
+    default @Nullable ScreenRectangle scissorArea() {
+        return baseState().scissorArea();
+    }
+
+    @Override
+    default @Nullable ScreenRectangle bounds() {
+        return baseState().bounds();
+    }
+    //?} elif >=1.21.6 {
     @Override
     default @NotNull RenderPipeline pipeline() {
         return baseState().pipeline();

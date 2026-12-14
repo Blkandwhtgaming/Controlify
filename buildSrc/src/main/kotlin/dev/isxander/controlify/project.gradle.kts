@@ -105,6 +105,42 @@ stonecutter.apply {
             replace("GuiGraphicsExtractorMixin", "GuiGraphicsMixin")
         }
         string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.gui.render.state.", "net.minecraft.client.renderer.state.gui.")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("renderItem(", "item(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RenderPipelines.GUI", "GuiPipeline.DEFAULT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("RenderPipeline pipeline,", "GuiPipeline pipeline,")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("com.mojang.blaze3d.pipeline.RenderPipeline", "net.minecraft.client.gui.GuiPipeline")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Gui.getMobEffectSprite", "Hud.getMobEffectSprite")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import net.minecraft.client.gui.Gui;", "import net.minecraft.client.gui.Hud;")
+        }
+        string {
             direction = eval(current.version, ">=1.21.11")
             replace("ResourceLocation", "Identifier")
         }
