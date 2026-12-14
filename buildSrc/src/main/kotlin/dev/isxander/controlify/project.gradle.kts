@@ -141,6 +141,10 @@ stonecutter.apply {
             replace("import net.minecraft.client.gui.Gui;", "import net.minecraft.client.gui.Hud;")
         }
         string {
+            direction = eval(current.version, ">=26")
+            replace("getGuiGraphicsExtractor", "getGuiGraphics")
+        }
+        string {
             direction = eval(current.version, ">=1.21.11")
             replace("ResourceLocation", "Identifier")
         }
