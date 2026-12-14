@@ -60,10 +60,17 @@ public final class GuideRenderer {
             this.textContrast = textContrast;
         }
 
+        //? if >=26 {
         @Override
+        public void extractRenderState(GuiGraphics guiGraphics) {
+            GuideRenderer.render(guiGraphics, domain, minecraft, bottomAligned, textContrast);
+        }
+        //?} else {
+        /*@Override
         public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
             GuideRenderer.render(guiGraphics, domain, minecraft, bottomAligned, textContrast);
         }
+        *///?}
 
         public void setBottomAligned(boolean bottomAligned) {
             this.bottomAligned = bottomAligned;

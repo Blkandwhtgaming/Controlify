@@ -33,8 +33,13 @@ public class BindConsumerScreen extends Screen implements ScreenProcessorProvide
         this.ticksTillInput = 5;
     }
 
+    //? if >=26 {
     @Override
+    public void extractRenderState(GuiGraphics guiGraphics) {
+    //?} else {
+    /*@Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float tickDelta) {
+    *///?}
         Dimension<Integer> dim = widgetToFocus.getDimension();
 
         var pose = CGuiPose.ofPush(guiGraphics);
@@ -42,7 +47,11 @@ public class BindConsumerScreen extends Screen implements ScreenProcessorProvide
         //? if <1.21.6
         /*guiGraphics.pose().translate(0, 0, -20);*/
 
-        backgroundScreen.render(guiGraphics, dim.centerX(), dim.centerY(), tickDelta);
+        //? if >=26 {
+        backgroundScreen.extractRenderState(guiGraphics);
+        //?} else {
+        /*backgroundScreen.render(guiGraphics, dim.centerX(), dim.centerY(), tickDelta);
+        *///?}
 
         pose.pop();
 
@@ -57,11 +66,19 @@ public class BindConsumerScreen extends Screen implements ScreenProcessorProvide
 
         pose.pop();
 
-        super.render(guiGraphics, mouseX, mouseY, tickDelta);
+        //? if >=26 {
+        super.extractRenderState(guiGraphics);
+        //?} else {
+        /*super.render(guiGraphics, mouseX, mouseY, tickDelta);
+        *///?}
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int i, int j, float f) {
+    //? if >=26 {
+    public void extractBackground(GuiGraphics guiGraphics) {
+    //?} else {
+    /*public void renderBackground(GuiGraphics guiGraphics, int i, int j, float f) {
+    *///?}
         // do not render background
     }
 
@@ -72,7 +89,11 @@ public class BindConsumerScreen extends Screen implements ScreenProcessorProvide
             if (ticksTillClose == 0) {
                 widgetToFocus.awaitingControllerInput = false;
                 // don't call setScreen because will cause background to re-init
-                minecraft.screen = backgroundScreen;
+                //? if >=26 {
+                minecraft.gui.setScreen(backgroundScreen);
+                //?} else {
+                /*minecraft.screen = backgroundScreen;
+                *///?}
             }
         }
 

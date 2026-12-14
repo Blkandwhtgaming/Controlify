@@ -225,7 +225,11 @@ public class ControllerMappingMakerScreen extends Screen implements ScreenContro
 
     @Override
     public void render(GuiGraphics guiGraphics, int i, int j, float f) {
-        super.render(guiGraphics, i, j, f);
+        //? if >=26 {
+        super.extractRenderState(guiGraphics);
+        //?} else {
+        /*super.render(guiGraphics, i, j, f);
+        *///?}
 
         guiGraphics.drawCenteredString(font, Component.translatable("controlify.gui.mapping_maker.title"), width / 2, 15, 0xFFFFFFFF);
 

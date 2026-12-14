@@ -97,7 +97,11 @@ public class ControllerCalibrationScreen extends Screen implements DontInteruptS
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
+        //? if >=26 {
+        super.extractRenderState(graphics);
+        //?} else {
+        /*super.render(graphics, mouseX, mouseY, delta);
+        *///?}
 
         graphics.drawCenteredString(font, Component.translatable("controlify.calibration.title", controller.name()).withStyle(ChatFormatting.BOLD), width / 2, 8, -1);
 

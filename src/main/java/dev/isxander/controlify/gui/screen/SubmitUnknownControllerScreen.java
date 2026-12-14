@@ -115,9 +115,17 @@ public class SubmitUnknownControllerScreen extends Screen implements DontInterup
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        renderBackground(graphics, mouseX, mouseY, delta);
+        //? if >=26 {
+        extractBackground(graphics);
+        //?} else {
+        /*renderBackground(graphics, mouseX, mouseY, delta);
+        *///?}
 
-        super.render(graphics, mouseX, mouseY, delta);
+        //? if >=26 {
+        super.extractRenderState(graphics);
+        //?} else {
+        /*super.render(graphics, mouseX, mouseY, delta);
+        *///?}
 
         if (invalidName) {
             graphics.drawCenteredString(font, Component.translatable("controlify.controller_submission.invalid_name").withStyle(ChatFormatting.RED), this.width / 2, nameField.getRectangle().bottom() + 4, -1);

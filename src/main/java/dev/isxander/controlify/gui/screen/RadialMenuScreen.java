@@ -372,9 +372,15 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
+        //? if >=26 {
+        public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
             return isFocused() ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
         }
+        //?} else {
+        /*public NarrationPriority narrationPriority() {
+            return isFocused() ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
+        }
+        *///?}
 
         @Override
         public void updateNarration(NarrationElementOutput builder) {
@@ -494,9 +500,15 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
+        //? if >=26 {
+        public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
             return focused ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
         }
+        //?} else {
+        /*public NarrationPriority narrationPriority() {
+            return focused ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
+        }
+        *///?}
 
         @Override
         public void updateNarration(NarrationElementOutput builder) {

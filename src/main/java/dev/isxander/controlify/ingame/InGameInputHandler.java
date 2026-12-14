@@ -117,11 +117,11 @@ public class InGameInputHandler {
                 if (ControlifyBindings.DROP_STACK.on(controller).justPressed()) {
                     //? if >=26 {
                     if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), true, net.minecraft.util.Prediction.PREDICTED) != null) {
-                        minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.entity.LivingEntity.SwingAnimation.DEFAULT, true);
+                        minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     }
                     //?} else {
                     /*if (minecraft.player.drop(true)) {
-                        minecraft.player.swing(InteractionHand.MAIN_HAND);
+                        minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     }
                     *///?}
                 } else {
@@ -135,7 +135,7 @@ public class InGameInputHandler {
                         //? if >=26 {
                         if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), false, net.minecraft.util.Prediction.PREDICTED) != null) {
                             dropRepeatHelper.onNavigate();
-                            minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.entity.LivingEntity.SwingAnimation.DEFAULT, true);
+                            minecraft.player.swing(InteractionHand.MAIN_HAND);
                         }
                         //?} else {
                         /*if (minecraft.player.drop(false)) {
@@ -172,7 +172,7 @@ public class InGameInputHandler {
                 }
 
                 //? if >=26 {
-                minecraft.levelRenderer.invalidateCompiledGeometry(minecraft.level, minecraft.options, minecraft.getCamera(), minecraft.getBlockColors());
+                minecraft.levelRenderer.invalidateCompiledGeometry(minecraft.level, minecraft.options, minecraft.gameRenderer.mainCamera(), minecraft.getBlockColors());
                 //?} else {
                 /*minecraft.levelRenderer.needsUpdate();
                 *///?}
@@ -222,9 +222,9 @@ public class InGameInputHandler {
 
             Screenshot.grab(
                     this.minecraft.gameDirectory,
-                    this.minecraft.getMainRenderTarget(),
+                    this.minecraft.gameRenderer.mainRenderTarget(),
                     component -> this.minecraft.execute(() -> {
-                        this.minecraft.gui.getChat().addMessage(component);
+                        this.minecraft.gui.hud.getChat().addClientSystemMessage(component);
 
                         // TODO: this currently does not work, yet to debug why not
                         SteamDeckDriver.getDeck().ifPresent(deck -> {

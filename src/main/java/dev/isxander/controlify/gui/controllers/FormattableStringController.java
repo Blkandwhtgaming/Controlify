@@ -38,7 +38,7 @@ public class FormattableStringController implements IStringController<String> {
     @Override
     public Component formatValue() {
         //? if >=26 {
-        return formatter.format(option.requestedValue());
+        return formatter.format(option.pendingValue());
         //?} else {
         /* 
         return formatter.format(getString());
@@ -53,7 +53,7 @@ public class FormattableStringController implements IStringController<String> {
 
     @Override
     public String getString() {
-        return option.requestedValue();
+        return option.pendingValue();
     }
 
     @Override

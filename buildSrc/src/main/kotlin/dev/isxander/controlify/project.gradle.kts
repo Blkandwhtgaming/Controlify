@@ -155,6 +155,42 @@ stonecutter.apply {
         }
         string {
             direction = eval(current.version, ">=26")
+            replace("mc.screen", "mc.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.screen", "minecraft.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void render(GuiGraphicsExtractor", "public void extractRenderState(GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void renderBackground(GuiGraphicsExtractor", "public void extractBackground(GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("graphics.drawString(", "graphics.text(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("graphics.drawCenteredString(", "graphics.centeredText(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Mth.clamp(", "Math.clamp(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("protected void drawValueText(GuiGraphicsExtractor", "protected void extractValueText(GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
             replace("minecraft.setScreen(", "minecraft.gui.setScreen(")
         }
         string {
@@ -172,10 +208,6 @@ stonecutter.apply {
         string {
             direction = eval(current.version, ">=26")
             replace("mc.screen", "mc.gui.screen()")
-        }
-        string {
-            direction = eval(current.version, ">=26")
-            replace("minecraft.screen", "minecraft.gui.screen()")
         }
         string {
             direction = eval(current.version, ">=26")

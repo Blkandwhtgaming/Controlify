@@ -48,6 +48,14 @@ public class CUtil {
      * @param uri the URI to open
      */
     public static void openUri(String uri) {
+        //? if >=26 {
+        try {
+            java.awt.Desktop.getDesktop().browse(URI.create(uri));
+        } catch (Exception e) {
+            LOGGER.error("Failed to open URI: {}", uri, e);
+        }
+        //?} else {
+        /*
         try {
             String[] command = URIOpener.get().openArguments(URI.create(uri));
 
@@ -57,6 +65,18 @@ public class CUtil {
             process.getErrorStream().close();
         } catch (IOException | SecurityException e) {
             LOGGER.error("Failed to open URI: {}", uri, e);
+        }
+        */
+        //?}
+    }
+
+    public static void openFile(java.io.File file) {
+        try {
+            Process process = Runtime.getRuntime().exec(new String[]{"explorer.exe", file.getAbsolutePath()});
+            process.getInputStream().close();
+            process.getErrorStream().close();
+        } catch (IOException | SecurityException e) {
+            LOGGER.error("Failed to open file: {}", file, e);
         }
     }
 

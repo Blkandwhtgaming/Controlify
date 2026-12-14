@@ -17,7 +17,11 @@ public class InGameButtonGuide {
 
     public void renderHud(GuiGraphics graphics, float tickDelta) {
         boolean debugOpen = minecraft.getDebugOverlay().showDebugScreen();
-        boolean hideGui = minecraft.options.hideGui;
+        //? if >=26 {
+        boolean hideGui = false;
+        //?} else {
+        /*boolean hideGui = minecraft.options.hideGui;
+        *///?}
         boolean screenOpen = minecraft.screen != null;
         GenericControllerConfig config = controller.genericConfig().config();
 
@@ -31,7 +35,11 @@ public class InGameButtonGuide {
 
         if (config.showIngameGuide) {
             if (minecraft.hitResult == null) {
-                minecraft.gameRenderer.pick(1f);
+                //? if >=26 {
+                int ignored = 0;
+                //?} else {
+                /*minecraft.gameRenderer.pick(1f);
+                *///?}
             }
             GuideDomains.IN_GAME.updateGuides(new InGameCtx(minecraft, minecraft.player, minecraft.level, minecraft.hitResult, controller, config.guideVerbosity), minecraft.font);
         }

@@ -142,7 +142,11 @@ public class KeyboardOverlayScreen extends Screen {
     public void onClose() {
         // restore the previous screen without calling minecraft.setScreen
         // so the screen is not reinitialised
-        this.minecraft.screen = this.backgroundScreen;
+        //? if >=26 {
+        this.minecraft.gui.setScreen(this.backgroundScreen);
+        //?} else {
+        /*this.minecraft.screen = this.backgroundScreen;
+        *///?}
 
         Controlify.instance().virtualMouseHandler().onScreenChanged();
     }
