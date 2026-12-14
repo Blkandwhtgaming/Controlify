@@ -143,7 +143,11 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
     @Override
     public void controlify$registerInitialScreen(Function<Runnable, Screen> screenFactory) {
         if (initialScreensHappened) {
-            Screen lastScreen = this.screen;
+            //? if >=26 {
+            Screen lastScreen = this.gui.screen();
+            //?} else {
+            /*Screen lastScreen = this.screen;
+            *///?}
             setScreen(screenFactory.apply(() -> setScreen(lastScreen)));
         } else {
             initialScreenCallbacks.add(screenFactory);

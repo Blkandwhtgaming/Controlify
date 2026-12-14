@@ -10,7 +10,11 @@ import dev.isxander.controlify.controllermanager.ControllerManager;
 import dev.isxander.controlify.utils.ClientUtils;
 import dev.isxander.controlify.utils.render.CGuiPose;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.components.Tooltip;
@@ -96,7 +100,11 @@ public class ControllerCalibrationScreen extends Screen implements DontInteruptS
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    //? if >=26 {
+    public void extractRenderState(GuiGraphics graphics) {
+    //?} else {
+    /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    *///?}
         //? if >=26 {
         super.extractRenderState(graphics);
         //?} else {

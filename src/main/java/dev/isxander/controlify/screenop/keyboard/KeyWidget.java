@@ -100,8 +100,13 @@ public class KeyWidget extends AbstractWidget implements ComponentProcessor, Scr
         });
     }
 
+    //? if >=26 {
     @Override
+    protected void extractWidgetRenderState(GuiGraphics guiGraphics) {
+    //?} else {
+    /*@Override
     protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         // custom rendered above
     }
 

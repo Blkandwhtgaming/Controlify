@@ -10,7 +10,11 @@ import dev.isxander.controlify.platform.main.PlatformMainUtil;
 import dev.isxander.controlify.utils.ClientUtils;
 import dev.isxander.controlify.utils.CUtil;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -106,15 +110,26 @@ public class SubmitUnknownControllerScreen extends Screen implements DontInterup
         );
         this.nameField.setHint(Component.translatable("controlify.controller_submission.name_hint"));
         this.nameField.setValue(controller.name());
-        this.nameField.setFilter(s -> {
+        //? if >=26 {
+        this.nameField.setResponder(s -> {
+            invalidName = !checkValidName(s);
+            submitButton.active = !invalidName;
+        });
+        //?} else {
+        /*this.nameField.setFilter(s -> {
             invalidName = !checkValidName(s);
             submitButton.active = !invalidName;
             return true;
         });
+        *///?}
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    //? if >=26 {
+    public void extractRenderState(GuiGraphics graphics) {
+    //?} else {
+    /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    *///?}
         //? if >=26 {
         extractBackground(graphics);
         //?} else {

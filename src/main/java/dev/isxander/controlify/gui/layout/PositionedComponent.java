@@ -1,6 +1,10 @@
 package dev.isxander.controlify.gui.layout;
 
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -36,7 +40,7 @@ public class PositionedComponent<T extends RenderComponent> implements Renderabl
 
     //? if >=26 {
     @Override
-    public void extractRenderState(GuiGraphics graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         this.renderComponent(graphics, 0);
     }
     //?} else {

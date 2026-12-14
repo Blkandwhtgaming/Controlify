@@ -117,11 +117,11 @@ public class InGameInputHandler {
                 if (ControlifyBindings.DROP_STACK.on(controller).justPressed()) {
                     //? if >=26 {
                     if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), true, net.minecraft.util.Prediction.PREDICTED) != null) {
-                        minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+                        minecraft.player.swing(InteractionHand.MAIN_HAND);
                     }
                     //?} else {
                     /*if (minecraft.player.drop(true)) {
-                        minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+                        minecraft.player.swing(InteractionHand.MAIN_HAND);
                     }
                     *///?}
                 } else {
@@ -135,12 +135,12 @@ public class InGameInputHandler {
                         //? if >=26 {
                         if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), false, net.minecraft.util.Prediction.PREDICTED) != null) {
                             dropRepeatHelper.onNavigate();
-                            minecraft.player.swing(InteractionHand.MAIN_HAND);
+                            minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                         }
                         //?} else {
                         /*if (minecraft.player.drop(false)) {
                             dropRepeatHelper.onNavigate();
-                            minecraft.player.swing(InteractionHand.MAIN_HAND);
+                            minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                         }
                         *///?}
                     }

@@ -111,6 +111,22 @@ stonecutter.apply {
         }
         string {
             direction = eval(current.version, ">=26")
+            replace("import net.minecraft.client.gui.GuiGraphics;", "import net.minecraft.client.gui.GuiGraphicsExtractor;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphics graphics", "GuiGraphicsExtractor graphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphics guiGraphics", "GuiGraphicsExtractor guiGraphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import net.minecraft.client.gui.GuiGraphicsExtractor;", "import net.minecraft.client.gui.GuiGraphicsExtractor;")
+        }
+        string {
+            direction = eval(current.version, ">=26")
             replace("GuiGraphicsExtractorMixin", "GuiGraphicsMixin")
         }
         string {
@@ -152,6 +168,34 @@ stonecutter.apply {
         string {
             direction = eval(current.version, ">=26")
             replace("getGuiGraphicsExtractor", "getGuiGraphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void render(GuiGraphics ", "public void extractRenderState(GuiGraphics ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void render(@NotNull GuiGraphics ", "public void extractRenderState(@NotNull GuiGraphics ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public void renderBackground(GuiGraphics ", "public void extractBackground(GuiGraphics ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("drawCenteredString(", "centeredText(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("drawString(", "text(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("renderOutline(", "outline(")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("public NarrationPriority narrationPriority() {", "public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {")
         }
         string {
             direction = eval(current.version, ">=26")

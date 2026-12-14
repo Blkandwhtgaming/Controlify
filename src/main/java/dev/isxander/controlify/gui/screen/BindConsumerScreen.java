@@ -8,7 +8,11 @@ import dev.isxander.controlify.screenop.ScreenProcessorProvider;
 import dev.isxander.controlify.utils.render.CGuiPose;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.utils.Dimension;
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -35,7 +39,7 @@ public class BindConsumerScreen extends Screen implements ScreenProcessorProvide
 
     //? if >=26 {
     @Override
-    public void extractRenderState(GuiGraphics guiGraphics) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
     //?} else {
     /*@Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float tickDelta) {
@@ -75,7 +79,7 @@ public class BindConsumerScreen extends Screen implements ScreenProcessorProvide
 
     @Override
     //? if >=26 {
-    public void extractBackground(GuiGraphics guiGraphics) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
     //?} else {
     /*public void renderBackground(GuiGraphics guiGraphics, int i, int j, float f) {
     *///?}

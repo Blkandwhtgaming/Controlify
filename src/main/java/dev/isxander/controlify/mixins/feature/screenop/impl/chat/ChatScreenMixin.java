@@ -112,7 +112,11 @@ public abstract class ChatScreenMixin extends Screen implements ScreenProcessorP
     @Override
     public boolean controlify$acceptChar(char ch, int modifiers) {
         //? if >=1.21.9 {
-        this.input.charTyped(new net.minecraft.client.input.CharacterEvent(ch, modifiers));
+        //? if >=26 {
+        this.input.charTyped(new net.minecraft.client.input.CharacterEvent((int) ch));
+        //?} else {
+        /*this.input.charTyped(new net.minecraft.client.input.CharacterEvent(ch, modifiers));
+        *///?}
         //?} else {
         /*this.input.charTyped(ch, modifiers);
         *///?}
@@ -132,7 +136,11 @@ public abstract class ChatScreenMixin extends Screen implements ScreenProcessorP
         ).contains(keycode);
 
         //? if >=1.21.9 {
-        Predicate<GuiEventListener> keyPress = listener -> listener.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers));
+        //? if >=26 {
+        Predicate<GuiEventListener> keyPress = listener -> listener.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers, false));
+        //?} else {
+        /*Predicate<GuiEventListener> keyPress = listener -> listener.keyPressed(new net.minecraft.client.input.KeyEvent(keycode, scancode, modifiers));
+        *///?}
         //?} else {
         /*Predicate<GuiEventListener> keyPress = listener -> listener.keyPressed(keycode, scancode, modifiers);
         *///?}

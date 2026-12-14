@@ -1,6 +1,10 @@
 package dev.isxander.controlify.gui.layout;
 
-import net.minecraft.client.gui.GuiGraphics;
+//? if >=26 {
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import org.apache.commons.lang3.Validate;
 import org.joml.Vector2i;
 import org.joml.Vector2ic;
@@ -32,7 +36,11 @@ public class RowLayoutComponent<T extends RenderComponent> extends AbstractLayou
     }
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y, float deltaTime) {
+    //? if >=26 {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, float deltaTime) {
+    //?} else {
+    /*public void render(GuiGraphics graphics, int x, int y, float deltaTime) {
+    *///?}
         int height = getMaxChildHeight();
 
         if (height == -1)

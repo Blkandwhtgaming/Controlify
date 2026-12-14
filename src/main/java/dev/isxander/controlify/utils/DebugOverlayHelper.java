@@ -89,12 +89,13 @@ public final class DebugOverlayHelper {
     }
 
     public static void clearChat() {
-        mc.gui.getChat().clearMessages(false);
+        mc.gui.hud.getChat().clearMessages(false);
     }
 
     private static void debugComponent(ChatFormatting formatting, Component message) {
         mc
                 .gui
+                .hud
                 .getChat()
                 .addMessage(
                         Component.empty().append(Component.translatable("debug.prefix").withStyle(formatting, ChatFormatting.BOLD)).append(CommonComponents.SPACE).append(message)
