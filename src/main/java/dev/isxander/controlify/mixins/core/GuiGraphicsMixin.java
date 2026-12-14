@@ -6,18 +6,35 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
-//? if >=1.21.6 {
+//? if >=26 {
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
+import net.minecraft.client.renderer.state.gui.GuiRenderState;
+//?} elif >=1.21.6 {
+/*import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.state.GuiElementRenderState;
 import net.minecraft.client.gui.render.state.GuiRenderState;
-//?} else {
+*///?} else {
 /*import net.minecraft.client.renderer.MultiBufferSource;
 *///?}
 
-@Mixin(GuiGraphics.class)
+//? if >=26 {
+@Mixin(GuiGraphicsExtractor.class)
 public class GuiGraphicsMixin implements GuiRenderStateSink {
+    @Override
+    public void controlify$submit(GuiElementRenderState renderState) {
+        this.submitGuiElementRenderState(renderState);
+    }
 
-    //? if >=1.21.6 {
+    @Override
+    public ScreenRectangle controlify$peekScissorStack() {
+        return this.peekScissorStack();
+    }
+}
+//?} elif >=1.21.6 {
+/*@Mixin(GuiGraphics.class)
+public class GuiGraphicsMixin implements GuiRenderStateSink {
     @Shadow @Final private GuiRenderState guiRenderState;
 
     @Override
@@ -25,15 +42,17 @@ public class GuiGraphicsMixin implements GuiRenderStateSink {
         this.guiRenderState.submitGuiElement(renderState);
     }
 
-
     @Shadow @Final private GuiGraphics.ScissorStack scissorStack;
 
     @Override
     public ScreenRectangle controlify$peekScissorStack() {
         return this.scissorStack.peek();
     }
-    //?} else {
-    /*@Shadow
+}
+*///?} else {
+/*@Mixin(GuiGraphics.class)
+public class GuiGraphicsMixin implements GuiRenderStateSink {
+    @Shadow
     @Final
     private MultiBufferSource.BufferSource bufferSource;
 
@@ -41,6 +60,6 @@ public class GuiGraphicsMixin implements GuiRenderStateSink {
     public MultiBufferSource controlify$bufferSource() {
         return this.bufferSource;
     }
-    *///?}
 }
+*///?}
 

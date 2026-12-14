@@ -2,9 +2,17 @@ package dev.isxander.controlify.utils.render;
 
 import net.minecraft.client.gui.GuiGraphics;
 
-//? if >=1.21.6 {
-import net.minecraft.client.gui.render.state.GuiElementRenderState;
+//? if >=26 {
+import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+//?} elif >=1.21.6 {
+/*import net.minecraft.client.gui.render.state.GuiElementRenderState;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+*///?} else {
+/*import net.minecraft.client.renderer.MultiBufferSource;
+*///?}
+
+//? if >=1.21.6 {
 //?} else {
 /*import net.minecraft.client.renderer.MultiBufferSource;
 *///?}

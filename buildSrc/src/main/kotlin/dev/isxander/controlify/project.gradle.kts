@@ -66,6 +66,12 @@ java {
     withSourcesJar()
     withJavadocJar()
 }
+
+sourceSets {
+    named("main") {
+        java.setSrcDirs(listOf(layout.buildDirectory.dir("generated/stonecutter/main/java")))
+    }
+}
 tasks.javadoc {
     isFailOnError = false
 }
@@ -90,6 +96,14 @@ stonecutter.apply {
     }
 
     replacements {
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphics", "GuiGraphicsExtractor")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GuiGraphicsExtractorMixin", "GuiGraphicsMixin")
+        }
         string {
             direction = eval(current.version, ">=1.21.11")
             replace("ResourceLocation", "Identifier")
