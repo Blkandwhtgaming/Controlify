@@ -22,7 +22,9 @@ import dev.isxander.controlify.controller.input.HatState;
 import dev.isxander.controlify.controller.input.InputComponent;
 import dev.isxander.controlify.controller.rumble.RumbleComponent;
 import dev.isxander.controlify.controllermanager.ControllerManager;
-import dev.isxander.controlify.controllermanager.GLFWControllerManager;
+//? if <26 {
+/*import dev.isxander.controlify.controllermanager.GLFWControllerManager;
+*///?}
 import dev.isxander.controlify.controllermanager.SDLControllerManager;
 import dev.isxander.controlify.driver.sdl.SDLNativesLoader;
 import dev.isxander.controlify.driver.steamdeck.SteamDeckMode;
@@ -53,6 +55,9 @@ import dev.isxander.controlify.wireless.LowBatteryNotifier;
 import dev.isxander.yacl3.gui.YACLScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+//? if >=26 {
+import com.mojang.blaze3d.platform.InputConstants;
+//?}
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.Component;
@@ -233,7 +238,15 @@ public class Controlify implements ControlifyApi {
 
         boolean loadedSDL = SDLNativesLoader.tryLoad();
         try {
-            controllerManager = loadedSDL ? new SDLControllerManager(CUtil.LOGGER) : new GLFWControllerManager(CUtil.LOGGER);
+            //? if >=26 {
+            if (!loadedSDL) {
+                CUtil.LOGGER.error("SDL3 is required for controller support on Minecraft 26.4.");
+                return;
+            }
+            controllerManager = new SDLControllerManager(CUtil.LOGGER);
+            //?} else {
+            /*controllerManager = loadedSDL ? new SDLControllerManager(CUtil.LOGGER) : new GLFWControllerManager(CUtil.LOGGER);
+            *///?}
         } catch (Throwable throwable) {
             CUtil.LOGGER.error("Failed to initialize controller manager", throwable);
             return;
@@ -658,13 +671,21 @@ public class Controlify implements ControlifyApi {
         /*long handle = minecraft.getWindow().getWindow();
         *///?}
 
-        GLFW.glfwSetInputMode(
+        //? if >=26 {
+        if (hide) {
+            InputConstants.grabMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+        } else {
+            InputConstants.releaseMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+        }
+        //?} else {
+        /*GLFW.glfwSetInputMode(
                 handle,
                 GLFW.GLFW_CURSOR,
                 hide
                         ? GLFW.GLFW_CURSOR_HIDDEN
                         : GLFW.GLFW_CURSOR_NORMAL
         );
+        *///?}
         if (minecraft.screen != null) {
             var mouseHandlerAccessor = (MouseHandlerAccessor) minecraft.mouseHandler;
             if (hide && !virtualMouseHandler().isVirtualMouseEnabled() && moveMouse) {

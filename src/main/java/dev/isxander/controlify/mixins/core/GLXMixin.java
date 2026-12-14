@@ -1,5 +1,7 @@
 package dev.isxander.controlify.mixins.core;
 
+//? if <26 {
+/*
 import com.mojang.blaze3d.platform.GLX;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,3 +19,5 @@ public class GLXMixin {
         GLFW.glfwInitHint(GLFW.GLFW_JOYSTICK_HAT_BUTTONS, GLFW.GLFW_FALSE);
     }
 }
+*///?} else {
+/*public final class GLXMixin {}*///?}

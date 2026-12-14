@@ -28,7 +28,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.*;
-import org.lwjgl.glfw.GLFW;
+//? if >=26 {
+import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.sdl.SDLMouse;
+//?} else {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 import java.lang.Math;
 import java.util.*;
@@ -357,8 +362,13 @@ public class VirtualMouseHandler {
             } else {
                 disableVirtualMouse();
             }
+            //? if >=26 {
             if (Controlify.instance().currentInputMode().isController())
+                InputConstants.releaseMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+            //?} else {
+            /*if (Controlify.instance().currentInputMode().isController())
                 GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+            *///?}
         } else if (virtualMouseEnabled) {
             disableVirtualMouse();
 
@@ -408,7 +418,11 @@ public class VirtualMouseHandler {
         /*var windowHandle = minecraft.getWindow().getWindow();
          *///?}
 
-        GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
+        //? if >=26 {
+        InputConstants.grabMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+        //?} else {
+        /*GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
+        *///?}
         virtualMouseEnabled = true;
 
         if (minecraft.mouseHandler.xpos() == -50 && minecraft.mouseHandler.ypos() == -50) {
@@ -439,7 +453,11 @@ public class VirtualMouseHandler {
         ((MouseHandlerAccessor) minecraft.mouseHandler).setMouseGrabbed(false);
 
         Controlify.instance().hideMouse(true, true);
-        GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
+        //? if >=26 {
+        InputConstants.releaseMouse(minecraft.getWindow(), targetX, targetY);
+        //?} else {
+        /*GLFW.glfwSetInputMode(windowHandle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
+        *///?}
         setMousePosition();
         virtualMouseEnabled = false;
         targetX = currentX = minecraft.mouseHandler.xpos();
@@ -452,15 +470,19 @@ public class VirtualMouseHandler {
     }
 
     private void setMousePosition() {
-        GLFW.glfwSetCursorPos(
+        //? if >=26 {
+        SDLMouse.SDL_WarpMouseInWindow(minecraft.getWindow().handle(), (float) targetX, (float) targetY);
+        //?} else {
+        /*GLFW.glfwSetCursorPos(
                 //? if >=1.21.9 {
                 minecraft.getWindow().handle(),
                 //?} else {
-                /*minecraft.getWindow().getWindow(),
-                *///?}
+                /^minecraft.getWindow().getWindow(),
+                ^///?}
                 targetX,
                 targetY
         );
+        *///?}
     }
 
     public boolean requiresVirtualMouse() {

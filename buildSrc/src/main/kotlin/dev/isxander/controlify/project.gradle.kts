@@ -70,6 +70,15 @@ java {
 sourceSets {
     named("main") {
         java.setSrcDirs(listOf(layout.buildDirectory.dir("generated/stonecutter/main/java")))
+        if (mcVersion == "26.4") {
+            java.exclude(
+                "**/controllermanager/GLFWControllerManager.java",
+                "**/driver/glfw/**",
+                "**/mixins/core/GLXMixin.java",
+                "**/mixins/core/KeyboardHandlerMixin.java",
+                "**/mixins/core/MouseHandlerMixin.java"
+            )
+        }
     }
 }
 tasks.javadoc {
@@ -143,6 +152,46 @@ stonecutter.apply {
         string {
             direction = eval(current.version, ">=26")
             replace("getGuiGraphicsExtractor", "getGuiGraphics")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import org.lwjgl.glfw.GLFW;", "// GLFW removed in Minecraft 26.4")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("import static org.lwjgl.glfw.GLFW.*;", "// GLFW removed in Minecraft 26.4")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER", "org.lwjgl.sdl.SDLKeycode.SDLK_RETURN")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_ENTER", "SDLKeycode.SDLK_RETURN")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_LEFT_SHIFT", "SDLKeycode.SDLK_LSHIFT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_RIGHT", "SDLKeycode.SDLK_RIGHT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_LEFT", "SDLKeycode.SDLK_LEFT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("GLFW.GLFW_KEY_RIGHT_SHIFT", "SDLKeycode.SDLK_RSHIFT")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("minecraft.screen", "minecraft.gui.screen()")
+        }
+        string {
+            direction = eval(current.version, ">=26")
+            replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
         }
         string {
             direction = eval(current.version, ">=1.21.11")

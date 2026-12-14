@@ -31,6 +31,9 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import org.jetbrains.annotations.Nullable;
+//? if >=26 {
+import org.lwjgl.sdl.SDLKeycode;
+//?}
 import org.lwjgl.glfw.GLFW;
 
 import java.util.*;
@@ -194,7 +197,7 @@ public class ScreenProcessor<T extends Screen> {
         if (ControlifyBindings.GUI_PRESS.on(controller).guiPressed().get() || (vmouseEnabled && touchpadPressed && !prevTouchpadPressed)) {
             if (!this.tryOpenKeyboard(controller, screen.getFocused())) {
                 //? if >=1.21.9 {
-                screen.keyPressed(new net.minecraft.client.input.KeyEvent(GLFW.GLFW_KEY_ENTER, 0, 0));
+                screen.keyPressed(new net.minecraft.client.input.KeyEvent(/*? if >=26 {*/ SDLKeycode.SDLK_RETURN /*?} else {*//*GLFW.GLFW_KEY_ENTER*//*?}*/, 0, 0));
                 //?} else {
                 /*screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
                 *///?}

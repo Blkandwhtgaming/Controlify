@@ -7,7 +7,11 @@ import dev.isxander.controlify.Controlify;
 import dev.isxander.controlify.bindings.ControlifyBindings;
 import dev.isxander.controlify.controller.ControllerEntity;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
+//? if >=26 {
+import org.lwjgl.sdl.SDLKeycode;
+//?} else {
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -16,7 +20,11 @@ public class InputConstantsMixin {
     // must modify isKeyDown here because Screen.hasShiftDown has some instances that ask for this directly.
     @ModifyReturnValue(method = "isKeyDown", at = @At("RETURN"))
     private static boolean modifyIsKeyDown(boolean keyDown, @Local(argsOnly = true) int key) {
-        if (key == GLFW.GLFW_KEY_LEFT_SHIFT) {
+        //? if >=26 {
+        if (key == SDLKeycode.SDLK_LSHIFT || key == SDLKeycode.SDLK_RSHIFT) {
+        //?} else {
+        /*if (key == GLFW.GLFW_KEY_LEFT_SHIFT) {
+        *///?}
             ControllerEntity controller = Controlify.instance().getCurrentController().orElse(null);
             if (controller == null) return keyDown;
 
