@@ -150,10 +150,19 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Move the 26.4 player-list visibility hook from `Hud.renderTabList` to `PlayerTabOverlay.extractRenderState`.
 - [x] Move the 26.4 radial-menu crosshair suppression hook from `Hud.renderCrosshair` to `Hud.extractCrosshair`.
 - [x] Update the 26.4 world-selection screen accessor from the removed `selectButton` field to `playWorldButton`.
+- [x] Rework `vibratecontroller` arguments to use 26.4 serializable float and integer arguments while preserving Brigadier arguments on legacy targets.
+- [x] Move the 26.4 `TabNavigationBar` controller guide overlay hook from the removed `render` method to `extractWidgetRenderState`.
 - [x] Update resource-pack, pack format, and controller database loading paths.
 - [x] Update SDL native JAR packaging and native hash resources for Java 25/26.4.
 - [x] Verify the SDL3 Java and native dependencies remain available and compatible.
-- [x] Rework and verify the 26.4 SDL controller path while removing the GLFW fallback from the active NeoForge 26.4 build.
+- [x] Rework the 26.4 SDL controller path while removing the GLFW fallback from the active NeoForge 26.4 build.
+- [x] Observe SDL joystick hotplug events without filtering or draining Minecraft's shared SDL input queue.
+- [x] Handle physical keyboard and mouse input through 26.4's SDL event dispatcher for input-mode changes.
+- [x] Preserve the controller input that first switches the active input mode.
+- [x] Replace removed 26.4 `AbstractSelectionList` background field accessors with the vanilla texture identifiers.
+- [x] Exclude the now-helper-only `AbstractSelectionListAccessor` from the 26.4 Mixin config while retaining its legacy accessor.
+- [ ] Verify controller controls and keyboard/mouse mode switching in a live 26.4 client.
+- [ ] Verify the Controls screen opens without a Mixin accessor failure.
 
 ### 6. Compatibility Mod Port
 
@@ -210,12 +219,14 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Update the 26.4 water-splash rumble Mixin to target `Entity` with a valid Mixin hierarchy while preserving local-player-only rumble.
 - [x] Update the 26.4 pick-block Mixin to target `Minecraft.pickBlockOrEntity()`.
 - [x] Rebuild the 26.4 jar and verify all configured Mixin classes are present and annotated.
-- [ ] Retry client startup after applying the current 26.4 Mixin fixes.
+- [x] Retry client startup after applying the latest 26.4 Mixin fixes; startup reached the main menu, where a command-tree serialization error was found and fixed separately.
+- [x] Retry menu clicks after fixing command argument serialization; clicks reached single-player world creation preparation.
+- [ ] Retry single-player world creation after fixing the `TabNavigationBar` Mixin target.
 - [x] Compile the active `26.4-neoforge` target.
 - [x] Package the NeoForge 26.4 JAR.
 - [ ] Verify Java 25 runtime compatibility.
-- [ ] Verify startup with no controllers.
-- [ ] Verify startup with one controller.
+- [x] Verify startup with no controllers.
+- [x] Verify startup with one controller.
 - [ ] Verify startup with multiple controllers.
 - [ ] Verify USB/Bluetooth detection and reconnect.
 - [ ] Verify SDL path and GLFW fallback path.

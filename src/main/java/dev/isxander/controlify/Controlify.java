@@ -525,8 +525,6 @@ public class Controlify implements ControlifyApi {
 
             if (!this.currentInputMode().isController()) {
                 this.setInputMode(input.confObj().mixedInput ? InputMode.MIXED : InputMode.CONTROLLER);
-
-                return; // don't process input if this is changing mode.
             }
         }
 
@@ -646,10 +644,6 @@ public class Controlify implements ControlifyApi {
         lastInputSwitchTime = Blaze3D.getTime();
 
         if (this.currentInputMode.isController()) {
-            getCurrentController().flatMap(ControllerEntity::input).ifPresent(state -> {
-                state.rawStateNow().clearState();
-                state.rawStateThen().clearState();
-            });
             if (minecraft.getCurrentServer() != null) {
                 notifyNewServer(minecraft.getCurrentServer());
             }

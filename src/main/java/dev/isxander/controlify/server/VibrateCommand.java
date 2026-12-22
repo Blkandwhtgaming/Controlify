@@ -1,8 +1,8 @@
 package dev.isxander.controlify.server;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import dev.isxander.controlify.platform.network.SidedNetworkApi;
 import dev.isxander.controlify.rumble.RumbleSource;
@@ -20,6 +20,13 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 *///?}
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
+//? if >=26 {
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+//?} else {
+/*import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+*///?}
 //? if >=26 {
 import net.minecraft.commands.suggestions.SuggestionProviders;
 //?} else {
@@ -60,36 +67,36 @@ public class VibrateCommand {
                         .then(
                                 Commands.argument("receivers", EntityArgument.players())
                                         .then(
-                                                Commands.argument("low_freq_vibration", FloatArgumentType.floatArg(0, 1))
+                                                Commands.argument("low_freq_vibration", floatArg(0, 1))
                                                         .then(
-                                                                Commands.argument("high_freq_vibration", FloatArgumentType.floatArg(0, 1))
+                                                                Commands.argument("high_freq_vibration", floatArg(0, 1))
                                                                         .then(
-                                                                                Commands.argument("duration", IntegerArgumentType.integer(1))
+                                                                                Commands.argument("duration", integerArg(1))
                                                                                         .then(
                                                                                                 Commands.literal("static")
                                                                                                         .executes(context -> vibrateStatic(
                                                                                                                 context.getSource(),
                                                                                                                 EntityArgument.getPlayers(context, "receivers"),
-                                                                                                                FloatArgumentType.getFloat(context, "low_freq_vibration"),
-                                                                                                                FloatArgumentType.getFloat(context, "high_freq_vibration"),
-                                                                                                                IntegerArgumentType.getInteger(context, "duration"),
+                                                                                                                getFloat(context, "low_freq_vibration"),
+                                                                                                                getFloat(context, "high_freq_vibration"),
+                                                                                                                getInteger(context, "duration"),
                                                                                                                 RumbleSource.MASTER
                                                                                                         ))
                                                                                         )
                                                                                         .then(
                                                                                                 Commands.literal("positioned")
                                                                                                         .then(
-                                                                                                                Commands.argument("range", FloatArgumentType.floatArg(0))
+                                                                                                                Commands.argument("range", floatArg(0))
                                                                                                                         .then(
                                                                                                                                 Commands.argument("position", Vec3Argument.vec3(true))
                                                                                                                                         .executes(context -> vibrateFromOrigin(
                                                                                                                                                 context.getSource(),
                                                                                                                                                 EntityArgument.getPlayers(context, "receivers"),
                                                                                                                                                 Vec3Argument.getVec3(context, "position"),
-                                                                                                                                                FloatArgumentType.getFloat(context, "range"),
-                                                                                                                                                IntegerArgumentType.getInteger(context, "duration"),
-                                                                                                                                                FloatArgumentType.getFloat(context, "low_freq_vibration"),
-                                                                                                                                                FloatArgumentType.getFloat(context, "high_freq_vibration"),
+                                                                                                                                                getFloat(context, "range"),
+                                                                                                                                                getInteger(context, "duration"),
+                                                                                                                                                getFloat(context, "low_freq_vibration"),
+                                                                                                                                                getFloat(context, "high_freq_vibration"),
                                                                                                                                                 RumbleSource.MASTER
                                                                                                                                         ))
                                                                                                                         )
@@ -99,10 +106,10 @@ public class VibrateCommand {
                                                                                                                                                 context.getSource(),
                                                                                                                                                 EntityArgument.getPlayers(context, "receivers"),
                                                                                                                                                 EntityArgument.getEntity(context, "entity"),
-                                                                                                                                                FloatArgumentType.getFloat(context, "range"),
-                                                                                                                                                IntegerArgumentType.getInteger(context, "duration"),
-                                                                                                                                                FloatArgumentType.getFloat(context, "low_freq_vibration"),
-                                                                                                                                                FloatArgumentType.getFloat(context, "high_freq_vibration"),
+                                                                                                                                                getFloat(context, "range"),
+                                                                                                                                                getInteger(context, "duration"),
+                                                                                                                                                getFloat(context, "low_freq_vibration"),
+                                                                                                                                                getFloat(context, "high_freq_vibration"),
                                                                                                                                                 RumbleSource.MASTER
                                                                                                                                         ))
                                                                                                                         )
@@ -189,6 +196,46 @@ public class VibrateCommand {
         );
 
         return targets.size();
+    }
+
+    private static ArgumentType<Float> floatArg(float min, float max) {
+        //? if >=26 {
+        return FloatArgument.floatArg(min, max);
+        //?} else {
+        /*return FloatArgumentType.floatArg(min, max);
+        *///?}
+    }
+
+    private static ArgumentType<Float> floatArg(float min) {
+        //? if >=26 {
+        return FloatArgument.floatArg(min);
+        //?} else {
+        /*return FloatArgumentType.floatArg(min);
+        *///?}
+    }
+
+    private static ArgumentType<Integer> integerArg(int min) {
+        //? if >=26 {
+        return IntegerArgument.integer(min);
+        //?} else {
+        /*return IntegerArgumentType.integer(min);
+        *///?}
+    }
+
+    private static float getFloat(CommandContext<?> context, String name) {
+        //? if >=26 {
+        return FloatArgument.getFloat(context, name);
+        //?} else {
+        /*return FloatArgumentType.getFloat(context, name);
+        *///?}
+    }
+
+    private static int getInteger(CommandContext<?> context, String name) {
+        //? if >=26 {
+        return IntegerArgument.getInteger(context, name);
+        //?} else {
+        /*return IntegerArgumentType.getInteger(context, name);
+        *///?}
     }
 
     private static String formatDouble(double d) {

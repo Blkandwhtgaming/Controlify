@@ -36,6 +36,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.InputStream;
 import java.util.*;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.stream.Collectors;
 
 import static dev.isxander.sdl3java.api.error.SdlError.*;
@@ -47,11 +48,11 @@ import static dev.isxander.sdl3java.api.joystick.SdlJoystick.*;
 
 public class SDLControllerManager extends AbstractControllerManager {
 
-    private SDL_Event event = new SDL_Event();
+    private final Queue<JoystickEvent> pendingJoystickEvents = new ConcurrentLinkedQueue<>();
 
     // must keep a reference to prevent GC from collecting it and the callback failing
     @SuppressWarnings({"FieldCanBeLocal", "unused"})
-    private final EventFilter eventFilter;
+    private final EventWatch eventWatch;
 
     private boolean steamDeckConsumed = false;
 
@@ -60,29 +61,23 @@ public class SDLControllerManager extends AbstractControllerManager {
         logger.debugLog("Controller manager using SDL3");
         logger.validateIsTrue(SDLNativesLoader.isLoaded(), "SDL3 natives must be loaded before creating SDLControllerManager");
 
-        SDL_SetEventFilter(eventFilter = new EventFilter(), Pointer.NULL);
+        SDL_AddEventWatch(eventWatch = new EventWatch(), Pointer.NULL);
     }
 
     @Override
     public void tick(boolean outOfFocus) {
-        if (event == null) {
-            logger.error("SDL_Event has somehow been set to null. Recreating...");
-            event = new SDL_Event();
-        }
-
-        while (SDL_PollEvent(event)) {
-            switch (event.type) {
-                // On added, `which` refers to the device index
-                case SDL_EVENT_JOYSTICK_ADDED -> {
-                    SDL_JoystickID jid = event.jdevice.which;
-                    logger.validateIsTrue(jid != null, "event.jdevice.which was null during SDL_EVENT_JOYSTICK_ADDED event");
+        JoystickEvent event;
+        while ((event = pendingJoystickEvents.poll()) != null) {
+            if (event.type() == SDL_EVENT_JOYSTICK_ADDED) {
+                for (SDL_JoystickID jid : SDL_GetJoysticks()) {
+                    if (controllersByJid.containsKey(new SDLUniqueControllerID(jid))) {
+                        continue;
+                    }
 
                     logger.debugLog("SDL event: Joystick added: {}", jid.intValue());
 
-                    UniqueControllerID ucid = new SDLUniqueControllerID(jid);
-
                     Optional<ControllerEntity> controllerOpt = tryCreate(
-                            ucid,
+                            new SDLUniqueControllerID(jid),
                             fetchTypeFromSDL(jid)
                                     .orElse(new ControllerHIDService.ControllerHIDInfo(ControllerType.DEFAULT, Optional.empty()))
                     );
@@ -90,20 +85,15 @@ public class SDLControllerManager extends AbstractControllerManager {
                         ControllerUtils.wrapControllerError(() -> onControllerConnected(controller, true), "Connecting controller", controller);
                     });
                 }
+            } else if (event.type() == SDL_EVENT_JOYSTICK_REMOVED) {
+                SDL_JoystickID jid = new SDL_JoystickID(event.joystickId());
+                logger.debugLog("SDL event: Joystick removed: {}", jid.intValue());
 
-                // On removed, `which` refers to the device instance ID
-                case SDL_EVENT_JOYSTICK_REMOVED -> {
-                    SDL_JoystickID jid = event.jdevice.which;
-                    logger.validateIsTrue(jid != null, "event.jdevice.which was null during SDL_EVENT_JOYSTICK_REMOVED event");
-
-                    logger.debugLog("SDL event: Joystick removed: {}", jid.intValue());
-
-                    getController(new SDLUniqueControllerID(jid))
-                            .ifPresentOrElse(
-                                    this::onControllerRemoved,
-                                    () -> CUtil.LOGGER.warn("Controller removed but not found: {}", jid.intValue())
-                            );
-                }
+                getController(new SDLUniqueControllerID(jid))
+                        .ifPresentOrElse(
+                                this::onControllerRemoved,
+                                () -> CUtil.LOGGER.warn("Controller removed but not found: {}", jid.intValue())
+                        );
             }
         }
 
@@ -257,16 +247,18 @@ public class SDLControllerManager extends AbstractControllerManager {
         }
     }
 
-    private static class EventFilter implements SDL_EventFilter {
+    private record JoystickEvent(int type, long joystickId) {
+    }
+
+    private class EventWatch implements SDL_EventFilter {
         @Override
         public boolean filterEvent(Pointer userdata, SDL_Event event) {
             switch (event.type) {
                 case SDL_EVENT_JOYSTICK_ADDED:
                 case SDL_EVENT_JOYSTICK_REMOVED:
-                    return true;
-                default:
-                    return false;
+                    pendingJoystickEvents.add(new JoystickEvent(event.type, event.jdevice.which.longValue()));
             }
+            return true;
         }
     }
 }

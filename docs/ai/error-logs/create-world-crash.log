@@ -1,0 +1,442 @@
+- yet_another_config_lib_v3 (jar(mods/yet_another_config_lib_v3-3.9.12-26.4-neoforge.jar))
+[17:49:05] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 26ms
+[17:49:05] [main/WARN] [mixin/]: Reference map 'yet_another_config_lib_v3.refmap.json' for yacl.mixins.json could not be read. If this is a development environment you can ignore this message
+[17:49:06] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:49:07] [Datafixer Bootstrap #0/INFO] [mojang/DataFixerBuilder]: 316 Datafixer optimizations took 356 milliseconds
+[17:49:12] [modloading-worker-2/INFO] [YetAnotherConfigLib/]: Deserializing YACLConfig from 'C:\Users\Jen&Clint\Documents\MultiMC\instances\26.4.1\.minecraft\config\yacl.json5'
+[17:49:12] [modloading-worker-0/INFO] [Controlify/]: Pre-initializing Controlify...
+[17:49:12] [modloading-worker-1/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.4.1.5-beta, for MC 26.4.1
+[17:49:12] [main/INFO] [minecraft/Main]: Completely ignored arguments: [--userType, msa]
+[17:49:12] [Render thread/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[17:49:12] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Blkandwhtlion
+[17:49:13] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.4.3+4
+[17:49:13] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [AMD Buffer Marker]
+[17:49:13] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [Calibrated Timestamps]
+[17:49:13] [Render thread/INFO] [mojang/VulkanBackend]: Optional FeatureSet [NV Diagnostic Checkpoint] supported but device condition failed and will not be enabled
+[17:49:13] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [EXT MultiDraw]
+[17:49:13] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [DXGI Surface]
+[17:49:13] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [Wireframe]
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.mojang.renderpearl.backend.vulkan.D3D12GpuSurface in module minecraft (file:/C:/Users/Jen&Clint/Documents/MultiMC/libraries/net/neoforged/minecraft-client-patched/26.4.1.5-beta/minecraft-client-patched-26.4.1.5-beta.jar)
+WARNING: Use --enable-native-access=minecraft to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[17:49:13] [Render thread/INFO] [minecraft/Minecraft]: Using graphics backend Vulkan, using drivers: 1.4.351 NVIDIA 617.14
+[17:49:13] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device: NVIDIA GeForce RTX 2080 Super with Max-Q Design (NVIDIA)
+[17:49:13] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_external_memory_win32 (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_win32_surface (I), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_external_semaphore_win32 (D), VK_EXT_debug_utils (I)
+[17:49:13] [Render thread/INFO] [mojang/Window]: Created window using SDL video driver: windows
+[17:49:14] [modloading-worker-1/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[17:49:14] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/controlify, mod/neoforge, mod/yet_another_config_lib_v3
+[17:49:14] [Worker-Main-6/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[17:49:14] [Worker-Main-10/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[17:49:15] [Worker-Main-3/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[17:49:15] [Signaling/INFO] [mojang/MinecraftServicesSignalingService]: Signaling connected
+[17:49:16] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device OpenAL Soft on V655M-K04 (NVIDIA High Definition Audio)
+[17:49:16] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[17:49:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[17:49:16] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[17:49:16] [Render thread/INFO] [Controlify/]: [KeyboardLayoutManager] Loaded 3 keyboard layouts
+[17:49:16] [Render thread/INFO] [Controlify/]: Initializing Controlify...
+[17:49:16] [Render thread/INFO] [Controlify/]: Loading Controlify config...
+[17:49:16] [Render thread/INFO] [Controlify/]: [SDLNativesLoader] Attempting to load SDL3 from SDL3
+[17:49:16] [Render thread/INFO] [Controlify/]: [LoadedSDLNatives] Loading SDL3 version: 3.4.14. Java bindings targeting: 3.2.18
+[17:49:16] [Render thread/WARN] [Controlify/]: [LoadedSDLNatives] SDL3 NATIVE LIBRARY VERSION MISMATCH! Java bindings are targeting a different version of SDL3 than the loaded native library. This may cause issues.
+[17:49:17] [Render thread/INFO] [Controlify/]: [LoadedSDLNatives] Successfully initialised SDL subsystems
+[17:49:17] [Render thread/INFO] [Controlify/]: [SDLNativesLoader] Successfully loaded SDL3 natives
+[17:49:17] [Render thread/INFO] [Controlify/]: Successfully loaded 552 gamepad mapping entries!
+[17:49:17] [Render thread/INFO] [Controlify/]: No controllers found.
+[17:49:17] [Render thread/ERROR] [Controlify/]: [SteamDeckUtil] Skipping Steam Deck checks as steamOS has temporarily broken the enhaned driver.
+[17:49:17] [Render thread/INFO] [Controlify/]: Steam Deck state: NOT_STEAM_DECK
+[17:49:26] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/controlify, mod/neoforge, mod/yet_another_config_lib_v3
+[17:49:26] [Worker-Main-11/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[17:49:26] [Worker-Main-7/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[17:49:26] [Worker-Main-10/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[17:49:27] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device OpenAL Soft on V655M-K04 (NVIDIA High Definition Audio)
+[17:49:27] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[17:49:27] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[17:49:27] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[17:49:27] [Render thread/INFO] [Controlify/]: [KeyboardLayoutManager] Loaded 3 keyboard layouts
+[17:49:32] [Worker-Main-13/INFO] [minecraft/AdvancementTree]: Loaded 1919 advancements
+[17:49:32] [Render thread/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[17:49:35] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.4.1
+[17:49:35] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[17:49:37] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[17:49:37] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[17:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[17:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[17:49:38] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 48 chunks for player spawn...
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:38] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:39] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[17:49:39] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 32%
+[17:49:40] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[17:49:40] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 4517 ms
+[17:49:40] [Server thread/INFO] [minecraft/PlayerList]: Blkandwhtlion[local:E:9738893a] logged in with entity id 6 at (9.5, 80.0, 57.5)
+[17:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Blkandwhtlion joined the game
+[17:49:40] [Render thread/FATAL] [mixin/]: Mixin apply for mod controlify failed controlify.mixins.json:feature.screenop.impl.sign.AbstractSignEditScreenMixin from mod controlify -> net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field line was not located in the target class net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen. No refMap loaded.
+org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field line was not located in the target class net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen. No refMap loaded.
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attachFields(MixinPreProcessorStandard.java:638) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attach(MixinPreProcessorStandard.java:311) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.createContextFor(MixinPreProcessorStandard.java:286) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinInfo.createContextFor(MixinInfo.java:1308) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:214) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351) [sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:253) [sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at net.neoforged.fml.loading.mixin.FMLMixinClassProcessor.processClass(FMLMixinClassProcessor.java:86) [loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.ClassTransformer.transform(ClassTransformer.java:96) [loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:47) [loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:224) [loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) [loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) [?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method) [?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass(Unknown Source) [?:?] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:229) [loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) [loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) [?:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:467) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:461) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.ClientPacketListener.handleLogin(ClientPacketListener.java:475) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:core.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.guide.ingame.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.patches.keymessages.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.explosion.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.useitem.ClientPacketListenerMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:62) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:14) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:68) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor.processQueuedPackets(PacketProcessor.java:50) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1216) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.run(Minecraft.java:951) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.main.Main.main(Main.java:296) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-13.0.5.jar:13.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at io.github.zekerzhayard.forgewrapper.installer.Main.main(Main.java:67) [ForgeWrapper-mmc7.jar:mmc7] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at org.multimc.onesix.OneSixLauncher.launchWithMainClass(OneSixLauncher.java:243) [NewLaunch.jar:?] {}
+	at org.multimc.onesix.OneSixLauncher.launch(OneSixLauncher.java:278) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.listen(EntryPoint.java:143) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.main(EntryPoint.java:34) [NewLaunch.jar:?] {}
+[17:49:40] [Render thread/ERROR] [minecraft/Minecraft]: Unreported exception thrown!
+org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:380) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:253) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at net.neoforged.fml.loading.mixin.FMLMixinClassProcessor.processClass(FMLMixinClassProcessor.java:86) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.ClassTransformer.transform(ClassTransformer.java:96) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:47) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:224) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) ~[loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method) ~[?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass(Unknown Source) ~[?:?] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:229) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) ~[loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) ~[?:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:467) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:461) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.ClientPacketListener.handleLogin(ClientPacketListener.java:475) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:core.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.guide.ingame.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.patches.keymessages.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.explosion.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.useitem.ClientPacketListenerMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:62) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:14) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:68) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor.processQueuedPackets(PacketProcessor.java:50) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1216) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.run(Minecraft.java:951) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.main.Main.main(Main.java:296) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-13.0.5.jar:13.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at io.github.zekerzhayard.forgewrapper.installer.Main.main(Main.java:67) [ForgeWrapper-mmc7.jar:mmc7] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at org.multimc.onesix.OneSixLauncher.launchWithMainClass(OneSixLauncher.java:243) [NewLaunch.jar:?] {}
+	at org.multimc.onesix.OneSixLauncher.launch(OneSixLauncher.java:278) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.listen(EntryPoint.java:143) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.main(EntryPoint.java:34) [NewLaunch.jar:?] {}
+Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [controlify.mixins.json:feature.screenop.impl.sign.AbstractSignEditScreenMixin from mod controlify] from phase [DEFAULT] in config [controlify.mixins.json] FAILED during APPLY
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:685) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinApplyError(MixinProcessor.java:636) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:367) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	... 32 more
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field line was not located in the target class net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen. No refMap loaded.
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attachFields(MixinPreProcessorStandard.java:638) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attach(MixinPreProcessorStandard.java:311) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.createContextFor(MixinPreProcessorStandard.java:286) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinInfo.createContextFor(MixinInfo.java:1308) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:214) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	... 32 more
+[17:49:40] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 16, from 10
+[17:49:40] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[17:49:41] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 3faeb313-7e52-4b8c-be7b-7efd87e250ea
+---- Minecraft Crash Report ----
+// This doesn't make any sense!
+
+Time: 2026-12-22 17:49:41
+Description: Unexpected error
+
+org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:380) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:253) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at net.neoforged.fml.loading.mixin.FMLMixinClassProcessor.processClass(FMLMixinClassProcessor.java:86) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.ClassTransformer.transform(ClassTransformer.java:96) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:47) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:224) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) ~[loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method) ~[?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass(Unknown Source) ~[?:?] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:229) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) ~[loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) ~[?:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:467) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:461) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.ClientPacketListener.handleLogin(ClientPacketListener.java:475) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:core.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.guide.ingame.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.patches.keymessages.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.explosion.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.useitem.ClientPacketListenerMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:62) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:14) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:68) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor.processQueuedPackets(PacketProcessor.java:50) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1216) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.run(Minecraft.java:951) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.main.Main.main(Main.java:296) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-13.0.5.jar:13.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at io.github.zekerzhayard.forgewrapper.installer.Main.main(Main.java:67) [ForgeWrapper-mmc7.jar:mmc7] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at org.multimc.onesix.OneSixLauncher.launchWithMainClass(OneSixLauncher.java:243) [NewLaunch.jar:?] {}
+	at org.multimc.onesix.OneSixLauncher.launch(OneSixLauncher.java:278) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.listen(EntryPoint.java:143) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.main(EntryPoint.java:34) [NewLaunch.jar:?] {}
+Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [controlify.mixins.json:feature.screenop.impl.sign.AbstractSignEditScreenMixin from mod controlify] from phase [DEFAULT] in config [controlify.mixins.json] FAILED during APPLY
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:685) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinApplyError(MixinProcessor.java:636) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:367) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	... 32 more
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field line was not located in the target class net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen. No refMap loaded.
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attachFields(MixinPreProcessorStandard.java:638) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.attach(MixinPreProcessorStandard.java:311) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinPreProcessorStandard.createContextFor(MixinPreProcessorStandard.java:286) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinInfo.createContextFor(MixinInfo.java:1308) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:214) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.apply(TargetClassContext.java:437) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.TargetClassContext.applyMixins(TargetClassContext.java:418) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:351) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	... 32 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.applyMixins(MixinProcessor.java:380) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at org.spongepowered.asm.mixin.transformer.MixinTransformer.transformClass(MixinTransformer.java:253) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7] {}
+	at net.neoforged.fml.loading.mixin.FMLMixinClassProcessor.processClass(FMLMixinClassProcessor.java:86) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.ClassTransformer.transform(ClassTransformer.java:96) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.transformation.TransformingClassLoader.maybeTransformClassBytes(TransformingClassLoader.java:47) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:224) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) ~[loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method) ~[?:?] {}
+	at java.base/java.lang.ClassLoader.defineClass(Unknown Source) ~[?:?] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.readerToClass(ModuleClassLoader.java:229) ~[loader-13.0.5.jar:13.0] {}
+	at net.neoforged.fml.classloading.ModuleClassLoader.loadClass(ModuleClassLoader.java:245) ~[loader-13.0.5.jar:13.0] {}
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source) ~[?:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:467) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.MultiPlayerGameMode.createPlayer(MultiPlayerGameMode.java:461) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:feature.rumble.blockbreak.MultiPlayerGameModeMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.multiplayer.ClientPacketListener.handleLogin(ClientPacketListener.java:475) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:mixin[APP:controlify.mixins.json:core.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.guide.ingame.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.patches.keymessages.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.explosion.ClientPacketListenerMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.useitem.ClientPacketListenerMixin from mod controlify]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:62) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.protocol.game.ClientboundLoginPacket.handle(ClientboundLoginPacket.java:14) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.network.PacketProcessor$ListenerAndPacket.handle(PacketProcessor.java:68) ~[minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+-- Uptime --
+Details:
+	JVM uptime: 38.084s
+	Wall uptime: 28.222s
+	High-res time: 36.291s
+	Client ticks: 446 ticks / 22.300s
+Stacktrace:
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.fillReport(Minecraft.java:2540) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:993) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.Minecraft.run(Minecraft.java:974) [minecraft-client-patched-26.4.1.5-beta.jar:?] {neoforge:access_transformer,neoforge:access_transformer,neoforge:mixin[APP:controlify.mixins.json:core.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.input.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.oofinput.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.reacharound.GameRendererMixin from mod controlify,APP:controlify.mixins.json:feature.rumble.MinecraftMixin from mod controlify,APP:controlify.mixins.json:feature.virtualmouse.MinecraftMixin from mod controlify,APP:yacl.mixins.json:MinecraftMixin from mod yet_another_config_lib_v3]}
+	at TRANSFORMER/minecraft@26.4.1/net.minecraft.client.main.Main.main(Main.java:296) [minecraft-client-patched-26.4.1.5-beta.jar:?] {}
+	at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-13.0.5.jar:13.0] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at io.github.zekerzhayard.forgewrapper.installer.Main.main(Main.java:67) [ForgeWrapper-mmc7.jar:mmc7] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[?:?] {}
+	at org.multimc.onesix.OneSixLauncher.launchWithMainClass(OneSixLauncher.java:243) [NewLaunch.jar:?] {}
+	at org.multimc.onesix.OneSixLauncher.launch(OneSixLauncher.java:278) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.listen(EntryPoint.java:143) [NewLaunch.jar:?] {}
+	at org.multimc.EntryPoint.main(EntryPoint.java:34) [NewLaunch.jar:?] {}
+
+
+-- Window --
+Details:
+	Error section: Pre render
+
+-- Affected level --
+Details:
+	Players in level: 0 total;
+	Chunk stats: 729, 0
+	Level dimension: minecraft:overworld
+	Level time: 0 game time, 0 day time
+	Level spawn location: World: (8,64,8), Section: (at 8,0,8 in 0,4,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Server brand: ~~ERROR~~ NullPointerException: Cannot read field "connection" because "this.minecraft.player" is null
+	Server type: Integrated singleplayer server
+	Tracked entity count: 0
+	Client weather: Raining: false, thundering: false
+
+-- Last reload --
+Details:
+	Reload number: 2
+	Reload reason: manual
+	Finished: Yes
+	Packs: vanilla, vanilla, mod_resources, mod/controlify, mod/neoforge, mod/yet_another_config_lib_v3
+
+-- System Details --
+Details:
+	Minecraft Version: 26.4.1
+	Minecraft Version ID: 26.4.1
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.3, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 3181247488 bytes (3033 MiB) / 4194304000 bytes (4000 MiB) up to 8388608000 bytes (8000 MiB)
+	Memory (heap): init: 4000MiB, used: 960MiB, committed: 4000MiB, max: 8000MiB
+	Memory (non-heap): init: 007MiB, used: 256MiB, committed: 261MiB, max: 000MiB
+	CPUs: 16
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz
+	Identifier: Intel64 Family 6 Model 165 Stepping 2
+	Microarchitecture: Comet Lake
+	Frequency (GHz): 2.30
+	Number of physical packages: 1
+	Number of physical CPUs: 8
+	Number of logical CPUs: 16
+	Graphics card #0 name: NVIDIA GeForce RTX 2080 Super with Max-Q Design
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 7987.00
+	Graphics card #0 deviceId: VideoController2
+	Graphics card #0 versionInfo: 32.0.16.1714
+	Graphics card #1 name: Intel(R) UHD Graphics
+	Graphics card #1 vendor: Intel Corporation
+	Graphics card #1 VRAM (MiB): 128.00
+	Graphics card #1 deviceId: VideoController1
+	Graphics card #1 versionInfo: 31.0.101.1999
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 3.20
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 3.20
+	Memory slot #1 type: DDR4
+	Virtual memory max (MiB): 34648.54
+	Virtual memory used (MiB): 23474.50
+	Swap memory total (MiB): 2048.00
+	Swap memory used (MiB): 50.88
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 595841.38, total: 951752.00
+	Space in storage for workdir (MiB): available: 595841.38, total: 951752.00
+	Operating System Version: Microsoft Windows 11 (Home) build 26300
+	Process Elevated: false
+	Process Loads: Uptime: 38s, user: 151s (400.78%), kernel: 10s (26.78%), total: 161s (427.55%)
+	Process Virtual Size (MiB): 2454.54
+	Process Resident Size (MiB): 3884.56
+	Process Resident Private Size (MiB): 3793.76
+	JVM Flags: 5 total; -XX:StackShadowPages=32 -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -Xms4000m -Xmx8000m -XX:-UseBASE64Intrinsics
+	Debug Flags: 0 total;
+	Launched Version: 26.4.1
+	Backend library: LWJGL version 3.4.3+4
+	Window size: 854x480
+	Surface Info: FIFO, 854 x 480
+	SDL Platform: Windows
+	Graphics Device: NVIDIA GeForce RTX 2080 Super with Max-Q Design
+	Graphics Backend: Vulkan
+	Graphics Vendor: NVIDIA
+	Graphics Drivers: 1.4.351 NVIDIA 617.14
+	Graphics Device Extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_external_memory_win32 (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_win32_surface (I), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_external_semaphore_win32 (D), VK_EXT_debug_utils (I)
+	Graphics Device Type: DISCRETE
+	Graphics Device Features: DeviceFeatures[dxgiSurface=true, wireframeFillMode=true, shaderDrawParameters=true, multiDrawDirectInterleaved=true, multiDrawDirectSeparate=false, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
+	GFX debug messages:
+	Is Modded: Definitely; Client brand changed to 'neoforge'
+	Universe: 400921fb54442d18
+	Type: Client
+	Transparency: regular
+	Render Distance: 16/16 chunks
+	Narrator config: OFF
+	Narrator status: true
+	Resource Packs: vanilla, mod_resources, mod/controlify, mod/neoforge (incompatible), mod/yet_another_config_lib_v3 (incompatible)
+	Sound Cache: 48816 bytes in 1 buffers
+	Current Language: en_us
+	Locale: en_US
+	System encoding: Cp1252
+	File encoding: UTF-8
+	CPU: 16x Intel(R) Core(TM) i7-10875H CPU @ 2.30GHz
+	Server Running: true
+	All players: 1 / 8; ServerPlayer{name=Blkandwhtlion, id=6, pos=[9.50,80.00,57.50], mode=SURVIVAL, permission=none, level=ServerLevel[New World], debug=neoforge(0 mods)}
+	Active Data Packs: vanilla, mod_data, mod/controlify, mod/neoforge, mod/yet_another_config_lib_v3 (incompatible)
+	Available Data Packs: minecart_improvements, redstone_experiments, trade_rebalance, vanilla, mod/controlify, mod/neoforge, mod/yet_another_config_lib_v3 (incompatible), mod_data
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 5449869309584318866
+	Suppressed Exceptions: ~~NONE~~
+	Type: Integrated Server
+	Is Modded: Definitely; Client brand changed to 'neoforge'; Server brand changed to 'neoforge'
+	Launched Version: 26.4.1
+	Class Processors:
+		03.99%: neoforge:access_transformer
+		00.00%: neoforge:mixin_frame_context
+		00.00%: neoforge:computing_frames (marker)
+		00.00%: neoforge:runtime_enum_extender
+		00.86%: neoforge:mixin
+		00.00%: neoforge:simple_processors_default (marker)
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.entity.entity
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.biome.biome
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.entity.blockentity
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.flowerpotblock
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.levelgen.structure.structure
+		00.23%: neoforge.coremods:method_redirector
+	Mod List:
+		controlify-2.5.3+26.4-neoforge.jar                |Controlify                    |controlify                    |2.5.3+26.4-neoforge |Manifest: c61012bcb946467730eaf0bb3206fb75ecf94f627e176aa3ec48394ed70a4440
+		minecraft-client-patched-26.4.1.5-beta.jar        |Minecraft                     |minecraft                     |26.4.1              |Manifest: 3e6ca80d0929ebff95a0172f5e2c18da7abc3703df394136d8b24a0bd4cf7292
+		neoforge-26.4.1.5-beta-universal.jar              |NeoForge                      |neoforge                      |26.4.1.5-beta       |Manifest: 883294a370bd16eacdf55342ea6986ad932d4ffdd8c4cab987d9d5ab2cc8ba6b
+		yet_another_config_lib_v3-3.9.12-26.4-neoforge.jar|YetAnotherConfigLib           |yet_another_config_lib_v3     |3.9.12+26.4-neoforge|Manifest: f91e13da1cc8a18f5f65b87e18ef2ced1b0f4345cb458d69375d190623033508
+	Crash Report UUID: 3faeb313-7e52-4b8c-be7b-7efd87e250ea
+	FML: 13.0.5
+	NeoForge: 26.4.1.5-beta
+[17:49:41] [Render thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 1ba05305-1881-4c47-b122-839275c22d57
+#@!@# Game crashed! Crash report saved to: #@!@# C:\Users\Jen&Clint\Documents\MultiMC\instances\26.4.1\.minecraft\crash-reports\crash-2026-12-22_17.49.41-client.txt
+Process exited with exit code -1 (0xffffffffffffffff).
+Please note that usually neither the exit code, nor its description are enough to diagnose issues!
+Always upload the entire log and not just the exit code.

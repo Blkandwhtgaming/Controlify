@@ -23,19 +23,31 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class TabNavigationBarMixin {
     @Shadow @Final private ImmutableList<TabButton> tabButtons;
 
-    @Inject(method = "render", at = @At("RETURN"))
+    //? if >=26 {
+    @Inject(method = "extractWidgetRenderState", at = @At("TAIL"))
+    private void renderControllerButtonOverlay(GuiGraphics graphics, CallbackInfo ci) {
+        this.controlify$renderControllerButtonOverlay(graphics);
+    }
+    //?} else {
+    /*@Inject(method = "render", at = @At("RETURN"))
     private void renderControllerButtonOverlay(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        this.controlify$renderControllerButtonOverlay(graphics);
+    }
+    *///?}
+
+    @Unique
+    private void controlify$renderControllerButtonOverlay(GuiGraphics graphics) {
         if (Controlify.instance().currentInputMode().isController()) {
             Controlify.instance().getCurrentController().ifPresent(c -> {
                 if (c.genericConfig().config().showScreenGuides) {
-                    this.renderControllerButtonOverlay(graphics, c);
+                    this.controlify$renderControllerButtonOverlay(graphics, c);
                 }
             });
         }
     }
 
     @Unique
-    private void renderControllerButtonOverlay(GuiGraphics graphics, ControllerEntity controller) {
+    private void controlify$renderControllerButtonOverlay(GuiGraphics graphics, ControllerEntity controller) {
         if (tabButtons.size() <= 1) return; // no controls necessary
 
         TabButton firstTab = tabButtons.get(0);

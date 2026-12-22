@@ -21,6 +21,7 @@
     "core.KeyboardHandlerMixin",
     "core.MinecraftMixin",
     "core.MouseHandlerMixin",
+    "core.SDLEventHandlerMixin",
     "feature.accessibility.LocalPlayerMixin",
     "feature.bind.GuiMixin",
     "feature.bind.KeyMappingMixin",

@@ -370,6 +370,7 @@ tasks.named<ProcessResources>("processResources") {
             "core.MouseHandlerMixin",
             "feature.patches.keymessages.DemoIntroScreenMixin",
             "feature.screenop.impl.container.MerchantScreenMixin",
+            "feature.ui.AbstractSelectionListAccessor",
         )
     } else {
         setOf(
