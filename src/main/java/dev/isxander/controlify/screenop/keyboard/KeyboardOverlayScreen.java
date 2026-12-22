@@ -84,18 +84,38 @@ public class KeyboardOverlayScreen extends Screen {
     *///?}
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //? if >=26 {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+    //?} else {
+    /*public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         var pose = CGuiPose.ofPush(guiGraphics);
-        this.backgroundScreen.render(guiGraphics, mouseX, mouseY, partialTick);
+        //? if >=26 {
+        this.backgroundScreen.extractRenderState(guiGraphics);
+        //?} else {
+        /*this.backgroundScreen.render(guiGraphics, mouseX, mouseY, partialTick);
+        *///?}
         pose.nextLayer(1000f);
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        //? if >=26 {
+        super.extractRenderState(guiGraphics);
+        //?} else {
+        /*super.render(guiGraphics, mouseX, mouseY, partialTick);
+        *///?}
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //? if >=26 {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+    //?} else {
+    /*public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         // above render(..) call called renderBackground pre 1.21.6 which renders background twice
         //? if >=1.21.6
-        this.backgroundScreen.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        //? if >=26 {
+        this.backgroundScreen.extractBackground(guiGraphics);
+        //?} else {
+        /*this.backgroundScreen.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        *///?}
     }
 
     @Override

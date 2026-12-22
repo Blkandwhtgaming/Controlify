@@ -51,7 +51,11 @@ public class PositionedComponent<T extends RenderComponent> implements Renderabl
     *///?}
 
     public void renderComponent(GuiGraphics graphics, float deltaTime) {
-        component.render(graphics, x, y, deltaTime);
+        //? if >=26 {
+        component.extractRenderState(graphics, x, y, deltaTime);
+        //?} else {
+        /*component.render(graphics, x, y, deltaTime);
+        *///?}
     }
 
     public int x() {

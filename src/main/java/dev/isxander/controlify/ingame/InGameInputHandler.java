@@ -117,7 +117,7 @@ public class InGameInputHandler {
                 if (ControlifyBindings.DROP_STACK.on(controller).justPressed()) {
                     //? if >=26 {
                     if (minecraft.player.drop(minecraft.player.getInventory().getSelectedItem(), true, net.minecraft.util.Prediction.PREDICTED) != null) {
-                        minecraft.player.swing(InteractionHand.MAIN_HAND);
+                        minecraft.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     }
                     //?} else {
                     /*if (minecraft.player.drop(true)) {

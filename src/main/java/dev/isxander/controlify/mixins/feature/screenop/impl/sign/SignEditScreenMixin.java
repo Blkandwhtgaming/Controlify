@@ -15,7 +15,11 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
 
     public SignEditScreenMixin(SignBlockEntity sign, boolean isFrontText, boolean isFiltered) {
-        super(sign, isFrontText, isFiltered);
+        //? if >=26 {
+        super(sign, isFrontText ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK, isFiltered);
+        //?} else {
+        /*super(sign, isFrontText, isFiltered);
+        *///?}
     }
 
     //? if >=1.21.6 {

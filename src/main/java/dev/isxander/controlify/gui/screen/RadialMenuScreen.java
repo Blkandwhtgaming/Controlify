@@ -196,7 +196,7 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
 
     //? if >=26 {
     @Override
-    public void extractRenderState(GuiGraphics graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
     //?} else {
     /*@Override
@@ -216,7 +216,11 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    //? if >=26 {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+    //?} else {
+    /*public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    *///?}
         if (editMode != null) {
             //? if >=26 {
             super.extractBackground(guiGraphics);
@@ -228,7 +232,7 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
 
     private void playClickSound() {
         //? if >=26 {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvents.UI_BUTTON_CLICK), 1f, 0.25f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f, 0.25f));
         //?} else {
         /*minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
         *///?}
@@ -289,7 +293,7 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
 
         //? if >=26 {
         @Override
-        public void extractRenderState(GuiGraphics graphics) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
         //?} else {
         /*@Override
         public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
@@ -456,7 +460,7 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
 
         //? if >=26 {
         @Override
-        public void extractRenderState(GuiGraphics graphics) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
         //?} else {
         /*@Override
         public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
@@ -471,7 +475,11 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
             graphics.enableScissor(x, y, x + width, y + height);
             int y = this.y - scrollOffset;
             for (ActionEntry child : children) {
-                child.render(graphics, x, y, width, itemHeight, mouseX, mouseY, delta);
+                //? if >=26 {
+                child.extractRenderState(graphics, x, y, width, itemHeight, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
+                //?} else {
+                /*child.render(graphics, x, y, width, itemHeight, mouseX, mouseY, delta);
+                *///?}
                 y += itemHeight;
             }
             graphics.disableScissor();
@@ -570,7 +578,7 @@ public class RadialMenuScreen extends Screen implements ScreenControllerEventLis
                 this.item = item;
             }
 
-            public void render(GuiGraphics graphics, int x, int y, int width, int itemHeight, int mouseX, int mouseY, float delta) {
+            public void extractRenderState(GuiGraphicsExtractor graphics, int x, int y, int width, int itemHeight, int mouseX, int mouseY, float delta) {
                 this.x = x;
                 this.y = y;
 

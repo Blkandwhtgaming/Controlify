@@ -31,7 +31,7 @@ public class NeoforgeCreativeTabHelper implements CreativeTabHelper {
 
     @Override
     public List<CreativeModeTab> getTabsForPage(int page) {
-        return CreativeModeTab.TABS;
+        return net.minecraft.world.item.CreativeModeTabs.tabs();
     }
 
     @Override

@@ -45,7 +45,11 @@ public final class DebugOverlayHelper {
     }
 
     public static void reloadChunks() {
-        mc.levelRenderer.allChanged();
+        //? if >=26 {
+        mc.levelRenderer.resetLevelRenderData();
+        //?} else {
+        /*mc.levelRenderer.allChanged();
+        *///?}
         debugFeedbackTranslated("debug.reload_chunks.message");
     }
 
@@ -97,7 +101,7 @@ public final class DebugOverlayHelper {
                 .gui
                 .hud
                 .getChat()
-                .addMessage(
+                .addServerSystemMessage(
                         Component.empty().append(Component.translatable("debug.prefix").withStyle(formatting, ChatFormatting.BOLD)).append(CommonComponents.SPACE).append(message)
                 );
     }

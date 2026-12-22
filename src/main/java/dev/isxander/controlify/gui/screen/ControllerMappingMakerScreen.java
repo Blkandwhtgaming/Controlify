@@ -229,7 +229,7 @@ public class ControllerMappingMakerScreen extends Screen implements ScreenContro
 
     @Override
     //? if >=26 {
-    public void extractRenderState(GuiGraphics guiGraphics) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
     //?} else {
     /*public void render(GuiGraphics guiGraphics, int i, int j, float f) {
     *///?}

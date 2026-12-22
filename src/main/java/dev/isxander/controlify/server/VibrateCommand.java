@@ -35,33 +35,25 @@ import java.util.Collection;
 import java.util.Locale;
 
 public class VibrateCommand {
-    private static final SuggestionProvider<CommandSourceStack> SOURCES_SUGGESTION = SuggestionProviders.register(
+    private static final SuggestionProvider<CommandSourceStack> SOURCES_SUGGESTION = //? if >=26 {
+            (context, builder) -> builder.buildFuture();
+    //?} else {
+    /*SuggestionProviders.register(
             CUtil.rl("vibration_sources"),
-            //? if >=26 {
-            (context, builder) -> {
-                RumbleSource.values();
-                for (RumbleSource source : RumbleSource.values()) {
-                    builder.suggest(source.id());
-                }
-                return builder.buildFuture();
-            }
-            //?} else {
-            /*
             (context, builder) -> SharedSuggestionProvider.suggestResource(
                     RumbleSource.values().stream()
                             .map(RumbleSource::id)
                             .toList(),
                     builder
             )
-            */
-            //?}
     );
+    *///?}
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("vibratecontroller")
-                        //? if >=1.21.11 {
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        //? if >=26 {
+                        .requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         //?} else {
                         /*.requires(source -> source.hasPermission(2))
                         *///?}

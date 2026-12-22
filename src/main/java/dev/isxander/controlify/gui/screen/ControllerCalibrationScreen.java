@@ -101,7 +101,7 @@ public class ControllerCalibrationScreen extends Screen implements DontInteruptS
 
     @Override
     //? if >=26 {
-    public void extractRenderState(GuiGraphics graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
     //?} else {
     /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
     *///?}
@@ -116,7 +116,7 @@ public class ControllerCalibrationScreen extends Screen implements DontInteruptS
         var pose = CGuiPose.ofPush(graphics);
         pose.scale(2f, 2f);
 
-        float progress = (calibrationTicks - 1 + delta) / 100f;
+        float progress = (calibrationTicks - 1 + graphics.partialTicks()) / 100f;
         progress = 1 - (float)Math.pow(1 - progress, 3);
         ClientUtils.drawBar(graphics, width / 2 / 2, 30 / 2, progress);
 

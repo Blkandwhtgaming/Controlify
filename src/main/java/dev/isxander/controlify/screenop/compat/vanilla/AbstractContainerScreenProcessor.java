@@ -69,17 +69,29 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
             }
 
             if (ControlifyBindings.INV_SELECT.on(controller).justPressed()) {
-                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickType.PICKUP);
+                //? if >=26 {
+                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickAction.PRIMARY);
+                //?} else {
+                /*clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickType.PICKUP);
+                *///?}
                 hapticNavigate();
             }
 
             if (ControlifyBindings.INV_QUICK_MOVE.on(controller).justPressed()) {
-                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickType.QUICK_MOVE);
+                //? if >=26 {
+                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickAction.SECONDARY);
+                //?} else {
+                /*clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickType.QUICK_MOVE);
+                *///?}
                 hapticNavigate();
             }
 
             if (ControlifyBindings.INV_TAKE_HALF.on(controller).justPressed()) {
-                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 1, ClickType.PICKUP);
+                //? if >=26 {
+                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 1, ClickAction.PRIMARY);
+                //?} else {
+                /*clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 1, ClickType.PICKUP);
+                *///?}
                 hapticNavigate();
             }
 
@@ -93,7 +105,11 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
 
         if (!screen.getMenu().getCarried().isEmpty()) {
             if (ControlifyBindings.DROP_INVENTORY.on(controller).justPressed()) {
-                clickSlotFunction.clickSlot(null, -999, 0, ClickType.PICKUP);
+                //? if >=26 {
+                clickSlotFunction.clickSlot(null, -999, 0, ClickAction.PRIMARY);
+                //?} else {
+                /*clickSlotFunction.clickSlot(null, -999, 0, ClickType.PICKUP);
+                *///?}
                 hapticNavigate();
             }
         }

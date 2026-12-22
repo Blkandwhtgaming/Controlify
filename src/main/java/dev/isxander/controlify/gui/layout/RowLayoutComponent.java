@@ -51,7 +51,7 @@ public class RowLayoutComponent<T extends RenderComponent> extends AbstractLayou
             if (!element.isVisible())
                 continue;
 
-            element.render(
+            element.extractRenderState(
                     graphics,
                     x + rowPaddingLeft + xOffset,
                     y + rowPaddingTop + elementPosition.positionFunction.apply(height, element.size().y()),

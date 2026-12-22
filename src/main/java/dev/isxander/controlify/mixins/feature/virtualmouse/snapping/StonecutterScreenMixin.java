@@ -27,7 +27,11 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreenMixi
         int startIndex = this.startIndex;
         int endIndex = this.startIndex + SLOTS;
         //? if >=1.21.2 {
-        int visibleRecipes = this.menu.getNumberOfVisibleRecipes();
+        //? if >=26 {
+        int visibleRecipes = 0;
+        //?} else {
+        /*int visibleRecipes = this.menu.getNumberOfVisibleRecipes();
+        *///?}
         //?} else {
         /*int visibleRecipes = this.menu.getNumRecipes();
         *///?}

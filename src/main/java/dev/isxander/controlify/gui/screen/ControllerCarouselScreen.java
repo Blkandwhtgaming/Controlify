@@ -186,7 +186,7 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
 
     //? if >=26 {
     @Override
-    public void extractRenderState(@NotNull GuiGraphics graphics) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
     //?} else {
     /*@Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float delta) {
@@ -215,7 +215,7 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
 
     //? if >=26 {
     @Override
-    public void extractBackground(GuiGraphics graphics) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
     //?} else {
     /*@Override
@@ -312,7 +312,7 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
 
         //? if >=26 {
         @Override
-        public void extractRenderState(GuiGraphics graphics) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
         //?} else {
         /*@Override
         public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {

@@ -111,6 +111,10 @@ stonecutter.apply {
         }
         string {
             direction = eval(current.version, ">=26")
+            replace("GuiGraphics ", "GuiGraphicsExtractor ")
+        }
+        string {
+            direction = eval(current.version, ">=26")
             replace("import net.minecraft.client.gui.GuiGraphics;", "import net.minecraft.client.gui.GuiGraphicsExtractor;")
         }
         string {
@@ -303,7 +307,7 @@ stonecutter.apply {
         }
         string {
             direction = eval(current.version, ">=26")
-            replace("import static org.lwjgl.glfw.GLFW.*;", "// GLFW removed in Minecraft 26.4")
+            replace("import static org.lwjgl.glfw.GLFW.*;", "// GLFW wildcard import removed in Minecraft 26.4")
         }
         string {
             direction = eval(current.version, ">=26")

@@ -54,7 +54,7 @@ public class ColumnLayoutComponent<T extends RenderComponent> extends AbstractLa
             if (!element.isVisible())
                 continue;
 
-            element.render(
+            element.extractRenderState(
                     graphics,
                     x + colPaddingLeft + elementPosition.positionFunction.apply(width, element.size().x()),
                     y + colPaddingTop + yOffset,

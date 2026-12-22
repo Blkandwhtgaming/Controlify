@@ -360,7 +360,7 @@ public class ScreenProcessor<T extends Screen> {
     public static void playClackSound() {
         //? if >=26 {
         //? if >=26 {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(SoundEvents.UI_BUTTON_CLICK), 1.0F, 0.25F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
         //?} else {
         /*minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
         *///?}

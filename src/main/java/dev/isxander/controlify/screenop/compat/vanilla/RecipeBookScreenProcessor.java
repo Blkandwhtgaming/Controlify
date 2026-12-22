@@ -48,13 +48,15 @@ public class RecipeBookScreenProcessor
         RecipeBookPageAccessor pageAccessor = (RecipeBookPageAccessor) componentAccessor.getRecipeBookPage();
         List<RecipeBookTabButton> tabs = componentAccessor
                 .getTabButtons()
-                .stream().filter(tab -> tab.visible)
+                .stream().filter(tab -> tab.isVisible())
                 .toList();
         RecipeBookTabButton selectedTab = componentAccessor.getSelectedTab();
 
-        //? if >=1.21.11 {
-        net.minecraft.client.gui.components.ImageButton button = null;
-        //?} else {
+        //? if >=26 {
+        net.minecraft.client.gui.components.AbstractWidget button = null;
+        //?} elif >=1.21.11 {
+        /*net.minecraft.client.gui.components.ImageButton button = null;
+        *///?} else {
         /*net.minecraft.client.gui.components.StateSwitchingButton button = null;
         *///?}
         if (ControlifyBindings.VMOUSE_PAGE_NEXT.on(controller).justPressed()) {

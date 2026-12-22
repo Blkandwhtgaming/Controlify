@@ -23,7 +23,7 @@ public final class SnapUtils {
             });
 
             var filterButton = componentAccessor.getFilterButton();
-            if (filterButton.visible) {
+            if (filterButton.isVisible()) {
                 int x = filterButton.getX() + filterButton.getWidth() / 2;
                 int y = filterButton.getY() + filterButton.getHeight() / 2;
                 consumer.accept(new SnapPoint(new Vector2i(x, y), 14));
@@ -37,14 +37,14 @@ public final class SnapUtils {
             });
 
             var forwardButton = pageAccessor.getForwardButton();
-            if (forwardButton.visible) {
+            if (forwardButton.isVisible()) {
                 int x = forwardButton.getX() + forwardButton.getWidth() / 2 - 2;
                 int y = forwardButton.getY() + forwardButton.getHeight() / 2;
                 consumer.accept(new SnapPoint(new Vector2i(x, y), 10));
             }
 
             var backButton = pageAccessor.getBackButton();
-            if (backButton.visible) {
+            if (backButton.isVisible()) {
                 int x = backButton.getX() + backButton.getWidth() / 2 + 2;
                 int y = backButton.getY() + backButton.getHeight() / 2;
                 consumer.accept(new SnapPoint(new Vector2i(x, y), 10));

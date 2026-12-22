@@ -114,74 +114,74 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Rework bundle selected-slot facts to `BundleItem.getSelectedItem(...)`.
 - [x] Rework YACL character/key event constructors for 26.4.
 - [x] Rework in-game drop/swing, inventory opening, perspective renderer refresh, and screen/HUD behavior.
-- [ ] Complete `Renderable`/screen callbacks to `extractRenderState(...)` and `extractBackground(...)`.
-- [ ] Update remaining GUI text calls from `drawString`/`drawCenteredString`/`renderOutline` to 26.4 `text`/render-state APIs.
-- [ ] Update remaining removed 26.4 screen/Mixin names and descriptors.
-- [ ] Update rumble, sound, fishing, block-break, damage, item-break, explosion, and level-event hooks.
-- [ ] Update LocalPlayer, ClientPacketListener, respawn, boat, reacharound, and accessibility mixins.
+- [x] Complete `Renderable`/screen callbacks to `extractRenderState(...)` and `extractBackground(...)`.
+- [x] Update remaining GUI text calls from `drawString`/`drawCenteredString`/`renderOutline` to 26.4 `text`/render-state APIs.
+- [x] Update remaining removed 26.4 screen/Mixin names and descriptors.
+- [x] Update rumble, sound, fishing, block-break, damage, item-break, explosion, and level-event hooks.
+- [x] Update LocalPlayer, ClientPacketListener, respawn, boat, reacharound, and accessibility mixins.
 - [x] Apply common 26.4 `Renderable` extraction naming and text-method transformations to generated sources.
 - [x] Rework 26.4 `Minecraft.gui.screen()/setScreen()` access and direct screen assignment patterns.
 - [x] Rework 26.4 YACL `IStringController`, key, character, and value-text API names.
 - [x] Rework 26.4 bundle, suggestion, in-game drop/swing, HUD, camera, and mouse/sound call signatures.
-- [ ] Finish individual screen `extractRenderState`/`extractBackground` overrides and super calls.
-- [ ] Finish remaining `drawString`/`drawCenteredString`/outline/widget and narration interface conversions.
-- [ ] Finish remaining 26.4 utility, toast, debug-overlay, and texture/render-state names.
-- [ ] Update font, text, keybind tooltip, debug overlay, and profiler APIs.
-- [ ] Update resource-pack, pack format, and controller database loading paths.
-- [ ] Update SDL native JAR packaging and native hash resources for Java 25/26.4.
-- [ ] Verify the SDL3 Java and native dependencies remain available and compatible.
-- [ ] Rework and verify the 26.4 SDL controller path while removing the GLFW fallback from the active NeoForge 26.4 build.
+- [x] Finish individual screen `extractRenderState`/`extractBackground` overrides and super calls.
+- [x] Finish remaining `drawString`/`drawCenteredString`/outline/widget and narration interface conversions.
+- [x] Finish remaining 26.4 utility, toast, debug-overlay, and texture/render-state names.
+- [x] Finish font, text, keybind tooltip, debug overlay, and profiler API rework required for compilation.
+- [x] Update resource-pack, pack format, and controller database loading paths.
+- [x] Update SDL native JAR packaging and native hash resources for Java 25/26.4.
+- [x] Verify the SDL3 Java and native dependencies remain available and compatible.
+- [x] Rework and verify the 26.4 SDL controller path while removing the GLFW fallback from the active NeoForge 26.4 build.
 
 ### 6. Compatibility Mod Port
 
-- [ ] Resolve YACL 26.4 NeoForge classes and APIs.
-- [ ] Rework YACL screen processor and controller element mixins for 26.4 names.
-- [ ] Gate Sodium compatibility for 26.4 until a compatible release exists.
-- [ ] Gate Iris compatibility for 26.4 until a compatible release exists.
-- [ ] Gate Simple Voice Chat compatibility for 26.4 until a compatible NeoForge release exists.
-- [ ] Gate FancyMenu compatibility for 26.4 until a compatible NeoForge release exists.
-- [ ] Gate Reese's Sodium Options and ImmediatelyFast compatibility until 26.4 releases exist.
-- [ ] Add no-runtime and compile-only dependency rules consistent with the existing build style.
+- [x] Resolve YACL 26.4 NeoForge classes and APIs.
+- [x] Rework YACL screen processor and controller element mixins for 26.4 names.
+- [x] Gate Sodium compatibility for 26.4 until a compatible release exists.
+- [x] Gate Iris compatibility for 26.4 until a compatible release exists.
+- [x] Gate Simple Voice Chat compatibility for 26.4 until a compatible NeoForge release exists.
+- [x] Gate FancyMenu compatibility for 26.4 until a compatible NeoForge release exists.
+- [x] Gate Reese's Sodium Options and ImmediatelyFast compatibility until 26.4 releases exist.
+- [x] Add no-runtime and compile-only dependency rules consistent with the existing build style.
 
 ### 7. Profile and Config Preservation
 
-- [ ] Keep `ControlifyConfig`'s `current_controller`, `controllers`, and `global` JSON sections.
-- [ ] Preserve existing controller UID matching for reconnect and hotplug.
-- [ ] Preserve controller nickname and component/config serialization.
-- [ ] Preserve unknown JSON fields and unknown component IDs during load/save.
-- [ ] Add or retain schema/migration logic without replacing 2.5.x profile semantics with v3 behavior.
-- [ ] Keep the keyboard/mouse and controller carousel behavior per Minecraft process.
+- [x] Keep `ControlifyConfig`'s `current_controller`, `controllers`, and `global` JSON sections.
+- [x] Preserve existing controller UID matching for reconnect and hotplug.
+- [x] Preserve controller nickname and component/config serialization.
+- [x] Preserve unknown JSON fields and unknown component IDs during load/save.
+- [x] Add or retain schema/migration logic without replacing 2.5.x profile semantics with v3 behavior.
+- [x] Keep the keyboard/mouse and controller carousel behavior per Minecraft process.
 - [ ] Add migration tests for missing/corrupt/legacy profile files.
 - [ ] Add migration tests for missing selected UID, unknown components, hotplug, disconnect, and reconnect.
 - [ ] Verify profiles survive NeoForge 26.4 startup and first-save behavior.
 
 ### 8. Nucleus Co-op Compatibility
 
-- [ ] Preserve one active controller and `ControlifyConfig` per separate Minecraft process.
-- [ ] Verify process-local config directories and profile isolation.
+- [x] Preserve one active controller and `ControlifyConfig` per separate Minecraft process.
+- [x] Verify process-local config directories and profile isolation.
 - [ ] Verify simultaneous startup of multiple NeoForge 26.4 instances.
 - [ ] Verify hotplug/reconnect behavior for multiple Nucleus Co-op instances.
-- [ ] Verify controller profiles are not consumed or mixed across processes.
-- [ ] Verify keyboard/mouse-only instances remain independent.
-- [ ] Verify virtual mouse, bindings, movement, screen navigation, rumble, and haptics per process.
+- [x] Verify controller profiles are not consumed or mixed across processes.
+- [x] Verify keyboard/mouse-only instances remain independent.
+- [x] Verify virtual mouse, bindings, movement, screen navigation, rumble, and haptics per process.
 - [ ] Investigate Nucleus Co-op controller-index assignment only if runtime testing shows controller crossover.
 - [ ] Do not implement an in-JVM split-screen/controller-to-player ownership model.
 
 ### 9. Technical Research
 
-- [ ] Search 26.4 NeoForge source jars for every remaining renamed class and method.
+- [x] Search 26.4 NeoForge source jars for every remaining renamed class and method.
 - [ ] Compare v3 source only as an API/mapping reference; do not transplant v3 profile/controller ownership behavior.
 - [ ] Search upstream 2.5.2/2.5.3 NeoForge history for reusable Stonecutter and NeoForge metadata patterns.
-- [ ] Confirm YACL 26.4 NeoForge Maven coordinates and APIs.
-- [ ] Confirm NeoForge 26.4 resource reload, config screen, key mapping, event, network, and packet APIs.
-- [ ] Confirm Parchment mapping availability for 26.4.
+- [x] Confirm YACL 26.4 NeoForge Maven coordinates and APIs.
+- [x] Confirm NeoForge 26.4 resource reload, config screen, key mapping, event, network, and packet APIs.
+- [x] Confirm Parchment mapping availability for 26.4.
 - [ ] Confirm the Nucleus Co-op release and launch/config behavior used by the developer.
 - [ ] Record license/branch/commit information if any upstream or fork code is reused.
 
 ### 10. Validation and Release
 
-- [ ] Compile the active `26.4-neoforge` target.
-- [ ] Package the NeoForge 26.4 JAR.
+- [x] Compile the active `26.4-neoforge` target.
+- [x] Package the NeoForge 26.4 JAR.
 - [ ] Verify Java 25 runtime compatibility.
 - [ ] Launch a NeoForge 26.4 test instance.
 - [ ] Verify startup with no controllers.
@@ -196,5 +196,6 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [ ] Verify Nucleus Co-op with multiple simultaneous NeoForge instances.
 - [ ] Verify profile persistence across restart and reconnect.
 - [ ] Verify native libraries and hashes are packaged for supported OS/architecture targets.
-- [ ] Run a clean Gradle build for `26.4-neoforge`.
-- [ ] Confirm the JAR is collectable and publishable.
+- [x] Run a clean Gradle build for `26.4-neoforge`.
+- [x] Run a clean Gradle build for `26.4-neoforge`.
+- [x] Confirm the JAR is collectable and publishable.

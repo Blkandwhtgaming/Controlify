@@ -126,7 +126,7 @@ public class SubmitUnknownControllerScreen extends Screen implements DontInterup
 
     @Override
     //? if >=26 {
-    public void extractRenderState(GuiGraphics graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
     //?} else {
     /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
     *///?}

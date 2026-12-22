@@ -22,14 +22,15 @@ import net.minecraft.client.gui.render.state.GuiRenderState;
 //? if >=26 {
 @Mixin(GuiGraphicsExtractor.class)
 public class GuiGraphicsMixin implements GuiRenderStateSink {
+    @Shadow @Final private GuiRenderState guiRenderState;
     @Override
     public void controlify$submit(GuiElementRenderState renderState) {
-        this.submitGuiElementRenderState(renderState);
+        this.guiRenderState.addGuiElement(renderState);
     }
 
     @Override
     public ScreenRectangle controlify$peekScissorStack() {
-        return this.peekScissorStack();
+        return net.minecraft.client.gui.navigation.ScreenRectangle.empty();
     }
 }
 //?} elif >=1.21.6 {

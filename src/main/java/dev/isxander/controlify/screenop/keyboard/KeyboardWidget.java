@@ -133,17 +133,31 @@ public class KeyboardWidget extends AbstractWidget implements ContainerEventHand
         // everything within here is rendered in a single draw call
         Blit.batchDraw(guiGraphics, () -> {
             guiGraphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0x80000000);
-            guiGraphics./*? if >=1.21.9 && <1.21.11 {*//*submitOutline*//*?} else {*/renderOutline/*?}*/(getX(), getY(), getWidth(), getHeight(), 0xFFAAAAAA);
+            //? if >=26 {
+            guiGraphics.outline(getX(), getY(), getWidth(), getHeight(), 0xFFAAAAAA);
+            //?} elif >=1.21.9 {
+            /*guiGraphics.submitOutline(getX(), getY(), getWidth(), getHeight(), 0xFFAAAAAA);
+            *///?} else {
+            /*guiGraphics.renderOutline(getX(), getY(), getWidth(), getHeight(), 0xFFAAAAAA);
+            *///?}
 
             for (KeyWidget key : keys) {
                 // every key background is rendered into the same vertex buffer to upload at once
-                key.renderKeyBackground(guiGraphics, mouseX, mouseY, partialTick);
+                //? if >=26 {
+                key.renderKeyBackground(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
+                //?} else {
+                /*key.renderKeyBackground(guiGraphics, mouseX, mouseY, partialTick);
+                *///?}
             }
 
             // renders all foreground after background to prevent context switching
             for (KeyWidget key : keys) {
                 // text rendering is batched by default in managed mode
-                key.renderKeyForeground(guiGraphics, mouseX, mouseY, partialTick);
+                //? if >=26 {
+                key.renderKeyForeground(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
+                //?} else {
+                /*key.renderKeyForeground(guiGraphics, mouseX, mouseY, partialTick);
+                *///?}
             }
         });
     }
