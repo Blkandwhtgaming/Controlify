@@ -4,18 +4,36 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.isxander.controlify.reacharound.ReachAroundHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(GameRenderer.class)
-public class GameRendererMixin {
-    @Shadow @Final
+//? if >=26 {
+@Mixin(Minecraft.class)
+//?} else {
+/*@Mixin(GameRenderer.class)
+*///?}
+public abstract class GameRendererMixin {
+    //? if >=26 {
+    @Shadow
+    public abstract Entity getCameraEntity();
+    //?} else {
+    /*@Shadow @Final
     private Minecraft minecraft;
+    *///?}
 
-    //? if >=1.21.11 {
+    //? if >=26 {
+    @ModifyExpressionValue(
+            method = "pick(F)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/player/LocalPlayer;raycastHitResult(FLnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/phys/HitResult;"
+            )
+    )
+    //?} else if >=1.21.11 {
     @ModifyExpressionValue(
             method = "pick",
             at = @At(
@@ -33,6 +51,10 @@ public class GameRendererMixin {
     )
     *///?}
     private HitResult modifyPick(HitResult hitResult) {
-        return ReachAroundHandler.getReachAroundHitResult(minecraft.getCameraEntity(), hitResult);
+        //? if >=26 {
+        return ReachAroundHandler.getReachAroundHitResult(getCameraEntity(), hitResult);
+        //?} else {
+        /*return ReachAroundHandler.getReachAroundHitResult(minecraft.getCameraEntity(), hitResult);
+        *///?}
     }
 }

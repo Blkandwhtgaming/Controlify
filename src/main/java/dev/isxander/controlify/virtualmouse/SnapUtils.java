@@ -1,6 +1,7 @@
 package dev.isxander.controlify.virtualmouse;
 
 import dev.isxander.controlify.api.vmousesnapping.SnapPoint;
+import dev.isxander.controlify.mixins.feature.screenop.impl.outofgame.TabNavigationBarAccessor;
 import dev.isxander.controlify.mixins.feature.virtualmouse.snapping.RecipeBookComponentAccessor;
 import dev.isxander.controlify.mixins.feature.virtualmouse.snapping.RecipeBookPageAccessor;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
@@ -16,7 +17,11 @@ public final class SnapUtils {
     public static void addRecipeSnapPoints(RecipeBookComponent recipeBookComponent, Consumer<SnapPoint> consumer) {
         if (recipeBookComponent.isVisible()) {
             RecipeBookComponentAccessor componentAccessor = (RecipeBookComponentAccessor) recipeBookComponent;
-            componentAccessor.getTabButtons().forEach(button -> {
+            //? if >=26 {
+            ((TabNavigationBarAccessor) componentAccessor.getTabBar()).getTabButtons().forEach(button -> {
+            //?} else {
+            /*componentAccessor.getTabButtons().forEach(button -> {
+            *///?}
                 int x = button.getX() + button.getWidth() / 2;
                 int y = button.getY() + button.getHeight() / 2;
                 consumer.accept(new SnapPoint(new Vector2i(x, y), 20));

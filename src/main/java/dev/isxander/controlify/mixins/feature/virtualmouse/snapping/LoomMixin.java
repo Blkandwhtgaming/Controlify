@@ -2,6 +2,12 @@ package dev.isxander.controlify.mixins.feature.virtualmouse.snapping;
 
 import dev.isxander.controlify.api.vmousesnapping.ISnapBehaviour;
 import dev.isxander.controlify.api.vmousesnapping.SnapPoint;
+//? if >=26 {
+import net.minecraft.client.gui.components.AbstractContainerWidget;
+import net.minecraft.client.gui.components.ScrollableLayout;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.IconRadioButton;
+//?}
 import net.minecraft.client.gui.screens.inventory.LoomScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.LoomMenu;
@@ -19,14 +25,40 @@ public abstract class LoomMixin extends AbstractContainerScreenMixin<LoomMenu> i
     @Unique private static final int COLUMNS = 4, ROWS = 4, SLOTS = COLUMNS * ROWS;
     @Unique private static final int BTN_SIZE = 14;
 
-    @Shadow private boolean displayPatterns;
+    //? if >=26 {
+    @Shadow private boolean showingPatterns;
+    @Shadow private ScrollableLayout recipeArea;
+    //?} else {
+    /*@Shadow private boolean displayPatterns;
     @Shadow private int startRow;
+    *///?}
 
     // This math is based on the renderBg method in LoomScreen
     @Override
     public void controlify$collectSnapPoints(Consumer<SnapPoint> consumer) {
         super.controlify$collectSnapPoints(consumer);
 
+        //? if >=26 {
+        if (!this.showingPatterns || this.recipeArea == null) {
+            return;
+        }
+
+        this.recipeArea.visitChildren(child -> {
+            if (child instanceof AbstractContainerWidget patternContainer) {
+                for (GuiEventListener widget : patternContainer.children()) {
+                    if (widget instanceof IconRadioButton button
+                            && button.isVisible()
+                            && button.getY() >= patternContainer.getY()
+                            && button.getBottom() <= patternContainer.getBottom()) {
+                        int buttonX = button.getX() + button.getWidth() / 2;
+                        int buttonY = button.getY() + button.getHeight() / 2;
+                        consumer.accept(new SnapPoint(buttonX, buttonY, BTN_SIZE / 2));
+                    }
+                }
+            }
+        });
+        //?} else {
+        /*
         if (!this.displayPatterns) {
             return;
         }
@@ -70,5 +102,6 @@ public abstract class LoomMixin extends AbstractContainerScreenMixin<LoomMenu> i
             // Add the snap point for this slot
             consumer.accept(new SnapPoint(buttonX, buttonY, BTN_SIZE / 2));
         }
+        *///?}
     }
 }

@@ -33,6 +33,12 @@ public abstract class ChatScreenMixin extends Screen implements ScreenProcessorP
 
     @Unique private KeyboardWidget keyboard;
     @Unique private float shiftChatAmt = 0f;
+    @Unique private static final String RENDER_METHOD =
+            //? if >=26 {
+            "extractRenderState";
+            //?} else {
+            /*"render";
+            *///?}
     @Unique private final ChatScreenProcessor screenProcessor = new ChatScreenProcessor(
             (ChatScreen) (Object) this,
             () -> this.input,
@@ -78,7 +84,7 @@ public abstract class ChatScreenMixin extends Screen implements ScreenProcessorP
     @Definition(id = "height", field = "Lnet/minecraft/client/gui/screens/ChatScreen;height:I")
     @Definition(id = "width", field = "Lnet/minecraft/client/gui/screens/ChatScreen;width:I")
     @Expression("?.fill(2, @(this.height - 14), this.width - 2, this.height - 2, ?)")
-    @ModifyExpressionValue(method = "render", at = @At("MIXINEXTRAS:EXPRESSION"))
+    @ModifyExpressionValue(method = RENDER_METHOD, at = @At("MIXINEXTRAS:EXPRESSION"))
     private int modifyInputBoxBackgroundTop(int y) {
         return this.input.getY() - 2;
     }
@@ -87,7 +93,7 @@ public abstract class ChatScreenMixin extends Screen implements ScreenProcessorP
     @Definition(id = "height", field = "Lnet/minecraft/client/gui/screens/ChatScreen;height:I")
     @Definition(id = "width", field = "Lnet/minecraft/client/gui/screens/ChatScreen;width:I")
     @Expression("?.fill(2, this.height - 14, this.width - 2, @(this.height - 2), ?)")
-    @ModifyExpressionValue(method = "render", at = @At("MIXINEXTRAS:EXPRESSION"))
+    @ModifyExpressionValue(method = RENDER_METHOD, at = @At("MIXINEXTRAS:EXPRESSION"))
     private int modifyInputBoxBackgroundBottom(int y) {
         return this.input.getBottom() - 2;
     }

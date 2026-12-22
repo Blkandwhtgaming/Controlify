@@ -16,7 +16,7 @@ import dev.isxander.controlify.virtualmouse.VirtualMouseHandler;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 //? if >=26 {
-import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.ContainerInput;
 //?} else {
 /*import net.minecraft.world.inventory.ClickType;
 *///?}
@@ -57,7 +57,14 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
     protected void handleScreenVMouse(ControllerEntity controller, VirtualMouseHandler vmouse) {
         var accessor = (AbstractContainerScreenAccessor) screen;
 
-        var ctx = new ContainerCtx(hoveredSlot.get(), screen.getMenu().getCarried(), accessor.invokeHasClickedOutside(vmouse.getCurrentX(1f), vmouse.getCurrentY(1f), accessor.getLeftPos(), accessor.getTopPos() /*? if <1.21.9 >>*//*,0*/ ), controller, controller.genericConfig().config().guideVerbosity);
+        boolean clickedOutside = //? if >=26 {
+                accessor.invokeHasClickedOutside(vmouse.getCurrentX(1f), vmouse.getCurrentY(1f));
+        //?} elif >=1.21.9 {
+                /*accessor.invokeHasClickedOutside(vmouse.getCurrentX(1f), vmouse.getCurrentY(1f), accessor.getLeftPos(), accessor.getTopPos());
+        *///?} else {
+                /*accessor.invokeHasClickedOutside(vmouse.getCurrentX(1f), vmouse.getCurrentY(1f), accessor.getLeftPos(), accessor.getTopPos(), 0);
+        *///?}
+        var ctx = new ContainerCtx(hoveredSlot.get(), screen.getMenu().getCarried(), clickedOutside, controller, controller.genericConfig().config().guideVerbosity);
         GuideDomains.CONTAINER.updateGuides(ctx, minecraft.font);
 
         Slot hoveredSlot = this.hoveredSlot.get();
@@ -70,7 +77,7 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
 
             if (ControlifyBindings.INV_SELECT.on(controller).justPressed()) {
                 //? if >=26 {
-                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickAction.PRIMARY);
+                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ContainerInput.PICKUP);
                 //?} else {
                 /*clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickType.PICKUP);
                 *///?}
@@ -79,7 +86,7 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
 
             if (ControlifyBindings.INV_QUICK_MOVE.on(controller).justPressed()) {
                 //? if >=26 {
-                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickAction.SECONDARY);
+                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ContainerInput.QUICK_MOVE);
                 //?} else {
                 /*clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 0, ClickType.QUICK_MOVE);
                 *///?}
@@ -88,7 +95,7 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
 
             if (ControlifyBindings.INV_TAKE_HALF.on(controller).justPressed()) {
                 //? if >=26 {
-                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 1, ClickAction.PRIMARY);
+                clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 1, ContainerInput.PICKUP);
                 //?} else {
                 /*clickSlotFunction.clickSlot(hoveredSlot, hoveredSlot.index, 1, ClickType.PICKUP);
                 *///?}
@@ -106,7 +113,7 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
         if (!screen.getMenu().getCarried().isEmpty()) {
             if (ControlifyBindings.DROP_INVENTORY.on(controller).justPressed()) {
                 //? if >=26 {
-                clickSlotFunction.clickSlot(null, -999, 0, ClickAction.PRIMARY);
+                clickSlotFunction.clickSlot(null, -999, 0, ContainerInput.THROW);
                 //?} else {
                 /*clickSlotFunction.clickSlot(null, -999, 0, ClickType.PICKUP);
                 *///?}
@@ -159,7 +166,7 @@ public class AbstractContainerScreenProcessor<T extends AbstractContainerScreen<
     @FunctionalInterface
     public interface ClickSlotFunction {
         //? if >=26 {
-        void clickSlot(Slot slot, int slotId, int button, ClickAction clickType);
+        void clickSlot(Slot slot, int slotId, int button, ContainerInput input);
         //?} else {
         /*void clickSlot(Slot slot, int slotId, int button, ClickType clickType);
         *///?}

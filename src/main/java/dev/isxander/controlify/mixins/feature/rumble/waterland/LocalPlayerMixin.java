@@ -18,9 +18,15 @@ import java.util.Objects;
 
 @Mixin(LocalPlayer.class)
 public abstract class LocalPlayerMixin extends PlayerMixin {
+    //? if >=26 {
+    protected LocalPlayerMixin() {
+        super();
+    }
+    //?} else {
     protected LocalPlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
     }
+    //?}
 
     @Override
     protected void splashRumble(CallbackInfo ci) {
@@ -29,8 +35,9 @@ public abstract class LocalPlayerMixin extends PlayerMixin {
         }
 
         ControlifyApi.get().getCurrentController().flatMap(ControllerEntity::rumble).ifPresent(rumble -> {
-            Entity entity = Objects.requireNonNullElse(this.getControllingPassenger(), this);
-            float f = entity == this ? 0.2F : 0.9F;
+            LocalPlayer player = (LocalPlayer) (Object) this;
+            Entity entity = Objects.requireNonNullElse(player.getControllingPassenger(), player);
+            float f = entity == player ? 0.2F : 0.9F;
             Vec3 vec3 = entity.getDeltaMovement();
             float impactForce = Math.min(1.0F, (float)Math.sqrt(vec3.x * vec3.x * 0.2F + vec3.y * vec3.y + vec3.z * vec3.z * 0.2F) * f);
 

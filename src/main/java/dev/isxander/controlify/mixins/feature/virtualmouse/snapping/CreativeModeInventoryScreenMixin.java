@@ -1,6 +1,11 @@
 package dev.isxander.controlify.mixins.feature.virtualmouse.snapping;
 
 import dev.isxander.controlify.api.vmousesnapping.SnapPoint;
+//? if >=26 {
+import net.minecraft.client.gui.components.TabButton;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
+//?}
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.item.CreativeModeTab;
@@ -10,10 +15,18 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 import java.util.function.Consumer;
+//? if >=26 {
+import java.util.List;
+//?}
 
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreenMixin<CreativeModeInventoryScreen.ItemPickerMenu> {
+    //? if >=26 {
+    @Shadow private TabNavigationBar tabBarTop;
+    @Shadow private TabNavigationBar tabBarBottom;
+    //?} else {
     @Shadow protected abstract int getTabX(CreativeModeTab group);
+    //?}
     @Shadow private float scrollOffs;
     @Shadow private EditBox searchBox;
     @Shadow protected abstract boolean canScroll();
@@ -22,6 +35,17 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     public void controlify$collectSnapPoints(Consumer<SnapPoint> consumer) {
         super.controlify$collectSnapPoints(consumer);
 
+        //? if >=26 {
+        for (TabNavigationBar tabBar : List.of(this.tabBarTop, this.tabBarBottom)) {
+            for (GuiEventListener child : tabBar.children()) {
+                if (child instanceof TabButton button && button.isVisible()) {
+                    int x = button.getX() + button.getWidth() / 2;
+                    int y = button.getY() + button.getHeight() / 2;
+                    consumer.accept(new SnapPoint(new Vector2i(x, y), 18));
+                }
+            }
+        }
+        //?} else {
         for (var tab : CreativeModeTabs.tabs()) {
             boolean topRow = tab.row() == CreativeModeTab.Row.TOP;
             int x = leftPos + getTabX(tab);
@@ -29,6 +53,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
 
             consumer.accept(new SnapPoint(new Vector2i(x + 13, y + 16), 18));
         }
+        //?}
 
         if (canScroll()) {
             int scrollTop = topPos + 18;

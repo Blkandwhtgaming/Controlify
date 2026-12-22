@@ -55,7 +55,11 @@ public abstract class EditBoxMixin extends AbstractWidget implements ComponentPr
      * that pressing GUI_PRESS will open the on-screen keyboard.
      * If the edit box has some text, the hint will be minimally rendered
      */
-    @ModifyExpressionValue(method = "renderWidget", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;plainSubstrByWidth(Ljava/lang/String;I)Ljava/lang/String;"))
+    //? if >=26 {
+    @ModifyExpressionValue(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;plainSubstrByWidth(Ljava/lang/String;I)Ljava/lang/String;"))
+    //?} else {
+    /*@ModifyExpressionValue(method = "renderWidget", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;plainSubstrByWidth(Ljava/lang/String;I)Ljava/lang/String;"))
+    *///?}
     private String renderHintText(String renderedValue, @Local(argsOnly = true) GuiGraphics graphics, @Share("renderHint") LocalBooleanRef renderHint) {
         renderHint.set(false);
 
@@ -105,10 +109,14 @@ public abstract class EditBoxMixin extends AbstractWidget implements ComponentPr
         return renderedValue;
     }
 
-    @Definition(id = "isFocused", method = "Lnet/minecraft/client/gui/components/EditBox;isFocused()Z")
+    //? if >=26 {
+    @ModifyExpressionValue(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/TextCursorUtils;isCursorVisible(J)Z"))
+    //?} else {
+    /*@Definition(id = "isFocused", method = "Lnet/minecraft/client/gui/components/EditBox;isFocused()Z")
     @Definition(id = "focusedTime", field = "Lnet/minecraft/client/gui/components/EditBox;focusedTime:J")
     @Expression("(?() - this.focusedTime) / 300 % 2 == 0")
     @ModifyExpressionValue(method = "renderWidget", at = @At("MIXINEXTRAS:EXPRESSION"))
+    *///?}
     private boolean preventShowingCursor(boolean showCursor, @Share("renderHint") LocalBooleanRef renderHint) {
         return showCursor && !renderHint.get();
     }

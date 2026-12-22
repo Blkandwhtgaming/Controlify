@@ -26,8 +26,8 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     @Unique
     protected CreativeModeInventoryScreenProcessor screenProcessor = new CreativeModeInventoryScreenProcessor(
             (CreativeModeInventoryScreen) (Object) this,
-            () -> hoveredSlot,
-            this::slotClicked,
+            this::controlify$getHoveredSlot,
+            this::controlify$slotClicked,
             this::handleControllerItemSlotActions
     );
 

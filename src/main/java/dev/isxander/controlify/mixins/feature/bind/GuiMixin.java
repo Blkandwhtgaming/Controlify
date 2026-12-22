@@ -23,7 +23,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class GuiMixin {
     @Shadow @Final private Minecraft minecraft;
 
-    @Inject(method = "renderCrosshair", at = @At("HEAD"), cancellable = true)
+    @Inject(
+            //? if >=26 {
+            method = "extractCrosshair",
+            //?} else {
+            /*method = "renderCrosshair",
+            *///?}
+            at = @At("HEAD"),
+            cancellable = true
+    )
     private void shouldRenderCrosshair(CallbackInfo ci) {
         if (minecraft.screen instanceof RadialMenuScreen) {
             ci.cancel();

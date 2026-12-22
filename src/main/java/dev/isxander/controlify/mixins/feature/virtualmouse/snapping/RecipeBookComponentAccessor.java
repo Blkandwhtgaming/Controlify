@@ -3,6 +3,9 @@ package dev.isxander.controlify.mixins.feature.virtualmouse.snapping;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookPage;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton;
+//? if >=26 {
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
+//?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
@@ -13,11 +16,16 @@ public interface RecipeBookComponentAccessor {
     @Accessor
     RecipeBookPage getRecipeBookPage();
 
+    //? if >=26 {
+    @Accessor
+    TabNavigationBar getTabBar();
+    //?} else {
     @Accessor
     List<RecipeBookTabButton> getTabButtons();
 
     @Accessor
     RecipeBookTabButton getSelectedTab();
+    //?}
 
     @Accessor
     //? if >=1.21.11 {

@@ -691,7 +691,11 @@ public class Controlify implements ControlifyApi {
             if (hide && !virtualMouseHandler().isVirtualMouseEnabled() && moveMouse) {
                 // stop mouse hovering over last element before hiding cursor but don't actually move it
                 // so when the user switches back to mouse it will be in the same place
-                mouseHandlerAccessor.invokeOnMove(handle, -50, -50);
+                //? if >=26 {
+                mouseHandlerAccessor.invokeOnMove(handle, -50, -50, 0, 0);
+                //?} else {
+                /*mouseHandlerAccessor.invokeOnMove(handle, -50, -50);
+                *///?}
             }
         }
     }

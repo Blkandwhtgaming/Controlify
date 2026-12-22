@@ -100,8 +100,8 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [ ] Revisit screen navigation, focus, component, tab, and button APIs after broad 26.4 screen rework.
 - [ ] Revisit chat, sign, container, recipe, inventory, world-selection, and pause-screen processors after broad 26.4 screen rework.
 - [ ] Revisit Mixin targets and descriptors after 26.4 source jar deobfuscation.
-- [ ] Remove obsolete Mixin entries that no longer exist in 26.4.
-- [ ] Add version-gated Mixin entries where legacy NeoForge targets remain in the matrix.
+- [x] Remove obsolete 26.4 Mixin entries while preserving legacy target entries.
+- [x] Exclude 26.4 Mixin entries whose version-gated classes are unannotated stubs.
 
 ### 5. Rework Remaining 26.4 Minecraft Names
 
@@ -127,6 +127,29 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Finish remaining `drawString`/`drawCenteredString`/outline/widget and narration interface conversions.
 - [x] Finish remaining 26.4 utility, toast, debug-overlay, and texture/render-state names.
 - [x] Finish font, text, keybind tooltip, debug overlay, and profiler API rework required for compilation.
+- [x] Rework the 26.4 button-label hook to use `AbstractButton.extractDefaultLabel`.
+- [x] Move the 26.4 initial-screen callback hook to `Gui.addInitialScreens` while preserving the legacy Minecraft hook.
+- [x] Rework 26.4 container screens for `SlotWidget`, `ContainerInput`, controller item actions, and hover tracking.
+- [x] Rework 26.4 recipe-book snapping and tab navigation for the `TabNavigationBar` API.
+- [x] Rework 26.4 loom snapping to use visible pattern widgets in the scrollable layout.
+- [x] Rework 26.4 stonecutter snapping to use visible recipe widgets in the scrollable layout.
+- [x] Rework multiplayer focus and Creative inventory tab snapping for the 26.4 screen APIs.
+- [x] Rework 26.4 chat offset injections for `ChatComponent.extractRenderState`.
+- [x] Rework ChatScreen keyboard input background offsets for 26.4 `extractRenderState`.
+- [x] Exclude the obsolete 26.4 MerchantScreen fractional-scroll workaround; `AbstractScrollArea` handles double deltas.
+- [x] Move the animator hook directly to `GameRenderer.extract` on 26.4 to avoid call-site matching.
+- [x] Rework EditBox on-screen keyboard hint and cursor Mixin hooks for 26.4 widget render-state extraction.
+- [x] Move 26.4 screen-change hooks from the compatibility `Minecraft.setScreen` bridge to `Gui.setScreen`.
+- [x] Remove the obsolete 26.4 screen-change notifier cast; cursor hiding is handled after screen initialization.
+- [x] Rework the 26.4 `MouseHandler.onMove` invoker for SDL absolute and relative coordinates while retaining the legacy signature.
+- [x] Rework the 26.4 mouse-release wrapper for `InputConstants.releaseMouse(Window, double, double)`.
+- [x] Rework the 26.4 `KeybindContents` wrapper to target `visitUnbounded` while retaining the legacy `visit` target.
+- [x] Move the 26.4 reacharound hit-result hook from `GameRenderer` to `Minecraft.pick(float)`.
+- [x] Move the 26.4 out-of-focus pause hook from `GameRenderer.render` to `Minecraft.pauseIfInactive`.
+- [x] Rework 26.4 pause-screen disconnect focus to find the current disconnect widget instead of shadowing the removed field.
+- [x] Move the 26.4 player-list visibility hook from `Hud.renderTabList` to `PlayerTabOverlay.extractRenderState`.
+- [x] Move the 26.4 radial-menu crosshair suppression hook from `Hud.renderCrosshair` to `Hud.extractCrosshair`.
+- [x] Update the 26.4 world-selection screen accessor from the removed `selectButton` field to `playWorldButton`.
 - [x] Update resource-pack, pack format, and controller database loading paths.
 - [x] Update SDL native JAR packaging and native hash resources for Java 25/26.4.
 - [x] Verify the SDL3 Java and native dependencies remain available and compatible.
@@ -180,10 +203,17 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 
 ### 10. Validation and Release
 
+- [x] Exclude `GLXMixin`, `KeyboardHandlerMixin`, and `MouseHandlerMixin` from the 26.4 config while preserving valid JSON and legacy target behavior.
+- [x] Track Minecraft version and excluded Mixin entries as `processResources` inputs so cached builds cannot retain stale 26.4 Mixin config.
+- [x] Exclude `DemoIntroScreenMixin` from 26.4 because its version-gated class is an unannotated stub.
+- [x] Rebuild and verify the packaged Mixin config and all configured Mixin classes.
+- [x] Update the 26.4 water-splash rumble Mixin to target `Entity` with a valid Mixin hierarchy while preserving local-player-only rumble.
+- [x] Update the 26.4 pick-block Mixin to target `Minecraft.pickBlockOrEntity()`.
+- [x] Rebuild the 26.4 jar and verify all configured Mixin classes are present and annotated.
+- [ ] Retry client startup after applying the current 26.4 Mixin fixes.
 - [x] Compile the active `26.4-neoforge` target.
 - [x] Package the NeoForge 26.4 JAR.
 - [ ] Verify Java 25 runtime compatibility.
-- [ ] Launch a NeoForge 26.4 test instance.
 - [ ] Verify startup with no controllers.
 - [ ] Verify startup with one controller.
 - [ ] Verify startup with multiple controllers.
@@ -196,6 +226,5 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [ ] Verify Nucleus Co-op with multiple simultaneous NeoForge instances.
 - [ ] Verify profile persistence across restart and reconnect.
 - [ ] Verify native libraries and hashes are packaged for supported OS/architecture targets.
-- [x] Run a clean Gradle build for `26.4-neoforge`.
 - [x] Run a clean Gradle build for `26.4-neoforge`.
 - [x] Confirm the JAR is collectable and publishable.

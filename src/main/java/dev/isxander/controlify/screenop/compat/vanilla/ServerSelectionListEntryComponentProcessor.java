@@ -10,7 +10,11 @@ public class ServerSelectionListEntryComponentProcessor implements ComponentProc
     @Override
     public boolean overrideControllerButtons(ScreenProcessor<?> screen, ControllerEntity controller) {
         if (ControlifyBindings.GUI_PRESS.on(controller).guiPressed().get()) {
-            screen.screen.setFocused(((JoinMultiplayerScreenAccessor) screen.screen).getSelectButton());
+            //? if >=26 {
+            screen.screen.setFocused(((JoinMultiplayerScreenAccessor) screen.screen).getJoinButton());
+            //?} else {
+            /*screen.screen.setFocused(((JoinMultiplayerScreenAccessor) screen.screen).getSelectButton());
+            *///?}
             return true;
         }
 

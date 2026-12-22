@@ -26,11 +26,12 @@ public abstract class ChatComponentMixin {
     @Unique private static final int VANILLA_CHAT_PADDING = 40;
     @Unique private static final int SHIFTED_CHAT_PADDING = 20;
 
-    // in >=1.21.11, there render method is overloaded
     @Unique private static final String RENDER_METHOD =
-            //? if >=1.21.11 {
-            "render(Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IIZ)V";
-            //?} else {
+            //? if >=26 {
+            "extractRenderState(Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;)V";
+            //?} elif >=1.21.11 {
+            /*"render(Lnet/minecraft/client/gui/components/ChatComponent$ChatGraphicsAccess;IIZ)V";
+            *///?} else {
             /*"render";
             *///?}
 

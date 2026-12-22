@@ -5,7 +5,6 @@ import dev.isxander.controlify.api.ControlifyApi;
 import dev.isxander.controlify.controllermanager.ControllerManager;
 import dev.isxander.controlify.utils.InitialScreenRegistryDuck;
 import dev.isxander.controlify.utils.MouseMinecraftCallNotifier;
-import dev.isxander.controlify.utils.animation.impl.Animator;
 import net.minecraft.CrashReport;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
@@ -28,9 +27,6 @@ import java.util.function.Function;
 public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
     //? if >=26 {
     @Shadow @Final public net.minecraft.client.gui.Gui gui;
-    public void setScreen(@Nullable Screen screen) {
-        this.gui.setScreen(screen);
-    }
     //?} else {
     /*@Shadow public abstract void setScreen(@Nullable Screen screen);
     @Shadow @Nullable public Screen screen;
@@ -56,15 +52,16 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
     @Unique private final List<Function<Runnable, Screen>> initialScreenCallbacks = new ArrayList<>();
     @Unique private boolean initialScreensHappened = false;
 
-    // Ideally, this would be done in MouseHandler#releaseMouse, but moving
-    // the mouse before the screen init is bad, because some mods (e.g. PuzzleLib)
-    // have custom mouse events that call into screens, events that have not been
-    // initialised yet in Screen#init. Causing NPEs and many strange issues.
+    //? if <26 {
     @Inject(method = "setScreen", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/MouseHandler;releaseMouse()V"))
     private void notifyInjectionToNotRun(Screen screen, CallbackInfo ci) {
         ((MouseMinecraftCallNotifier) mouseHandler).controlify$imFromMinecraftSetScreen();
     }
 
+    // Ideally, this would be done in MouseHandler#releaseMouse, but moving
+    // the mouse before the screen init is bad, because some mods (e.g. PuzzleLib)
+    // have custom mouse events that call into screens, events that have not been
+    // initialised yet in Screen#init. Causing NPEs and many strange issues.
     /**
      * Without this, the mouse would be left in the middle of the
      * screen, hovering over whatever is there which would look wrong
@@ -87,6 +84,7 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
             Controlify.instance().hideMouse(true, true);
         }
     }
+    //?}
 
     @Inject(method = "onGameLoadFinished", at = @At("RETURN"))
     private void initControlifyNow(CallbackInfo ci) {
@@ -117,23 +115,13 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
         Controlify.instance().getControllerManager().ifPresent(ControllerManager::close);
     }
 
-    @Inject(
-            method = "runTick",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V"
-            )
-    )
-    private void tickAnimator(boolean tick, CallbackInfo ci) {
-        Animator.INSTANCE.tick(getTickDelta());
-    }
-
+    //? if <26 {
     @ModifyVariable(method = "addInitialScreens", at = @At("TAIL"), argsOnly = true)
     private List<Function<Runnable, Screen>> injectCustomInitialScreens(List<Function<Runnable, Screen>> output) {
-        output.addAll(initialScreenCallbacks);
-        initialScreensHappened = true;
+        controlify$addInitialScreens(output);
         return output;
     }
+    //?}
 
     @Unique
     private float getTickDelta() {
@@ -145,12 +133,19 @@ public abstract class MinecraftMixin implements InitialScreenRegistryDuck {
         if (initialScreensHappened) {
             //? if >=26 {
             Screen lastScreen = this.gui.screen();
+            this.gui.setScreen(screenFactory.apply(() -> this.gui.setScreen(lastScreen)));
             //?} else {
             /*Screen lastScreen = this.screen;
-            *///?}
             setScreen(screenFactory.apply(() -> setScreen(lastScreen)));
+            *///?}
         } else {
             initialScreenCallbacks.add(screenFactory);
         }
+    }
+
+    @Override
+    public void controlify$addInitialScreens(List<Function<Runnable, Screen>> screens) {
+        screens.addAll(initialScreenCallbacks);
+        initialScreensHappened = true;
     }
 }

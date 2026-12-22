@@ -7,8 +7,13 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(MouseHandler.class)
 public interface MouseHandlerAccessor {
+    //? if >=26 {
     @Invoker
+    void invokeOnMove(long window, double x, double y, double deltaX, double deltaY);
+    //?} else {
+    /*@Invoker
     void invokeOnMove(long window, double x, double y);
+    *///?}
 
     //? if >=1.21.9 {
     @Invoker

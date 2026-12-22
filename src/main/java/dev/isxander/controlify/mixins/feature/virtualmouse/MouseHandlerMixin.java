@@ -14,7 +14,9 @@ public class MouseHandlerMixin {
             method = "releaseMouse",
             at = @At(
                     value = "INVOKE",
-                    //? if >=1.21.9 {
+                    //? if >=26 {
+                    target = "Lcom/mojang/blaze3d/platform/InputConstants;releaseMouse(Lcom/mojang/blaze3d/platform/Window;DD)V"
+                    //?} else if >=1.21.9 {
                     target = "Lcom/mojang/blaze3d/platform/InputConstants;grabOrReleaseMouse(Lcom/mojang/blaze3d/platform/Window;IDD)V"
                     //?} else {
                     /*target = "Lcom/mojang/blaze3d/platform/InputConstants;grabOrReleaseMouse(JIDD)V"
@@ -22,7 +24,9 @@ public class MouseHandlerMixin {
             )
     )
     private boolean shouldReleaseMouse(
-            //? if >=1.21.9 {
+            //? if >=26 {
+            Window window, double x, double y
+            //?} else if >=1.21.9 {
             Window window, int cursor, double x, double y
             //?} else {
             /*long window, int cursor, double x, double y

@@ -1,6 +1,7 @@
 package dev.isxander.controlify.mixins.feature.screenop.impl.outofgame;
 
 import com.google.common.collect.ImmutableList;
+import net.minecraft.client.gui.components.TabButton;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
 import net.minecraft.client.gui.components.tabs.TabNavigationBar;
@@ -9,6 +10,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(TabNavigationBar.class)
 public interface TabNavigationBarAccessor {
+    @Accessor
+    ImmutableList<TabButton> getTabButtons();
+
     @Accessor
     ImmutableList<Tab> getTabs();
 

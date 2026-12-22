@@ -241,10 +241,16 @@ public class VirtualMouseHandler {
          *///?}
 
         if (Math.round(targetX * 100) / 100.0 != Math.round(currentX * 100) / 100.0 || Math.round(targetY * 100) / 100.0 != Math.round(currentY * 100) / 100.0) {
+            double previousX = currentX;
+            double previousY = currentY;
             currentX = Mth.lerp(delta, currentX, targetX);
             currentY = Mth.lerp(delta, currentY, targetY);
 
-            ((MouseHandlerAccessor) minecraft.mouseHandler).invokeOnMove(windowHandle, currentX, currentY);
+            //? if >=26 {
+            ((MouseHandlerAccessor) minecraft.mouseHandler).invokeOnMove(windowHandle, currentX, currentY, currentX - previousX, currentY - previousY);
+            //?} else {
+            /*((MouseHandlerAccessor) minecraft.mouseHandler).invokeOnMove(windowHandle, currentX, currentY);
+            *///?}
         } else {
             currentX = targetX;
             currentY = targetY;
@@ -348,6 +354,8 @@ public class VirtualMouseHandler {
     public void snapToPoint(SnapPoint snapPoint, Vector2dc scaleFactor) {
         lastSnappedPoint = snapPoint;
 
+        double previousX = currentX;
+        double previousY = currentY;
         targetX = currentX = snapPoint.position().x() / scaleFactor.x();
         targetY = currentY = snapPoint.position().y() / scaleFactor.y();
 
@@ -356,7 +364,11 @@ public class VirtualMouseHandler {
         //?} else {
         /*var windowHandle = minecraft.getWindow().getWindow();
          *///?}
-        ((MouseHandlerAccessor) minecraft.mouseHandler).invokeOnMove(windowHandle, currentX, currentY);
+        //? if >=26 {
+        ((MouseHandlerAccessor) minecraft.mouseHandler).invokeOnMove(windowHandle, currentX, currentY, currentX - previousX, currentY - previousY);
+        //?} else {
+        /*((MouseHandlerAccessor) minecraft.mouseHandler).invokeOnMove(windowHandle, currentX, currentY);
+        *///?}
     }
 
     public void onScreenChanged() {

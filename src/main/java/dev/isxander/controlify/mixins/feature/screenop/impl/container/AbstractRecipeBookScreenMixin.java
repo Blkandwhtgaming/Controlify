@@ -29,8 +29,8 @@ public abstract class AbstractRecipeBookScreenMixin
             new RecipeBookScreenProcessor<>(
                     /*? if >=1.21.2 {*/ (AbstractRecipeBookScreen<?>) /*?} else {*/ /*(AbstractContainerScreen<?>) *//*?}*/ (Object) this,
                     this,
-                    () -> hoveredSlot,
-                    this::slotClicked,
+                    this::controlify$getHoveredSlot,
+                    this::controlify$slotClicked,
                     this::handleControllerItemSlotActions
             );
 

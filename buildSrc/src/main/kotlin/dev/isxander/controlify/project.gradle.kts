@@ -361,6 +361,33 @@ tasks.named<ProcessResources>("generateModMetadata") {
     }
 }
 
+tasks.named<ProcessResources>("processResources") {
+    inputs.property("mcVersion", mcVersion)
+    val excludedMixinEntries = if (mcVersion == "26.4") {
+        setOf(
+            "core.GLXMixin",
+            "core.KeyboardHandlerMixin",
+            "core.MouseHandlerMixin",
+            "feature.patches.keymessages.DemoIntroScreenMixin",
+            "feature.screenop.impl.container.MerchantScreenMixin",
+        )
+    } else {
+        setOf(
+            "feature.screenop.impl.container.SlotWidgetAccessor",
+            "feature.screenop.impl.container.SlotWidgetMixin",
+        )
+    }
+    inputs.property("excludedMixinEntries", excludedMixinEntries.sorted().joinToString(","))
+    if (excludedMixinEntries.isNotEmpty()) {
+        filesMatching("controlify.mixins.json") {
+            filter { line: String ->
+                val mixinEntry = line.trim().removeSuffix(",").removeSurrounding("\"")
+                if (mixinEntry in excludedMixinEntries) null else line
+            }
+        }
+    }
+}
+
 val signingKeyProvider = secrets.gradleProperty("signing.secretKey")
 val signingPasswordProvider = secrets.gradleProperty("signing.password")
 // not configuration cache friendly, but neither is the whole of signing plugin

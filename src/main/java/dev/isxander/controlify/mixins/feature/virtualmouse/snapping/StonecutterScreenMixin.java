@@ -2,6 +2,12 @@ package dev.isxander.controlify.mixins.feature.virtualmouse.snapping;
 
 import dev.isxander.controlify.api.vmousesnapping.ISnapBehaviour;
 import dev.isxander.controlify.api.vmousesnapping.SnapPoint;
+//? if >=26 {
+import net.minecraft.client.gui.components.AbstractContainerWidget;
+import net.minecraft.client.gui.components.ScrollableLayout;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.IconRadioButton;
+//?}
 import net.minecraft.client.gui.screens.inventory.StonecutterScreen;
 import net.minecraft.world.inventory.StonecutterMenu;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,21 +23,44 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreenMixi
     @Unique private static final int BTN_WIDTH = 16, BTN_HEIGHT = 18;
     @Unique private static final int BTN_Y_PADDING = 2;
 
-    @Shadow private int startIndex;
+    //? if >=26 {
+    @Shadow private ScrollableLayout recipeArea;
+    //?} else {
+    /*@Shadow private int startIndex;
+    *///?}
 
-    // This math is based on the renderBg method in StonecutterScreen
+    // Legacy grid math is based on StonecutterScreen's renderBg method.
     @Override
     public void controlify$collectSnapPoints(Consumer<SnapPoint> consumer) {
         super.controlify$collectSnapPoints(consumer);
 
+        //? if >=26 {
+        if (this.recipeArea == null) {
+            return;
+        }
+
+        int halfWidth = BTN_WIDTH / 2;
+        int halfHeight = BTN_HEIGHT / 2;
+        int snapRadius = halfHeight + 2;
+        this.recipeArea.visitChildren(child -> {
+            if (child instanceof AbstractContainerWidget recipeContainer) {
+                for (GuiEventListener widget : recipeContainer.children()) {
+                    if (widget instanceof IconRadioButton button
+                            && button.isVisible()
+                            && button.getY() >= recipeContainer.getY()
+                            && button.getBottom() <= recipeContainer.getBottom()) {
+                        int posX = button.getX() + halfWidth;
+                        int posY = button.getY() + halfHeight;
+                        consumer.accept(new SnapPoint(posX, posY, snapRadius));
+                    }
+                }
+            }
+        });
+        //?} else {
         int startIndex = this.startIndex;
         int endIndex = this.startIndex + SLOTS;
         //? if >=1.21.2 {
-        //? if >=26 {
-        int visibleRecipes = 0;
-        //?} else {
-        /*int visibleRecipes = this.menu.getNumberOfVisibleRecipes();
-        *///?}
+        int visibleRecipes = this.menu.getNumberOfVisibleRecipes();
         //?} else {
         /*int visibleRecipes = this.menu.getNumRecipes();
         *///?}
@@ -61,5 +90,6 @@ public abstract class StonecutterScreenMixin extends AbstractContainerScreenMixi
             // Add the snap point for this slot
             consumer.accept(new SnapPoint(posX, posY, snapRadius));
         }
+        //?}
     }
 }
