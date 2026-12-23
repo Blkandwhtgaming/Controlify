@@ -53,6 +53,9 @@ import dev.isxander.controlify.utils.*;
 import dev.isxander.controlify.virtualmouse.VirtualMouseHandler;
 import dev.isxander.controlify.wireless.LowBatteryNotifier;
 import dev.isxander.yacl3.gui.YACLScreen;
+//? if >=26 {
+import net.minecraft.client.InputType;
+//?}
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 //? if >=26 {
@@ -659,6 +662,7 @@ public class Controlify implements ControlifyApi {
     }
 
     public void hideMouse(boolean hide, boolean moveMouse) {
+        var mouseHandlerAccessor = (MouseHandlerAccessor) minecraft.mouseHandler;
         //? if >=1.21.9 {
         long handle = minecraft.getWindow().handle();
         //?} else {
@@ -667,9 +671,9 @@ public class Controlify implements ControlifyApi {
 
         //? if >=26 {
         if (hide) {
-            InputConstants.grabMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+            InputConstants.grabMouse(minecraft.getWindow(), mouseHandlerAccessor.getXpos(), mouseHandlerAccessor.getYpos());
         } else {
-            InputConstants.releaseMouse(minecraft.getWindow(), minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()), minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()));
+            InputConstants.releaseMouse(minecraft.getWindow(), mouseHandlerAccessor.getXpos(), mouseHandlerAccessor.getYpos());
         }
         //?} else {
         /*GLFW.glfwSetInputMode(
@@ -681,12 +685,14 @@ public class Controlify implements ControlifyApi {
         );
         *///?}
         if (minecraft.screen != null) {
-            var mouseHandlerAccessor = (MouseHandlerAccessor) minecraft.mouseHandler;
             if (hide && !virtualMouseHandler().isVirtualMouseEnabled() && moveMouse) {
                 // stop mouse hovering over last element before hiding cursor but don't actually move it
                 // so when the user switches back to mouse it will be in the same place
                 //? if >=26 {
-                mouseHandlerAccessor.invokeOnMove(handle, -50, -50, 0, 0);
+                virtualMouseHandler().simulateMouseMove(-50, -50);
+                if (currentInputMode.isController()) {
+                    minecraft.setLastInputType(InputType.KEYBOARD_ARROW);
+                }
                 //?} else {
                 /*mouseHandlerAccessor.invokeOnMove(handle, -50, -50);
                 *///?}

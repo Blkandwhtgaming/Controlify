@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MouseHandlerMixin {
     @Inject(method = "onMove", at = @At("HEAD"))
     private void controlify$onMouseMove(long window, double xpos, double ypos, double dx, double dy, CallbackInfo ci) {
-        if (Controlify.instance().currentInputMode() != InputMode.MIXED) {
+        if (!Controlify.instance().virtualMouseHandler().isSendingSyntheticMouseMove()
+                && Controlify.instance().currentInputMode() != InputMode.MIXED) {
             Controlify.instance().setInputMode(InputMode.KEYBOARD_MOUSE);
         }
     }

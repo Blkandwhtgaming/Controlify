@@ -23,13 +23,16 @@ public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
     }
 
     //? if >=1.21.6 {
+    //? if <26.4 {
     @ModifyReturnValue(method = "getSignYOffset", at = @At("RETURN"))
     private float modifySignY(float original) {
         return original - calculateOverlap();
     }
     //?}
+    //?}
 
     //? if >=1.21.6 {
+    //? if <26.4 {
     @Definition(
             id = "submitSignRenderState",
             //? if >=1.21.9 {
@@ -44,7 +47,9 @@ public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
         return (int) (original - calculateOverlap());
     }
     //?}
+    //?}
 
+    //? if <26.4 {
     @Unique
     private float calculateOverlap() {
         float original = 90f;
@@ -53,5 +58,6 @@ public abstract class SignEditScreenMixin extends AbstractSignEditScreen {
         float signEnd = original + 90;
         return Math.max(0, signEnd - keyboardStart);
     }
+    //?}
 
 }

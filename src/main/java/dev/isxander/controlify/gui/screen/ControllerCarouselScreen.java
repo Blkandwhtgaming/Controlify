@@ -10,9 +10,13 @@ import dev.isxander.controlify.controller.GenericControllerConfig;
 import dev.isxander.controlify.controller.steamdeck.SteamDeckComponent;
 import dev.isxander.controlify.controllermanager.ControllerManager;
 import dev.isxander.controlify.gui.components.FakePositionPlainTextButton;
-import dev.isxander.controlify.mixins.feature.ui.AbstractSelectionListAccessor;
 import dev.isxander.controlify.screenop.ScreenControllerEventListener;
 import dev.isxander.controlify.utils.CUtil;
+//? if >=26 {
+import dev.isxander.controlify.utils.SelectionListBackgrounds;
+//?} else {
+/*import dev.isxander.controlify.mixins.feature.ui.AbstractSelectionListAccessor;
+*///?}
 import dev.isxander.controlify.utils.render.Blit;
 import dev.isxander.controlify.utils.ClientUtils;
 import dev.isxander.controlify.utils.ColorUtils;
@@ -225,7 +229,11 @@ public class ControllerCarouselScreen extends Screen implements ScreenController
 
         Blit.tex(
                 graphics,
-                minecraft.level == null ? AbstractSelectionListAccessor.getMenuListBackground() : AbstractSelectionListAccessor.getInWorldMenuListBackground(),
+                //? if >=26 {
+                minecraft.level == null ? SelectionListBackgrounds.menuListBackground() : SelectionListBackgrounds.inWorldMenuListBackground(),
+                //?} else {
+                /*minecraft.level == null ? AbstractSelectionListAccessor.getMenuListBackground() : AbstractSelectionListAccessor.getInWorldMenuListBackground(),
+                        *///?}
                 0, 0,
                 0f, 0f,
                 width, footerY,

@@ -152,6 +152,9 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Update the 26.4 world-selection screen accessor from the removed `selectButton` field to `playWorldButton`.
 - [x] Rework `vibratecontroller` arguments to use 26.4 serializable float and integer arguments while preserving Brigadier arguments on legacy targets.
 - [x] Move the 26.4 `TabNavigationBar` controller guide overlay hook from the removed `render` method to `extractWidgetRenderState`.
+- [x] Replace the removed 26.4 sign-editor `line` field shadow with tracked sign-line widgets and route keyboard input through the selected line.
+- [x] Rework 26.4 sign-editor title and Done-button handling through its `HeaderAndFooterLayout` methods; avoid injecting the inherited `extractRenderState` method that is absent from the target class.
+- [x] Move sign repositioning from removed `SignEditScreen` methods to `AbstractSignEditScreen.extractBackground`/`repositionElements` for 26.4.
 - [x] Update resource-pack, pack format, and controller database loading paths.
 - [x] Update SDL native JAR packaging and native hash resources for Java 25/26.4.
 - [x] Verify the SDL3 Java and native dependencies remain available and compatible.
@@ -159,10 +162,19 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Observe SDL joystick hotplug events without filtering or draining Minecraft's shared SDL input queue.
 - [x] Handle physical keyboard and mouse input through 26.4's SDL event dispatcher for input-mode changes.
 - [x] Preserve the controller input that first switches the active input mode.
+- [x] Keep virtual-mouse movement in SDL window coordinates and convert to GUI coordinates only for rendering/snapping.
+- [x] Prevent synthetic virtual-mouse movement from switching Controlify back to keyboard/mouse mode.
+- [x] Restore keyboard-arrow input type when controller focus navigation resumes, so vanilla focus highlights render.
+- [x] Keep controller focus visible after synthetic cursor-hiding moves during screen transitions.
+- [x] Use SDL window coordinates in shared mouse-hide calls and keep the native cursor hidden while the virtual cursor is active.
 - [x] Replace removed 26.4 `AbstractSelectionList` background field accessors with the vanilla texture identifiers.
-- [x] Exclude the now-helper-only `AbstractSelectionListAccessor` from the 26.4 Mixin config while retaining its legacy accessor.
-- [ ] Verify controller controls and keyboard/mouse mode switching in a live 26.4 client.
+- [x] Exclude the obsolete 26.4 `AbstractSelectionListAccessor` from the Mixin config while retaining its legacy accessor.
+- [x] Move 26.4 selection-list texture helpers into the normal utilities package; do not reference or generate a helper class in the Mixin package.
+- [x] Verify keyboard/mouse input and mode switching in a live 26.4 client.
+- [ ] Verify controller input in a live 26.4 client with a controller connected.
+- [ ] Verify controller focus highlights and virtual-mouse positioning in menus, inventory, and crafting screens.
 - [ ] Verify the Controls screen opens without a Mixin accessor failure.
+- [ ] Retry controller-carousel/settings rendering with no controllers after the Mixin-package helper fix.
 
 ### 6. Compatibility Mod Port
 
@@ -221,7 +233,8 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Rebuild the 26.4 jar and verify all configured Mixin classes are present and annotated.
 - [x] Retry client startup after applying the latest 26.4 Mixin fixes; startup reached the main menu, where a command-tree serialization error was found and fixed separately.
 - [x] Retry menu clicks after fixing command argument serialization; clicks reached single-player world creation preparation.
-- [ ] Retry single-player world creation after fixing the `TabNavigationBar` Mixin target.
+- [x] Retry single-player world creation after fixing the `TabNavigationBar` Mixin target; the client entered the new world before the sign-editor Mixin failure.
+- [ ] Retry world login and sign UI after the latest sign-editor/render-target fixes.
 - [x] Compile the active `26.4-neoforge` target.
 - [x] Package the NeoForge 26.4 JAR.
 - [ ] Verify Java 25 runtime compatibility.
@@ -239,3 +252,13 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [ ] Verify native libraries and hashes are packaged for supported OS/architecture targets.
 - [x] Run a clean Gradle build for `26.4-neoforge`.
 - [x] Confirm the JAR is collectable and publishable.
+
+### 11. Cross-check 26.4 Rendering Against Main
+
+- [x] Compare main-branch 26.4 rendering/Mixin patterns against the exact NeoForge 26.4.1.5-beta runtime methods, accounting for patch/version differences.
+- [x] Record that main's 26.4 target is NeoForge 26.4.0.9-beta while the tested runtime is 26.4.1.5-beta; validate method names before copying its injection targets.
+- [x] Correct sign-editor hooks using methods actually declared by the tested runtime, not the older main-branch `extractRenderState`/`renderSignBackground` targets.
+- [x] Audit active 26.4 rendering Mixin targets and verify their methods/descriptors against runtime bytecode.
+- [x] Rebuild and verify the corrected sign Mixin targets before requesting another gameplay retry.
+- [x] Rebuild the 26.4 NeoForge JAR after the controller focus and virtual-mouse coordinate fixes.
+- [x] Rebuild the 26.4 NeoForge JAR after the screen-transition focus and cursor-visibility fixes.

@@ -89,6 +89,7 @@ public class ScreenProcessor<T extends Screen> {
             }
             case CONTROLLER, MIXED -> {
                 if (!Controlify.instance().virtualMouseHandler().isVirtualMouseEnabled()) {
+                    minecraft.setLastInputType(InputType.KEYBOARD_ARROW);
                     ((ScreenAccessor) screen).invokeSetInitialFocus();
                 }
             }
@@ -273,7 +274,8 @@ public class ScreenProcessor<T extends Screen> {
     public void onVirtualMouseToggled(boolean enabled) {
         if (enabled) {
             ((ScreenAccessor) screen).invokeClearFocus();
-        } else {
+        } else if (Controlify.instance().currentInputMode().isController()) {
+            minecraft.setLastInputType(InputType.KEYBOARD_ARROW);
             ((ScreenAccessor) screen).invokeSetInitialFocus();
         }
     }
