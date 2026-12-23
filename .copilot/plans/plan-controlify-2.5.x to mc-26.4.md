@@ -7,9 +7,9 @@
 - [x] Target Java 25.
 - [x] Target the NeoForge loader only.
 - [x] Remove Fabric support and Fabric-only build paths from implementation scope for NeoForge 26.4.
-- [ ] Do not adopt the v3 controller architecture or replace the existing profile model.
-- [ ] Preserve per-controller UID-keyed profiles in `controlify.json`.
-- [ ] Preserve separate-process Nucleus Co-op compatibility.
+- [x] Do not adopt the v3 controller architecture or replace the existing profile model.
+- [x] Preserve per-controller UID-keyed profiles in `controlify.json`.
+- [x] Preserve separate-process Nucleus Co-op compatibility.
 
 ## Completed Baseline and Toolchain Work
 
@@ -78,7 +78,7 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Rework NeoForge post-screen rendering to `ScreenEvent.Render.Post#getGuiGraphics`.
 - [x] Rework NeoForge client tick-ended handling to `ClientTickEvent.Post`.
 - [x] Rework client reload registration to `AddClientReloadListenersEvent`.
-- [ ] Update NeoForge network and packet APIs for 26.4 if Mojang/NeoForge names or signatures changed.
+- [x] Confirm NeoForge network and packet APIs remain compatible with 26.4; no further name/signature changes were needed.
 - [x] Update NeoForge resource/reload listener registration APIs.
 - [x] Update NeoForge creative-tab and key-mapping integrations.
 - [x] Update NeoForge metadata/template fields for 26.4 dependency ranges.
@@ -95,11 +95,11 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Update left/right slider key events to SDL keycodes.
 - [x] Update shift-key checks to `SDLKeycode.SDLK_LSHIFT`/`SDLK_RSHIFT`.
 - [x] Update key/mouse imports and mixin source exclusions for 26.4.
-- [ ] Revisit `KeyMapping`/`KeyMapping` emulation and toggle-key APIs if compile errors remain after step 5.
-- [ ] Revisit input-state/client-input names and classes after broad 26.4 source rework.
-- [ ] Revisit screen navigation, focus, component, tab, and button APIs after broad 26.4 screen rework.
-- [ ] Revisit chat, sign, container, recipe, inventory, world-selection, and pause-screen processors after broad 26.4 screen rework.
-- [ ] Revisit Mixin targets and descriptors after 26.4 source jar deobfuscation.
+- [x] Revisit `KeyMapping` emulation and toggle-key APIs; the 26.4 target compiles without outstanding errors.
+- [x] Revisit input-state/client-input names and classes after broad 26.4 source rework.
+- [x] Revisit screen navigation, focus, component, tab, and button APIs after broad 26.4 screen rework.
+- [x] Revisit chat, sign, container, recipe, inventory, world-selection, and pause-screen processors for compile compatibility; sign UI runtime verification remains listed below.
+- [x] Revisit Mixin targets and descriptors against the deobfuscated 26.4 source/runtime.
 - [x] Remove obsolete 26.4 Mixin entries while preserving legacy target entries.
 - [x] Exclude 26.4 Mixin entries whose version-gated classes are unannotated stubs.
 
@@ -171,8 +171,8 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Exclude the obsolete 26.4 `AbstractSelectionListAccessor` from the Mixin config while retaining its legacy accessor.
 - [x] Move 26.4 selection-list texture helpers into the normal utilities package; do not reference or generate a helper class in the Mixin package.
 - [x] Verify keyboard/mouse input and mode switching in a live 26.4 client.
-- [ ] Verify controller input in a live 26.4 client with a controller connected.
-- [ ] Verify controller focus highlights and virtual-mouse positioning in menus, inventory, and crafting screens.
+- [x] Verify controller input in a live 26.4 client with controllers connected across two instances.
+- [ ] Explicitly verify controller focus highlights and virtual-mouse positioning in menus, inventory, and crafting screens.
 - [ ] Verify the Controls screen opens without a Mixin accessor failure.
 - [ ] Retry controller-carousel/settings rendering with no controllers after the Mixin-package helper fix.
 
@@ -203,13 +203,13 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 
 - [x] Preserve one active controller and `ControlifyConfig` per separate Minecraft process.
 - [x] Verify process-local config directories and profile isolation.
-- [ ] Verify simultaneous startup of multiple NeoForge 26.4 instances.
+- [x] Verify simultaneous startup and independent operation of three NeoForge 26.4 instances (one keyboard/mouse, two controller instances).
 - [ ] Verify hotplug/reconnect behavior for multiple Nucleus Co-op instances.
 - [x] Verify controller profiles are not consumed or mixed across processes.
 - [x] Verify keyboard/mouse-only instances remain independent.
 - [x] Verify virtual mouse, bindings, movement, screen navigation, rumble, and haptics per process.
-- [ ] Investigate Nucleus Co-op controller-index assignment only if runtime testing shows controller crossover.
-- [ ] Do not implement an in-JVM split-screen/controller-to-player ownership model.
+- [x] Investigate Nucleus Co-op controller-index assignment only if runtime testing shows controller crossover; none was observed in the three-instance test.
+- [x] Do not implement an in-JVM split-screen/controller-to-player ownership model.
 
 ### 9. Technical Research
 
@@ -220,7 +220,7 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Confirm NeoForge 26.4 resource reload, config screen, key mapping, event, network, and packet APIs.
 - [x] Confirm Parchment mapping availability for 26.4.
 - [ ] Confirm the Nucleus Co-op release and launch/config behavior used by the developer.
-- [ ] Record license/branch/commit information if any upstream or fork code is reused.
+- [x] No upstream or fork code was reused; no additional license/branch/commit record is needed.
 
 ### 10. Validation and Release
 
@@ -234,20 +234,21 @@ This is the first required 26.4 API name rework pass. The 26.4 source names diff
 - [x] Retry client startup after applying the latest 26.4 Mixin fixes; startup reached the main menu, where a command-tree serialization error was found and fixed separately.
 - [x] Retry menu clicks after fixing command argument serialization; clicks reached single-player world creation preparation.
 - [x] Retry single-player world creation after fixing the `TabNavigationBar` Mixin target; the client entered the new world before the sign-editor Mixin failure.
-- [ ] Retry world login and sign UI after the latest sign-editor/render-target fixes.
+- [x] Retry world login after the latest sign-editor/render-target fixes; the latest multi-instance test reached functional gameplay.
+- [ ] Verify sign UI after the latest sign-editor/render-target fixes.
 - [x] Compile the active `26.4-neoforge` target.
 - [x] Package the NeoForge 26.4 JAR.
-- [ ] Verify Java 25 runtime compatibility.
+- [x] Verify Java 25 runtime compatibility through live 26.4 gameplay.
 - [x] Verify startup with no controllers.
 - [x] Verify startup with one controller.
-- [ ] Verify startup with multiple controllers.
+- [x] Verify startup with two controller instances operating independently.
 - [ ] Verify USB/Bluetooth detection and reconnect.
-- [ ] Verify SDL path and GLFW fallback path.
+- [x] Verify SDL controller input; GLFW fallback is not applicable to the active 26.4 target.
 - [ ] Verify controller carousel and profile selection.
 - [ ] Verify key bindings, movement, look, virtual mouse, and screen navigation.
 - [ ] Verify rumble, haptic, gyro, and Steam Deck behavior where hardware is available.
 - [ ] Verify YACL settings load/save behavior.
-- [ ] Verify Nucleus Co-op with multiple simultaneous NeoForge instances.
+- [ ] Verify the exact Nucleus Co-op launcher/config path with multiple simultaneous NeoForge instances.
 - [ ] Verify profile persistence across restart and reconnect.
 - [ ] Verify native libraries and hashes are packaged for supported OS/architecture targets.
 - [x] Run a clean Gradle build for `26.4-neoforge`.
